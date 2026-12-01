@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 
   <!-- Cookie Consent -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.0.1/dist/cookieconsent.css">
@@ -164,6 +164,19 @@
     .ab-foot { position:absolute; bottom:0; left:0; right:0; padding:8px 16px; font-size:9px; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; border-top:1px solid var(--line-soft); display:flex; justify-content:space-between; }
     .ab-confidence { color:var(--accent); font-weight:600; }
 
+    /* ══ CONDOMINIO CARD (dentro Progetti) ══ */
+    .cv-condo { padding:13px 15px; display:flex; flex-direction:column; gap:9px; }
+    .condo-head { display:flex; align-items:center; justify-content:space-between; }
+    .condo-label { font-size:9px; color:var(--muted); letter-spacing:.14em; text-transform:uppercase; }
+    .condo-ok { font-size:9px; color:var(--green); letter-spacing:.04em; display:flex; align-items:center; gap:5px; }
+    .condo-ok::before { content:''; width:5px; height:5px; border-radius:50%; background:var(--green); }
+    .condo-tiles { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+    .condo-tile { background:var(--card); border:1px solid var(--line-soft); border-radius:11px; padding:7px 10px; }
+    .condo-tile span { display:block; font-size:8px; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; }
+    .condo-tile strong { display:block; font-size:16px; color:var(--text); font-weight:700; letter-spacing:-0.02em; margin:1px 0; line-height:1.1; }
+    .condo-tile em { font-size:9px; font-style:normal; color:var(--muted); font-weight:600; }
+    .condo-tile em.green { color:var(--green); } .condo-tile em.orange { color:var(--orange); }
+
     /* ══ CONDOMINIO — featured + phone mockup ══ */
     .feature { display:grid; grid-template-columns:1fr; gap:40px; align-items:center; max-width:960px; margin:0 auto; }
     .feature-copy .eyebrow { margin-bottom:16px; }
@@ -216,9 +229,9 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="index.html" class="brand">Gianmarco Monaco</a>
-      <nav>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Apri il menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+      <nav id="site-nav">
         <a href="#chisono">Chi sono</a>
-        <a href="#condominio">Condominio</a>
         <a href="#progetti">Progetti</a>
         <a href="#tools">Tools</a>
         <a href="blog.html">Blog</a>
@@ -252,69 +265,6 @@
       </div>
     </section>
 
-    <!-- CONDOMINIO — featured -->
-    <section id="condominio">
-      <div class="feature">
-        <div class="feature-copy reveal">
-          <span class="eyebrow">In evidenza · Progetto personale</span>
-          <h2>Il mio condominio, finalmente leggibile.</h2>
-          <p>Ho costruito un'app che legge i documenti del mio condominio, <strong>riassume le novità</strong>, analizza le spese anno per anno e <strong>segnala le incongruenze</strong> — senza falsi allarmi.</p>
-          <ul class="feature-points">
-            <li><span class="fp-icon">&#10003;</span><span>Numeri chiave a colpo d'occhio, come in Wallet</span></li>
-            <li><span class="fp-icon">&#10003;</span><span>Dove vanno i soldi, spese per anno e per voce</span></li>
-            <li><span class="fp-icon">&#10003;</span><span>Controlli ragionati sulle anomalie di spesa</span></li>
-            <li><span class="fp-icon">&#10003;</span><span>Chiedi in italiano: risponde cercando nei dati</span></li>
-          </ul>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="https://claude.ai/code/artifact/52b0fb12-25de-4317-bfed-3e4ca6942f5f" target="_blank" rel="noopener noreferrer">Apri la demo &#8594;</a>
-          </div>
-        </div>
-
-        <div class="phone-wrap reveal reveal-delay-1">
-          <div class="phone">
-            <div class="phone-screen">
-              <div class="phone-track">
-                <div class="phone-slide">
-                  <div class="ph-h">Il tuo condominio</div>
-                  <div class="ph-sub">Gestione aggiornata · tutto ok</div>
-                  <div class="ph-tiles">
-                    <div class="ph-tile"><div class="l">Spesa anno</div><div class="v">18.4k&#8364;</div><div class="d green">&#8595; 6%</div></div>
-                    <div class="ph-tile"><div class="l">La tua rata</div><div class="v">1.240&#8364;</div><div class="d">trimestre</div></div>
-                    <div class="ph-tile"><div class="l">Saldo cassa</div><div class="v">3.1k&#8364;</div><div class="d green">positivo</div></div>
-                    <div class="ph-tile"><div class="l">Controlli</div><div class="v">2</div><div class="d orange">da vedere</div></div>
-                  </div>
-                </div>
-                <div class="phone-slide">
-                  <div class="ph-h">Dove vanno i soldi</div>
-                  <div class="ph-sub">Spese per anno, per voce</div>
-                  <div class="ph-card"><div class="ph-bars"><div class="b" style="height:52%"></div><div class="b" style="height:68%"></div><div class="b" style="height:44%"></div><div class="b" style="height:82%"></div><div class="b" style="height:60%"></div></div></div>
-                </div>
-                <div class="phone-slide">
-                  <div class="ph-h">Controlli</div>
-                  <div class="ph-sub">Rifatti a ogni aggiornamento</div>
-                  <div class="ph-card">
-                    <div class="ph-list-row"><span class="ph-dot o"></span><span class="t">Spesa pulizie<small>+38% vs anno scorso</small></span><span class="eu">&#8364;2.1k</span></div>
-                    <div class="ph-list-row"><span class="ph-dot y"></span><span class="t">Doppio contatore<small>da verificare</small></span><span class="eu">&#8364;340</span></div>
-                    <div class="ph-list-row"><span class="ph-dot r"></span><span class="t">Fattura mancante<small>prot. 2024/118</small></span><span class="eu">&#8364;890</span></div>
-                  </div>
-                </div>
-                <div class="phone-slide">
-                  <div class="ph-h">Chiedi</div>
-                  <div class="ph-sub">Domande sui conti, in italiano</div>
-                  <div class="ph-card" style="display:flex;flex-direction:column;gap:8px;">
-                    <div class="ph-msg u">Quanto abbiamo speso per l'ascensore?</div>
-                    <div class="ph-msg a">Nel 2024 &#8364;1.420 in manutenzione, su 3 interventi. L'anno prima &#8364;980.</div>
-                    <div class="ph-msg u">È tanto?</div>
-                    <div class="ph-msg a">In linea con stabili simili. Nessuna anomalia.</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- PROGETTI -->
     <section id="progetti">
       <div class="section-heading">
@@ -329,8 +279,25 @@
 
       <div class="projects-grid">
 
-        <!-- Advertising & E-commerce -->
+        <!-- Condominio (progetto personale) -->
         <article class="card reveal reveal-delay-1">
+          <div class="card-visual cv-condo" style="cursor:pointer" onclick="openIframe('condominio.html','Il tuo condominio')">
+            <div class="condo-head"><span class="condo-label">Il tuo condominio</span><span class="condo-ok">aggiornato</span></div>
+            <div class="condo-tiles">
+              <div class="condo-tile"><span>Spesa anno</span><strong>18.4k&#8364;</strong><em class="green">&#8595; 6%</em></div>
+              <div class="condo-tile"><span>La tua rata</span><strong>1.240&#8364;</strong><em>trimestre</em></div>
+              <div class="condo-tile"><span>Saldo cassa</span><strong>3.1k&#8364;</strong><em class="green">positivo</em></div>
+              <div class="condo-tile"><span>Controlli</span><strong>2</strong><em class="orange">da vedere</em></div>
+            </div>
+          </div>
+          <span class="card-tag">Progetto personale · App</span>
+          <h3>Il tuo condominio</h3>
+          <p>Un'app che legge i documenti del condominio, riassume le novità, analizza le spese anno per anno e segnala le incongruenze — senza falsi allarmi. Numeri chiave a colpo d'occhio e una chat che risponde in italiano cercando nei dati.</p>
+          <div class="card-actions"><button class="btn-scopri" onclick="openIframe('condominio.html','Il tuo condominio')">Apri la demo &#8594;</button></div>
+        </article>
+
+        <!-- Advertising & E-commerce -->
+        <article class="card reveal reveal-delay-2">
           <div class="card-visual" style="cursor:pointer" onclick="openGallery()">
             <div class="cv-results">
               <div class="cv-stat"><div class="cv-stat-l">Entrate</div><div class="cv-stat-v">29.6k&#8364;</div><div class="cv-stat-d">&#8593; 72.6%</div></div>
@@ -551,10 +518,17 @@
   <script>
     (function(){
       var root=document.documentElement, btn=document.getElementById('theme-toggle');
-      function cur(){ return root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); }
+      function cur(){ return root.getAttribute('data-theme') || 'light'; }
       function icon(){ btn.innerHTML = cur()==='dark' ? '&#9728;' : '&#9790;'; }
       icon();
       btn.addEventListener('click', function(){ var n=cur()==='dark'?'light':'dark'; root.setAttribute('data-theme',n); try{localStorage.setItem('theme',n);}catch(e){} icon(); });
+    })();
+
+    (function(){
+      var t=document.getElementById('nav-toggle'), n=document.getElementById('site-nav');
+      if(!t||!n) return;
+      t.addEventListener('click', function(){ var o=n.classList.toggle('open'); t.classList.toggle('open',o); t.setAttribute('aria-expanded',o); });
+      n.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ n.classList.remove('open'); t.classList.remove('open'); t.setAttribute('aria-expanded','false'); }); });
     })();
 
     var obs = new IntersectionObserver(function(entries){
