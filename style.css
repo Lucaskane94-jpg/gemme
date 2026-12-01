@@ -144,6 +144,33 @@ nav a:hover, nav a.active { color: var(--text); background: var(--card2); }
 }
 .theme-toggle:hover { background: var(--card2); transform: scale(1.05); }
 
+/* Hamburger (mobile) */
+.nav-toggle {
+  display: none;
+  width: 38px; height: 38px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.nav-toggle:hover { background: var(--card2); }
+.nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
+  content: ''; display: block;
+  width: 18px; height: 2px;
+  background: currentColor; border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+.nav-toggle span { position: relative; }
+.nav-toggle span::before { position: absolute; top: -6px; left: 0; }
+.nav-toggle span::after  { position: absolute; top: 6px;  left: 0; }
+.nav-toggle.open span { background: transparent; }
+.nav-toggle.open span::before { transform: translateY(6px) rotate(45deg); }
+.nav-toggle.open span::after  { transform: translateY(-6px) rotate(-45deg); }
+
 /* ── HERO ── */
 .hero {
   padding: clamp(72px, 12vw, 140px) 0 clamp(48px, 8vw, 88px);
@@ -446,6 +473,27 @@ section { padding: clamp(56px, 9vw, 96px) 0 0; }
   transition: filter 0.2s; text-decoration: none;
 }
 .btn-scopri:hover { filter: brightness(1.08); }
+
+/* ── MOBILE NAV (hamburger drawer) ── */
+@media (max-width: 767px) {
+  .brand { margin-right: auto; }
+  .nav-toggle { display: flex; order: 3; }
+  .theme-toggle { order: 1; }
+  .header-cta { order: 2; }
+  nav {
+    order: 5;
+    flex: 0 0 100%;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, opacity 0.25s ease, margin 0.3s ease;
+  }
+  nav.open { max-height: 460px; opacity: 1; margin: 6px 0 10px; }
+  nav a { width: 100%; padding: 12px 14px; font-size: 16px; border-radius: 12px; }
+}
 
 /* ── TABLET ── */
 @media (min-width: 768px) {
