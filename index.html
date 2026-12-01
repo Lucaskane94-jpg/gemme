@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
   <!-- Cookie Consent -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.0.1/dist/cookieconsent.css">
   <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.0.1/dist/cookieconsent.umd.js"></script>
@@ -33,672 +35,574 @@
 
   <link rel="stylesheet" href="style.css">
   <style>
-    /* ── CARD VISUALS shared ── */
-    .card-visual{height:155px;border-radius:10px;margin-bottom:18px;overflow:hidden;background:rgba(0,0,0,0.32);border:1px solid rgba(103,255,212,0.08);position:relative;font-family:var(--font-mono);font-size:12px}
+    /* ══ RESULTS (ADV) ══ */
+    .cv-results { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; padding:14px; }
+    .cv-stat { background: var(--card); border:1px solid var(--line-soft); border-radius:12px; padding:10px 12px; }
+    .cv-stat-l { font-size:9px; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:4px; }
+    .cv-stat-v { font-size:18px; color:var(--text); font-weight:700; letter-spacing:-0.02em; }
+    .cv-stat-d { font-size:10px; color:var(--green); font-weight:600; }
 
+    /* ══ INSTAGRAM GROWTH ══ */
+    .cv-instagram { padding:14px 16px; display:flex; flex-direction:column; gap:12px; }
+    .ig-top { display:flex; align-items:center; justify-content:space-between; }
+    .ig-label { font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+    .ig-year { font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+    .ig-growth-line { display:flex; align-items:center; gap:7px; }
+    .ig-line-dot { width:7px; height:7px; border-radius:50%; background:var(--accent); animation:ping-dot 1.8s ease infinite; }
+    .ig-line-bar { height:2px; flex:1; background:var(--card2); position:relative; overflow:hidden; border-radius:2px; }
+    .ig-line-bar::after { content:''; position:absolute; top:0; left:-25%; width:25%; height:100%; background:var(--accent); animation:ig-scan 2.6s linear infinite; }
+    @keyframes ig-scan { from{left:-25%} to{left:100%} }
+    @keyframes ping-dot { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .ig-metrics { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .ig-metric { background:var(--card); border:1px solid var(--line-soft); border-radius:12px; padding:10px 12px; }
+    .ig-metric span { display:block; font-size:9px; color:var(--muted); letter-spacing:.1em; margin-bottom:4px; }
+    .ig-metric strong { font-size:18px; color:var(--text); font-weight:700; letter-spacing:-0.02em; }
+    .ig-foot { margin-top:auto; padding-top:8px; border-top:1px solid var(--line-soft); font-size:9px; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; }
 
-    /* ── MARKET (Polymarket) ── */
-    .cv-market{padding:10px 14px;display:flex;flex-direction:column}
-    .mkt-header{display:flex;align-items:center;gap:7px;font-size:9px;color:rgba(103,255,212,0.45);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:14px}
-    .mkt-reddot{width:6px;height:6px;border-radius:50%;background:#ff5757;box-shadow:0 0 8px rgba(255,80,80,0.65);animation:ping-dot 1s ease infinite;flex-shrink:0}
-    .mkt-title{color:rgba(255,255,255,0.48)}.mkt-live{margin-left:auto;color:rgba(103,255,212,0.38)}
-    .mkt-blink{animation:blink 1.2s step-end infinite}
-    .mkt-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-    .mkt-label{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;width:22px;flex-shrink:0}
-    .mkt-label.yes{color:var(--accent)}.mkt-label.no{color:rgba(255,110,110,0.75)}
-    .mkt-bar-wrap{flex:1;height:5px;background:rgba(255,255,255,0.05);border-radius:3px;overflow:hidden}
-    .mkt-bar{height:100%;border-radius:3px;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-duration:3.5s}
-    .mkt-yes{width:68%;background:var(--accent);box-shadow:0 0 8px rgba(103,255,212,0.35);animation-name:bar-yes}
-    .mkt-no{width:32%;background:rgba(255,100,100,0.55);animation-name:bar-no}
-    @keyframes bar-yes{0%,100%{width:68%}50%{width:73%}}
-    @keyframes bar-no{0%,100%{width:32%}50%{width:27%}}
-    .mkt-pct{font-size:10px;color:rgba(255,255,255,0.42);width:26px;text-align:right;flex-shrink:0}
-    .mkt-foot{margin-top:auto;font-size:9px;color:rgba(103,255,212,0.26);letter-spacing:0.16em;text-transform:uppercase;padding-top:4px;border-top:1px solid rgba(103,255,212,0.06)}
+    /* ══ AFFILIATE ══ */
+    .cv-affiliate { padding:14px 16px; display:flex; flex-direction:column; gap:4px; }
+    .aff-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
+    .aff-label { font-size:9px; color:var(--muted); letter-spacing:.14em; text-transform:uppercase; }
+    .aff-live { font-size:9px; color:var(--green); display:flex; align-items:center; gap:5px; letter-spacing:.06em; }
+    .aff-dot { width:5px; height:5px; border-radius:50%; background:var(--green); animation:ping-dot 1.5s ease infinite; }
+    .aff-network { display:flex; align-items:center; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line-soft); font-size:10px; }
+    .aff-network span { color:var(--text); letter-spacing:.04em; font-weight:500; }
+    .aff-network strong { font-size:8px; color:var(--muted); letter-spacing:.08em; font-weight:500; }
+    .aff-total { display:flex; align-items:flex-end; justify-content:space-between; margin-top:auto; padding-top:8px; }
+    .aff-total span { font-size:9px; color:var(--muted); letter-spacing:.1em; text-transform:uppercase; }
+    .aff-total strong { font-size:20px; color:var(--accent); font-weight:700; line-height:1; letter-spacing:-0.02em; }
 
-    /* ── RESULTS (ADV) ── */
-    .cv-results{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:12px}
-    .cv-stat{background:rgba(0,0,0,0.3);border:1px solid rgba(103,255,212,0.08);border-radius:7px;padding:8px 10px}
-    .cv-stat-l{font-size:8px;color:rgba(103,255,212,0.5);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:3px}
-    .cv-stat-v{font-size:16px;color:#dce8f5;font-family:var(--font-mono)}
-    .cv-stat-d{font-size:10px;color:#67ffd4}
-    .gallery-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s;background:rgba(0,0,0,0.55);border-radius:10px;pointer-events:none}
+    /* ══ CRO FUNNEL ══ */
+    .cv-cro { padding:14px 16px; display:flex; flex-direction:column; gap:8px; }
+    .cro-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
+    .cro-label { font-size:9px; color:var(--muted); letter-spacing:0.12em; text-transform:uppercase; }
+    .cro-live { font-size:9px; color:var(--green); display:flex; align-items:center; gap:5px; }
+    .cro-dot { width:5px; height:5px; border-radius:50%; background:var(--green); animation:ping-dot 1.5s ease infinite; }
+    .cro-steps { display:flex; flex-direction:column; gap:7px; }
+    .cro-step { display:flex; align-items:center; gap:8px; }
+    .cro-step-label { font-size:9px; color:var(--muted); width:58px; flex-shrink:0; letter-spacing:0.04em; text-transform:uppercase; }
+    .cro-step-bar-wrap { flex:1; height:7px; background:var(--card2); border-radius:4px; overflow:hidden; }
+    .cro-step-bar { height:100%; border-radius:4px; background:var(--accent); }
+    .csb-1{animation:csb1 4s ease-in-out infinite} .csb-2{animation:csb2 4s ease-in-out infinite;opacity:0.8}
+    .csb-3{animation:csb3 4s ease-in-out infinite;opacity:0.6} .csb-4{animation:csb4 4s ease-in-out infinite}
+    @keyframes csb1{0%,100%{width:100%}50%{width:100%}} @keyframes csb2{0%,100%{width:71%}50%{width:75%}}
+    @keyframes csb3{0%,100%{width:48%}50%{width:53%}} @keyframes csb4{0%,100%{width:24%}50%{width:29%}}
+    .cro-step-val { font-size:10px; color:var(--text); width:30px; text-align:right; flex-shrink:0; font-weight:600; }
+    .cro-accent { color:var(--green)!important; }
+    .cro-footer { display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--line-soft); font-size:9px; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase; margin-top:2px; }
+    .cro-delta { color:var(--green); font-weight:600; }
 
-    /* ══ TOOL VISUALS ══ */
-
-    /* GTM — DOM injection */
-    .cv-gtm{padding:12px 14px}
-    .dom-tree{display:flex;flex-direction:column;gap:0}
-    .dom-node{display:flex;align-items:center;gap:6px;padding:3px 0;font-size:10px;color:rgba(255,255,255,0.25)}
-    .dom-node.hl{color:rgba(103,255,212,0.85)}
-    .dom-indent{width:12px;flex-shrink:0;border-left:1px solid rgba(255,255,255,0.07);margin-left:6px}
-    .dom-tag{color:rgba(103,255,212,0.7)}
-    .dom-tag.injected{color:var(--accent);animation:inject-flash 2.4s ease infinite}
-    @keyframes inject-flash{0%,100%{opacity:0.7}40%{opacity:1;text-shadow:0 0 8px rgba(103,255,212,0.6)}60%{opacity:1}}
-    .dom-attr{color:rgba(255,200,100,0.6)}
-    .inject-badge{position:absolute;top:10px;right:12px;font-size:8px;color:var(--accent);letter-spacing:0.14em;text-transform:uppercase;border:1px solid rgba(103,255,212,0.18);padding:2px 7px;border-radius:4px;background:rgba(103,255,212,0.05);animation:inject-flash 2.4s ease infinite}
-    .gtm-foot{position:absolute;bottom:0;left:0;right:0;padding:5px 12px;font-size:9px;color:rgba(103,255,212,0.45);letter-spacing:0.14em;text-transform:uppercase;border-top:1px solid rgba(103,255,212,0.07);display:flex;align-items:center;gap:6px}
-    .cursor-blink{animation:blink 0.9s step-end infinite;color:var(--accent)}
-
-    /* Analytics — Funnel */
-    .cv-analytics{padding:10px 14px;display:flex;flex-direction:column;gap:8px}
-    .funnel-row{display:flex;align-items:center;gap:8px}
-    .funnel-label{font-size:9px;color:rgba(255,255,255,0.35);width:54px;flex-shrink:0;letter-spacing:0.06em}
-    .funnel-bar-wrap{flex:1;height:8px;background:rgba(255,255,255,0.04);border-radius:4px;overflow:hidden}
-    .funnel-bar{height:100%;border-radius:4px;transition:width 0.8s ease}
-    .fb-1{background:rgba(103,255,212,0.75);animation:fb-pulse1 4s ease-in-out infinite}
-    .fb-2{background:rgba(103,255,212,0.55);animation:fb-pulse2 4s ease-in-out infinite}
-    .fb-3{background:rgba(103,255,212,0.38);animation:fb-pulse3 4s ease-in-out infinite}
-    .fb-4{background:rgba(103,255,212,0.22);animation:fb-pulse4 4s ease-in-out infinite}
-    @keyframes fb-pulse1{0%,100%{width:92%}50%{width:96%}}
-    @keyframes fb-pulse2{0%,100%{width:64%}50%{width:70%}}
-    @keyframes fb-pulse3{0%,100%{width:38%}50%{width:44%}}
-    @keyframes fb-pulse4{0%,100%{width:14%}50%{width:18%}}
-    .funnel-pct{font-size:9px;color:rgba(103,255,212,0.55);width:28px;text-align:right;flex-shrink:0;font-family:var(--font-mono)}
-    .funnel-foot{position:absolute;bottom:0;left:0;right:0;padding:5px 12px;font-size:9px;color:rgba(103,255,212,0.4);letter-spacing:0.14em;text-transform:uppercase;border-top:1px solid rgba(103,255,212,0.07);display:flex;justify-content:space-between}
-    .funnel-foot span{color:var(--accent);animation:val-pulse 2s ease-in-out infinite}
-
-    /* Advertising — ROAS bars */
-    .cv-adv{padding:10px 14px;display:flex;flex-direction:column;gap:0}
-    .adv-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-    .adv-title{font-size:9px;color:rgba(103,255,212,0.45);letter-spacing:0.15em;text-transform:uppercase}
-    .adv-live{font-size:9px;color:rgba(255,87,87,0.7);display:flex;align-items:center;gap:5px}
-    .adv-dot{width:5px;height:5px;border-radius:50%;background:#ff5757;animation:ping-dot 1s ease infinite}
-    .adv-row{display:flex;align-items:center;gap:8px;margin-bottom:9px}
-    .adv-camp{font-size:9px;color:rgba(255,255,255,0.35);width:40px;flex-shrink:0;letter-spacing:0.05em;text-transform:uppercase}
-    .adv-bar-wrap{flex:1;height:7px;background:rgba(255,255,255,0.04);border-radius:4px;overflow:hidden}
-    .adv-bar{height:100%;border-radius:4px}
-    .ab-1{background:linear-gradient(90deg,rgba(103,255,212,0.5),rgba(103,255,212,0.9));animation:ab1 5s ease-in-out infinite}
-    .ab-2{background:linear-gradient(90deg,rgba(126,184,255,0.5),rgba(126,184,255,0.9));animation:ab2 5s ease-in-out infinite}
-    .ab-3{background:linear-gradient(90deg,rgba(255,200,87,0.5),rgba(255,200,87,0.85));animation:ab3 5s ease-in-out infinite}
-    @keyframes ab1{0%,100%{width:85%}50%{width:92%}}
-    @keyframes ab2{0%,100%{width:60%}50%{width:68%}}
-    @keyframes ab3{0%,100%{width:34%}50%{width:42%}}
-    .adv-val{font-size:10px;width:30px;text-align:right;flex-shrink:0;font-family:var(--font-mono)}
-    .av-1{color:rgba(103,255,212,0.8)}.av-2{color:rgba(126,184,255,0.8)}.av-3{color:rgba(255,200,87,0.8)}
-    .adv-foot{position:absolute;bottom:0;left:0;right:0;padding:5px 12px;font-size:9px;color:rgba(103,255,212,0.4);letter-spacing:0.14em;text-transform:uppercase;border-top:1px solid rgba(103,255,212,0.07);display:flex;justify-content:space-between;align-items:center}
-    .adv-roas{color:var(--accent);animation:val-pulse 2s ease-in-out infinite}
-
-    /* Personalization — A/B split */
-    .cv-ab{padding:10px 14px;display:flex;flex-direction:column}
-    .ab-header{display:flex;justify-content:space-between;margin-bottom:10px}
-    .ab-label{font-size:9px;color:rgba(103,255,212,0.45);letter-spacing:0.15em;text-transform:uppercase}
-    .ab-variants{display:flex;gap:8px;flex:1}
-    .ab-var{flex:1;border-radius:7px;padding:8px;border:1px solid rgba(103,255,212,0.1);background:rgba(0,0,0,0.3);display:flex;flex-direction:column;gap:4px}
-    .ab-var.winner{border-color:rgba(103,255,212,0.3);background:rgba(103,255,212,0.05)}
-    .ab-var-name{font-size:8px;color:rgba(255,255,255,0.4);letter-spacing:0.12em;text-transform:uppercase}
-    .ab-var-name.w{color:var(--accent)}
-    .ab-cr{font-size:18px;color:#dce8f5;font-family:var(--font-mono);line-height:1}
-    .ab-cr.w{color:var(--accent)}
-    .ab-delta{font-size:9px;color:rgba(255,255,255,0.3)}
-    .ab-delta.up{color:var(--accent)}
-    .ab-bar-row{display:flex;gap:4px;margin-top:6px;align-items:flex-end;height:24px}
-    .ab-mini-bar{flex:1;border-radius:2px;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-duration:4s}
-    .ambar-a{background:rgba(255,255,255,0.12);animation-name:ambar-a}
-    .ambar-b{background:rgba(103,255,212,0.5);box-shadow:0 0 6px rgba(103,255,212,0.2);animation-name:ambar-b}
-    @keyframes ambar-a{0%,100%{height:55%}50%{height:60%}}
-    @keyframes ambar-b{0%,100%{height:78%}50%{height:85%}}
-    .ab-winner-badge{font-size:8px;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;border:1px solid rgba(103,255,212,0.2);padding:1px 6px;border-radius:3px;margin-top:4px;background:rgba(103,255,212,0.06);width:fit-content}
-    .ab-foot{position:absolute;bottom:0;left:0;right:0;padding:5px 12px;font-size:9px;color:rgba(103,255,212,0.4);letter-spacing:0.14em;text-transform:uppercase;border-top:1px solid rgba(103,255,212,0.07);display:flex;justify-content:space-between}
-    .ab-confidence{color:var(--accent);animation:val-pulse 3s ease-in-out infinite}
-
-    /* ── SCOPRI button ── */
-    .card-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-    .btn-scopri{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border:1px solid rgba(103,255,212,0.22);border-radius:999px;background:rgba(103,255,212,0.06);color:var(--accent);font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;text-decoration:none}
-    .btn-scopri:hover{background:rgba(103,255,212,0.14);box-shadow:0 0 18px rgba(103,255,212,0.12)}
-
-    /* ── DISCLAIMER ── */
-    .disclaimer{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;background:rgba(103,255,212,0.04);border:1px solid rgba(103,255,212,0.1);border-radius:10px;margin-bottom:20px;font-size:13px;color:#8a9ab0;line-height:1.65}
-    .disclaimer-icon{color:var(--accent);font-size:16px;flex-shrink:0;margin-top:2px}
-
-    /* ── MODALS ── */
-    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:5000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;backdrop-filter:blur(8px)}
-    .modal-overlay.open{opacity:1;pointer-events:all}
-    .modal-box{background:#080b12;border:1px solid #1b2230;border-radius:16px;width:min(96vw,1000px);max-height:92vh;display:flex;flex-direction:column;box-shadow:0 32px 80px rgba(0,0,0,0.7);transform:translateY(20px);transition:transform 0.3s}
-    .modal-overlay.open .modal-box{transform:translateY(0)}
-    .modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #111827;flex-shrink:0}
-    .modal-title{font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:0.14em;text-transform:uppercase}
-    .modal-close{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);color:#aaa;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
-    .modal-close:hover{background:rgba(255,100,100,0.12);color:#ff6b6b}
-    .modal-body{flex:1;overflow:auto}
-    .modal-iframe{width:100%;height:calc(92vh - 60px);border:none;border-radius:0 0 16px 16px;display:block}
-    .gallery-body{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-    .gallery-img{width:100%;border-radius:10px;border:1px solid #1b2230;cursor:pointer;transition:transform 0.2s,border-color 0.2s;display:block;object-fit:cover;aspect-ratio:4/3}
-    .gallery-img:hover{transform:scale(1.02);border-color:rgba(103,255,212,0.25)}
-    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:6000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.2s}
-    .lightbox.open{opacity:1;pointer-events:all}
-    .lightbox img{max-width:90vw;max-height:88vh;border-radius:8px;object-fit:contain}
-    .lb-close{position:absolute;top:20px;right:24px;width:40px;height:40px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);border-radius:50%;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
-    .lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);border-radius:50%;color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
-    .lb-prev{left:16px}.lb-next{right:16px}
-    .lb-prev:hover,.lb-next:hover,.lb-close:hover{background:rgba(103,255,212,0.12);border-color:rgba(103,255,212,0.25);color:var(--accent)}
-    .lb-counter{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:0.1em}
-
-    /* ── TOOLS MOBILE ARROWS ── */
-    .tools-nav { display:none; justify-content:flex-end; gap:8px; margin-bottom:10px; }
-    @media (max-width: 767px) { .tools-nav { display:flex; } }
-    .tools-arrow {
-      width:36px; height:36px; border-radius:50%;
-      background:rgba(103,255,212,0.06); border:1px solid rgba(103,255,212,0.18);
-      color:var(--accent); font-size:18px; cursor:pointer;
-      display:flex; align-items:center; justify-content:center;
-      transition:all 0.2s; flex-shrink:0;
-    }
-    .tools-arrow:hover { background:rgba(103,255,212,0.14); }
-    .tools-arrow:disabled { opacity:0.25; cursor:default; }
-    /* CRO Funnel visual */
-    .cv-cro{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
-    .cro-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
-    .cro-label{font-size:9px;color:rgba(103,255,212,0.5);letter-spacing:0.16em;text-transform:uppercase}
-    .cro-live{font-size:9px;color:rgba(103,255,212,0.6);display:flex;align-items:center;gap:5px}
-    .cro-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent);animation:ping-dot 1.5s ease infinite}
-    .cro-steps{display:flex;flex-direction:column;gap:6px}
-    .cro-step{display:flex;align-items:center;gap:8px}
-    .cro-step-label{font-size:9px;color:rgba(255,255,255,0.35);width:52px;flex-shrink:0;letter-spacing:0.06em;text-transform:uppercase}
-    .cro-step-bar-wrap{flex:1;height:6px;background:rgba(255,255,255,0.04);border-radius:2px;overflow:hidden}
-    .cro-step-bar{height:100%;border-radius:2px}
-    .csb-1{background:rgba(103,255,212,0.8);animation:csb1 4s ease-in-out infinite}
-    .csb-2{background:rgba(103,255,212,0.6);animation:csb2 4s ease-in-out infinite}
-    .csb-3{background:rgba(103,255,212,0.4);animation:csb3 4s ease-in-out infinite}
-    .csb-4{background:rgba(103,255,212,0.9);box-shadow:0 0 8px rgba(103,255,212,0.3);animation:csb4 4s ease-in-out infinite}
-    @keyframes csb1{0%,100%{width:100%}50%{width:100%}}
-    @keyframes csb2{0%,100%{width:71%}50%{width:75%}}
-    @keyframes csb3{0%,100%{width:48%}50%{width:53%}}
-    @keyframes csb4{0%,100%{width:24%}50%{width:29%}}
-    .cro-step-val{font-size:9px;color:rgba(255,255,255,0.4);width:28px;text-align:right;flex-shrink:0;font-family:var(--font-mono)}
-    .cro-accent{color:var(--accent) !important;animation:val-pulse 2s ease-in-out infinite}
-    .cro-footer{display:flex;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px solid rgba(103,255,212,0.07);font-size:9px;color:rgba(103,255,212,0.4);letter-spacing:0.12em;text-transform:uppercase;margin-top:2px}
-    .cro-delta{color:var(--accent);animation:val-pulse 2s ease-in-out infinite}
-
-
-    /* Instagram Growth visual */
-    .cv-instagram{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
-    .ig-top{display:flex;align-items:center;justify-content:space-between}
-    .ig-label,.ig-year{font-size:9px;letter-spacing:.15em;text-transform:uppercase}
-    .ig-label{color:rgba(103,255,212,.5)}
-    .ig-year{color:var(--accent)}
-    .ig-growth-line{display:flex;align-items:center;gap:7px;margin:2px 0 1px}
-    .ig-line-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 7px rgba(103,255,212,.45);animation:ping-dot 1.8s ease infinite}
-    .ig-line-bar{height:1px;flex:1;background:linear-gradient(90deg,rgba(103,255,212,.15),rgba(103,255,212,.85),rgba(103,255,212,.15));position:relative;overflow:hidden}
-    .ig-line-bar::after{content:'';position:absolute;top:0;left:-25%;width:25%;height:100%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:ig-scan 2.6s linear infinite}
-    @keyframes ig-scan{from{left:-25%}to{left:100%}}
-    .ig-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .ig-metric{background:rgba(0,0,0,.28);border:1px solid rgba(103,255,212,.08);border-radius:7px;padding:9px 10px}
-    .ig-metric span{display:block;font-size:8px;color:rgba(103,255,212,.42);letter-spacing:.14em;margin-bottom:4px}
-    .ig-metric strong{font-size:17px;color:#dce8f5;font-family:var(--font-mono)}
-    .ig-foot{margin-top:auto;padding-top:5px;border-top:1px solid rgba(103,255,212,.07);font-size:9px;color:rgba(103,255,212,.34);letter-spacing:.14em;text-transform:uppercase}
-
-    /* Affiliate visual */
-    .cv-affiliate{padding:10px 14px;display:flex;flex-direction:column;gap:5px}
-    .aff-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
-    .aff-label{font-size:9px;color:rgba(103,255,212,.45);letter-spacing:.15em;text-transform:uppercase}
-    .aff-live{font-size:8px;color:rgba(103,255,212,.4);display:flex;align-items:center;gap:5px;letter-spacing:.08em}
-    .aff-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px rgba(103,255,212,.45);animation:ping-dot 1.5s ease infinite}
-    .aff-network{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:9px}
-    .aff-network span{color:rgba(255,255,255,.45);letter-spacing:.08em}
-    .aff-network strong{font-size:8px;color:rgba(103,255,212,.58);letter-spacing:.1em;font-weight:500}
-    .aff-total{display:flex;align-items:flex-end;justify-content:space-between;margin-top:auto;padding-top:5px}
-    .aff-total span{font-size:8px;color:rgba(103,255,212,.35);letter-spacing:.12em}
-    .aff-total strong{font-size:19px;color:var(--accent);font-family:var(--font-mono);line-height:1}
-
-    /* Chatbot visual */
-    .cv-chat { padding: 10px 14px; display:flex; flex-direction:column; gap:6px; }
+    /* ══ CHAT (Ask GM) ══ */
+    .cv-chat { padding:14px 16px; display:flex; flex-direction:column; gap:8px; }
     .chat-msg { display:flex; gap:8px; align-items:flex-start; }
     .chat-msg.user { flex-direction:row-reverse; }
-    .chat-avatar { width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:7px; font-family:var(--font-mono); flex-shrink:0; margin-top:2px; }
-    .ca-gm { background:rgba(103,255,212,0.12); border:1px solid rgba(103,255,212,0.2); color:var(--accent); }
-    .ca-you { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); color:rgba(255,255,255,0.4); }
-    .chat-bubble { padding:6px 10px; border-radius:8px; font-size:10px; line-height:1.5; max-width:140px; }
-    .cb-gm { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); color:rgba(255,255,255,0.6); border-radius:8px 8px 8px 2px; }
-    .cb-you { background:rgba(103,255,212,0.07); border:1px solid rgba(103,255,212,0.12); color:rgba(103,255,212,0.8); border-radius:8px 8px 2px 8px; }
-    .chat-cursor { display:inline-block; width:1px; height:10px; background:var(--accent); margin-left:2px; animation:blink 0.8s step-end infinite; vertical-align:middle; }
-    .chat-foot { position:absolute; bottom:0; left:0; right:0; padding:5px 12px; font-size:9px; color:rgba(103,255,212,0.4); letter-spacing:0.14em; text-transform:uppercase; border-top:1px solid rgba(103,255,212,0.07); display:flex; align-items:center; gap:6px; }
+    .chat-avatar { width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:8px; font-weight:600; flex-shrink:0; margin-top:2px; }
+    .ca-gm { background:var(--accent-dim); color:var(--accent); }
+    .ca-you { background:var(--card2); color:var(--muted); }
+    .chat-bubble { padding:8px 12px; border-radius:14px; font-size:11px; line-height:1.5; max-width:150px; }
+    .cb-gm { background:var(--card2); color:var(--text); border-bottom-left-radius:4px; }
+    .cb-you { background:var(--accent); color:#fff; border-bottom-right-radius:4px; }
+    .chat-cursor { display:inline-block; width:1px; height:11px; background:var(--accent); margin-left:2px; animation:blink 0.8s step-end infinite; vertical-align:middle; }
+    @keyframes blink { 50%{opacity:0} }
+    .chat-foot { position:absolute; bottom:0; left:0; right:0; padding:8px 14px; font-size:9px; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; border-top:1px solid var(--line-soft); display:flex; align-items:center; gap:6px; }
+
+    /* ══ TOOL VISUALS ══ */
+    .cv-gtm { padding:16px; }
+    .dom-node { display:flex; align-items:center; gap:6px; padding:3px 0; font-size:11px; color:var(--muted); }
+    .dom-indent { width:12px; flex-shrink:0; border-left:1px solid var(--line-soft); margin-left:6px; }
+    .dom-tag { color:var(--accent); }
+    .dom-tag.injected { color:var(--accent); animation:inject-flash 2.4s ease infinite; font-weight:600; }
+    @keyframes inject-flash { 0%,100%{opacity:0.6} 50%{opacity:1} }
+    .dom-attr { color:var(--orange); }
+    .inject-badge { position:absolute; top:12px; right:14px; font-size:8px; color:var(--accent); letter-spacing:0.12em; text-transform:uppercase; border:1px solid var(--accent-dim); padding:3px 8px; border-radius:6px; background:var(--accent-dim); animation:inject-flash 2.4s ease infinite; font-weight:600; }
+    .gtm-foot { position:absolute; bottom:0; left:0; right:0; padding:8px 16px; font-size:9px; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; border-top:1px solid var(--line-soft); display:flex; align-items:center; gap:6px; }
+    .cursor-blink { animation:blink 0.9s step-end infinite; color:var(--accent); }
+
+    .cv-analytics { padding:16px; display:flex; flex-direction:column; gap:10px; }
+    .funnel-row { display:flex; align-items:center; gap:8px; }
+    .funnel-label { font-size:9px; color:var(--muted); width:56px; flex-shrink:0; letter-spacing:0.04em; }
+    .funnel-bar-wrap { flex:1; height:9px; background:var(--card2); border-radius:5px; overflow:hidden; }
+    .funnel-bar { height:100%; border-radius:5px; background:var(--accent); }
+    .fb-1{animation:fb1 4s ease-in-out infinite} .fb-2{animation:fb2 4s ease-in-out infinite;opacity:0.82}
+    .fb-3{animation:fb3 4s ease-in-out infinite;opacity:0.6} .fb-4{animation:fb4 4s ease-in-out infinite;opacity:0.4}
+    @keyframes fb1{0%,100%{width:92%}50%{width:96%}} @keyframes fb2{0%,100%{width:64%}50%{width:70%}}
+    @keyframes fb3{0%,100%{width:38%}50%{width:44%}} @keyframes fb4{0%,100%{width:14%}50%{width:18%}}
+    .funnel-pct { font-size:9px; color:var(--accent); width:30px; text-align:right; flex-shrink:0; font-weight:600; }
+    .funnel-foot { position:absolute; bottom:0; left:0; right:0; padding:8px 16px; font-size:9px; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; border-top:1px solid var(--line-soft); display:flex; justify-content:space-between; }
+
+    .cv-adv { padding:16px; display:flex; flex-direction:column; }
+    .adv-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .adv-title { font-size:9px; color:var(--muted); letter-spacing:0.12em; text-transform:uppercase; }
+    .adv-live { font-size:9px; color:var(--green); display:flex; align-items:center; gap:5px; }
+    .adv-dot { width:5px; height:5px; border-radius:50%; background:var(--green); animation:ping-dot 1.2s ease infinite; }
+    .adv-row { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+    .adv-camp { font-size:9px; color:var(--muted); width:42px; flex-shrink:0; letter-spacing:0.04em; text-transform:uppercase; }
+    .adv-bar-wrap { flex:1; height:8px; background:var(--card2); border-radius:5px; overflow:hidden; }
+    .adv-bar { height:100%; border-radius:5px; background:var(--accent); }
+    .ab-1{animation:ab1 5s ease-in-out infinite} .ab-2{animation:ab2 5s ease-in-out infinite;opacity:0.7} .ab-3{animation:ab3 5s ease-in-out infinite;opacity:0.5}
+    @keyframes ab1{0%,100%{width:85%}50%{width:92%}} @keyframes ab2{0%,100%{width:60%}50%{width:68%}} @keyframes ab3{0%,100%{width:34%}50%{width:42%}}
+    .adv-val { font-size:10px; width:32px; text-align:right; flex-shrink:0; font-weight:600; color:var(--accent); }
+    .adv-foot { position:absolute; bottom:0; left:0; right:0; padding:8px 16px; font-size:9px; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; border-top:1px solid var(--line-soft); display:flex; justify-content:space-between; align-items:center; }
+    .adv-roas { color:var(--green); font-weight:600; }
+
+    .cv-ab { padding:16px; display:flex; flex-direction:column; }
+    .ab-header { margin-bottom:12px; }
+    .ab-label { font-size:9px; color:var(--muted); letter-spacing:0.12em; text-transform:uppercase; }
+    .ab-variants { display:flex; gap:10px; flex:1; }
+    .ab-var { flex:1; border-radius:12px; padding:10px; border:1px solid var(--line-soft); background:var(--card2); display:flex; flex-direction:column; gap:4px; }
+    .ab-var.winner { border-color:var(--accent); background:var(--accent-dim); }
+    .ab-var-name { font-size:8px; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; }
+    .ab-var-name.w { color:var(--accent); }
+    .ab-cr { font-size:20px; color:var(--text); font-weight:700; line-height:1; letter-spacing:-0.02em; }
+    .ab-cr.w { color:var(--accent); }
+    .ab-delta { font-size:9px; color:var(--muted); }
+    .ab-delta.up { color:var(--green); font-weight:600; }
+    .ab-bar-row { display:flex; gap:4px; margin-top:6px; align-items:flex-end; height:24px; }
+    .ab-mini-bar { flex:1; border-radius:3px; }
+    .ambar-a { background:var(--card); } .ambar-b { background:var(--accent); opacity:0.7; }
+    .ab-winner-badge { font-size:8px; color:var(--accent); letter-spacing:0.08em; text-transform:uppercase; border:1px solid var(--accent); padding:2px 7px; border-radius:980px; margin-top:4px; width:fit-content; font-weight:600; }
+    .ab-foot { position:absolute; bottom:0; left:0; right:0; padding:8px 16px; font-size:9px; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; border-top:1px solid var(--line-soft); display:flex; justify-content:space-between; }
+    .ab-confidence { color:var(--accent); font-weight:600; }
+
+    /* ══ CONDOMINIO — featured + phone mockup ══ */
+    .feature { display:grid; grid-template-columns:1fr; gap:40px; align-items:center; max-width:960px; margin:0 auto; }
+    .feature-copy .eyebrow { margin-bottom:16px; }
+    .feature-copy h2 { font-size:clamp(32px,5vw,52px); font-weight:800; letter-spacing:-0.03em; line-height:1.05; margin-bottom:18px; }
+    .feature-copy p { color:var(--muted); font-size:18px; line-height:1.55; margin-bottom:14px; }
+    .feature-copy p strong { color:var(--text); font-weight:600; }
+    .feature-points { list-style:none; padding:0; margin:20px 0 28px; display:flex; flex-direction:column; gap:12px; }
+    .feature-points li { display:flex; align-items:flex-start; gap:12px; color:var(--text); font-size:16px; }
+    .feature-points .fp-icon { flex-shrink:0; width:24px; height:24px; border-radius:50%; background:var(--green-dim); color:var(--green); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; margin-top:1px; }
+    .phone-wrap { display:flex; justify-content:center; }
+    .phone { width:300px; max-width:78vw; aspect-ratio:300/620; background:light-dark(#fff,#0a0a0c); border:10px solid light-dark(#1d1d1f,#2a2a2e); border-radius:48px; box-shadow:var(--shadow-lg); position:relative; overflow:hidden; }
+    .phone::before { content:''; position:absolute; top:0; left:50%; transform:translateX(-50%); width:110px; height:26px; background:light-dark(#1d1d1f,#2a2a2e); border-radius:0 0 16px 16px; z-index:5; }
+    .phone-screen { position:absolute; inset:0; overflow:hidden; background:light-dark(#f5f5f7,#000); }
+    .phone-track { position:absolute; inset:0; display:flex; flex-direction:column; animation:phoneScroll 16s cubic-bezier(0.65,0,0.35,1) infinite; }
+    .phone-slide { flex:0 0 100%; height:100%; padding:42px 16px 16px; display:flex; flex-direction:column; gap:10px; }
+    @keyframes phoneScroll { 0%,20%{transform:translateY(0)} 25%,45%{transform:translateY(-100%)} 50%,70%{transform:translateY(-200%)} 75%,95%{transform:translateY(-300%)} 100%{transform:translateY(0)} }
+    .ph-h { font-size:15px; font-weight:700; letter-spacing:-0.02em; color:var(--text); margin-bottom:2px; }
+    .ph-sub { font-size:10px; color:var(--muted); margin-bottom:8px; }
+    .ph-tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .ph-tile { background:light-dark(#fff,#1c1c1e); border-radius:14px; padding:10px 12px; box-shadow:var(--shadow); }
+    .ph-tile .l { font-size:8px; color:var(--muted); font-weight:500; }
+    .ph-tile .v { font-size:19px; font-weight:700; letter-spacing:-0.03em; margin-top:2px; color:var(--text); }
+    .ph-tile .d { font-size:9px; font-weight:600; }
+    .ph-tile .d.green { color:var(--green); } .ph-tile .d.orange { color:var(--orange); }
+    .ph-card { background:light-dark(#fff,#1c1c1e); border-radius:16px; padding:12px; box-shadow:var(--shadow); }
+    .ph-bars { display:flex; align-items:flex-end; gap:6px; height:90px; margin-top:8px; }
+    .ph-bars .b { flex:1; border-radius:5px 5px 0 0; background:linear-gradient(180deg,var(--accent),var(--accent-dim)); }
+    .ph-list-row { display:flex; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--line-soft); }
+    .ph-list-row:last-child { border-bottom:0; }
+    .ph-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+    .ph-dot.r { background:var(--red); } .ph-dot.o { background:var(--orange); } .ph-dot.y { background:#ffcc00; }
+    .ph-list-row .t { font-size:11px; font-weight:500; color:var(--text); flex:1; }
+    .ph-list-row .t small { display:block; font-size:9px; color:var(--muted); font-weight:400; }
+    .ph-list-row .eu { font-size:11px; font-weight:600; color:var(--text); }
+    .ph-msg { padding:8px 11px; border-radius:14px; font-size:10px; line-height:1.4; max-width:85%; }
+    .ph-msg.u { align-self:flex-end; background:var(--accent); color:#fff; border-bottom-right-radius:4px; }
+    .ph-msg.a { align-self:flex-start; background:light-dark(#e9e9eb,#2c2c2e); color:var(--text); border-bottom-left-radius:4px; }
+    @media (min-width:900px) { .feature { grid-template-columns:1fr 1fr; gap:56px; } }
+    @media (prefers-reduced-motion: reduce) {
+      .phone-track { animation:none; }
+      .funnel-bar,.adv-bar,.cro-step-bar,.ig-line-bar::after { animation:none !important; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TMD97R2M"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
+  <!-- GTM noscript -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TMD97R2M" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-<div class="cursor-dot" id="cursor"></div>
-
-<header class="topbar">
-  <div class="container topbar-inner">
-    <a href="index.html" class="brand">GM</a>
-    <nav>
-      <a href="#Chi sono">Chi sono</a>
-      <a href="#progetti">progetti</a>
-      <a href="#tools">Tools</a>
-      <a href="blog.html">Blog</a>
-    </nav>
-    <a class="header-cta" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-  </div>
-</header>
-
-<main class="container">
-
-  <!-- HERO -->
-  <section class="hero">
-    <span class="eyebrow reveal" style="transition-delay:.1s">Digital systems / marketing / cybernetic drift</span>
-    <h1 class="reveal" style="transition-delay:.25s">Costruisco<br>esperienze<br>digitali.</h1>
-    <p class="hero-copy reveal" style="transition-delay:.4s">Lavoro tra marketing, tecnologia e sperimentazione. Mi interessa il punto in cui il sistema smette di essere solo uno stack di tool e diventa una macchina narrativa, commerciale e comportamentale.</p>
-    <div class="hero-actions reveal" style="transition-delay:.55s">
-      <a class="btn btn-primary" href="#progetti">Scopri i progetti</a>
-      <a class="btn btn-secondary" href="blog.html">Vai al blog</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">Gianmarco Monaco</a>
+      <nav>
+        <a href="#chisono">Chi sono</a>
+        <a href="#condominio">Condominio</a>
+        <a href="#progetti">Progetti</a>
+        <a href="#tools">Tools</a>
+        <a href="blog.html">Blog</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">&#9728;</button>
+      <a class="header-cta" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
-  </section>
+  </header>
 
-  <!-- Chi sono -->
-  <section id="Chi sono">
-    <h2 class="section-title reveal">Chi sono</h2>
-    <div class="Chi sono-layout" style="grid-template-columns:1fr;">
-      <div class="Chi sono-copy reveal reveal-delay-1">
-        <p>Lavoro nel digital marketing e nella tecnologia con focus su CRO, personalizzazione onsite e sistemi martech. Attualmente in forza al più grande gruppo gaming e scommesse in Italia e tra i più rilevanti a livello internazionale, dove seguo la parte di Cro e martech operations per i principali brand del gruppo
-        <p>Questo sito non nasce a scopo di lucro. È un posto dove raccogliere chi sono, quello che faccio, per cercare di darti una panoramica su di me che sia il più completa possibile. Nella sezione blog, trovi qualche riflessione sul futuro e sulla tecnologia che usiamo ogni giorno — dentro e fuori dal lavoro.</p>
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <span class="eyebrow reveal">Digital marketing · Martech · Sistemi</span>
+      <h1 class="reveal reveal-delay-1">Costruisco esperienze digitali.</h1>
+      <p class="hero-copy reveal reveal-delay-2">Lavoro tra marketing, tecnologia e sperimentazione. Mi interessa il punto in cui il sistema smette di essere solo uno stack di tool e diventa una macchina narrativa, commerciale e comportamentale.</p>
+      <div class="hero-actions reveal reveal-delay-3">
+        <a class="btn btn-primary" href="#progetti">Scopri i progetti</a>
+        <a class="btn btn-secondary" href="blog.html">Vai al blog</a>
+      </div>
+    </section>
+
+    <!-- CHI SONO -->
+    <section id="chisono">
+      <div class="section-heading"><h2 class="section-title">Chi sono</h2></div>
+      <div class="about-layout">
+        <div class="about-copy">
+          <p class="reveal">Lavoro nel digital marketing e nella tecnologia con focus su CRO, personalizzazione onsite e sistemi martech. Attualmente in forza al più grande gruppo gaming e scommesse in Italia e tra i più rilevanti a livello internazionale, dove seguo la parte di CRO e martech operations per i principali brand del gruppo.</p>
+          <p class="reveal reveal-delay-1">Questo sito non nasce a scopo di lucro. È un posto dove raccogliere chi sono, quello che faccio, per cercare di darti una panoramica su di me che sia il più completa possibile. Nella sezione blog trovi qualche riflessione sul futuro e sulla tecnologia che usiamo ogni giorno — dentro e fuori dal lavoro.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONDOMINIO — featured -->
+    <section id="condominio">
+      <div class="feature">
+        <div class="feature-copy reveal">
+          <span class="eyebrow">In evidenza · Progetto personale</span>
+          <h2>Il mio condominio, finalmente leggibile.</h2>
+          <p>Ho costruito un'app che legge i documenti del mio condominio, <strong>riassume le novità</strong>, analizza le spese anno per anno e <strong>segnala le incongruenze</strong> — senza falsi allarmi.</p>
+          <ul class="feature-points">
+            <li><span class="fp-icon">&#10003;</span><span>Numeri chiave a colpo d'occhio, come in Wallet</span></li>
+            <li><span class="fp-icon">&#10003;</span><span>Dove vanno i soldi, spese per anno e per voce</span></li>
+            <li><span class="fp-icon">&#10003;</span><span>Controlli ragionati sulle anomalie di spesa</span></li>
+            <li><span class="fp-icon">&#10003;</span><span>Chiedi in italiano: risponde cercando nei dati</span></li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://claude.ai/code/artifact/52b0fb12-25de-4317-bfed-3e4ca6942f5f" target="_blank" rel="noopener noreferrer">Apri la demo &#8594;</a>
+          </div>
+        </div>
+
+        <div class="phone-wrap reveal reveal-delay-1">
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-track">
+                <div class="phone-slide">
+                  <div class="ph-h">Il tuo condominio</div>
+                  <div class="ph-sub">Gestione aggiornata · tutto ok</div>
+                  <div class="ph-tiles">
+                    <div class="ph-tile"><div class="l">Spesa anno</div><div class="v">18.4k&#8364;</div><div class="d green">&#8595; 6%</div></div>
+                    <div class="ph-tile"><div class="l">La tua rata</div><div class="v">1.240&#8364;</div><div class="d">trimestre</div></div>
+                    <div class="ph-tile"><div class="l">Saldo cassa</div><div class="v">3.1k&#8364;</div><div class="d green">positivo</div></div>
+                    <div class="ph-tile"><div class="l">Controlli</div><div class="v">2</div><div class="d orange">da vedere</div></div>
+                  </div>
+                </div>
+                <div class="phone-slide">
+                  <div class="ph-h">Dove vanno i soldi</div>
+                  <div class="ph-sub">Spese per anno, per voce</div>
+                  <div class="ph-card"><div class="ph-bars"><div class="b" style="height:52%"></div><div class="b" style="height:68%"></div><div class="b" style="height:44%"></div><div class="b" style="height:82%"></div><div class="b" style="height:60%"></div></div></div>
+                </div>
+                <div class="phone-slide">
+                  <div class="ph-h">Controlli</div>
+                  <div class="ph-sub">Rifatti a ogni aggiornamento</div>
+                  <div class="ph-card">
+                    <div class="ph-list-row"><span class="ph-dot o"></span><span class="t">Spesa pulizie<small>+38% vs anno scorso</small></span><span class="eu">&#8364;2.1k</span></div>
+                    <div class="ph-list-row"><span class="ph-dot y"></span><span class="t">Doppio contatore<small>da verificare</small></span><span class="eu">&#8364;340</span></div>
+                    <div class="ph-list-row"><span class="ph-dot r"></span><span class="t">Fattura mancante<small>prot. 2024/118</small></span><span class="eu">&#8364;890</span></div>
+                  </div>
+                </div>
+                <div class="phone-slide">
+                  <div class="ph-h">Chiedi</div>
+                  <div class="ph-sub">Domande sui conti, in italiano</div>
+                  <div class="ph-card" style="display:flex;flex-direction:column;gap:8px;">
+                    <div class="ph-msg u">Quanto abbiamo speso per l'ascensore?</div>
+                    <div class="ph-msg a">Nel 2024 &#8364;1.420 in manutenzione, su 3 interventi. L'anno prima &#8364;980.</div>
+                    <div class="ph-msg u">È tanto?</div>
+                    <div class="ph-msg a">In linea con stabili simili. Nessuna anomalia.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGETTI -->
+    <section id="progetti">
+      <div class="section-heading">
+        <h2 class="section-title">Progetti</h2>
+        <p class="section-intro">Build personali, tool e sperimentazioni fuori dal contesto aziendale.</p>
       </div>
 
-    </div>
-  </section>
+      <div class="disclaimer reveal">
+        <span class="disclaimer-icon">&#9432;</span>
+        <span>Quello che vedi qui è solo una parte di ciò che ho fatto. La maggior parte del lavoro svolto — in ambito professionale e con clienti precedenti — è coperto da <strong>accordi di riservatezza che vietano la diffusione di loghi, brand, strategie e risultati</strong>. I progetti esposti sono quelli che posso mostrare liberamente, per la maggior parte condotti negli anni precedenti. I risultati ADV si riferiscono ad attività personali condotte in agenzia e da freelance, altre sono semplicemente delle beta create di recente.</span>
+      </div>
 
-  <!-- progetti -->
-  <section id="progetti">
-    <div class="section-heading reveal">
-      <h2 class="section-title">progetti</h2>
-      <p class="section-intro">Build personali, tool e sperimentazioni fuori dal contesto aziendale.</p>
-    </div>
+      <div class="projects-grid">
 
-    <div class="disclaimer reveal reveal-delay-1">
-      <span class="disclaimer-icon">&#9432;</span>
-      <span>Quello che vedi qui è solo una parte di ciò che ho fatto. La maggior parte del lavoro svolto — in ambito professionale e con clienti precedenti — è coperto da <strong style="color:#c8d4e0">accordi di riservatezza che vietano la diffusione di loghi, brand, strategie e risultati</strong>. I progetti esposti sono quelli che posso mostrare liberamente, per la maggior parte condotti negli anni precedenti. I risultati ADV si riferiscono ad attività personali condotte in agenzia e da freelance, altre sono semplicemente delle beta create di recente.</span>
-    </div>
-
-    <div class="projects-grid">
-
-      <!-- Advertising & E-commerce -->
-      <article class="card reveal reveal-delay-4">
-        <div class="card-visual" style="cursor:pointer" onclick="openGallery()">
-          <div class="cv-results">
-            <div class="cv-stat"><div class="cv-stat-l">Entrate</div><div class="cv-stat-v">29.6k&#8364;</div><div class="cv-stat-d">&#8593; 72.63%</div></div>
-            <div class="cv-stat"><div class="cv-stat-l">ROAS</div><div class="cv-stat-v">34.2x</div><div class="cv-stat-d">&#8593; best camp.</div></div>
-            <div class="cv-stat"><div class="cv-stat-l">Transaz.</div><div class="cv-stat-v">255</div><div class="cv-stat-d">&#8593; 66.67%</div></div>
-            <div class="cv-stat"><div class="cv-stat-l">Conv. rate</div><div class="cv-stat-v">2.73%</div><div class="cv-stat-d">&#8593; 4.56%</div></div>
-          </div>
-          <div class="gallery-hint" id="gallery-hint"><span style="font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:0.14em;text-transform:uppercase;">Visualizza risultati &#8594;</span></div>
-        </div>
-        <span class="card-tag">Advertising / E-commerce</span>
-        <h3>Advertising &amp; E-commerce</h3>
-        <p>Campagne Meta ADV su store e-commerce: ottimizzazione ROAS, scaling budget, struttura inserzioni e misurazione conversioni.</p>
-        <div class="card-actions"><button class="btn-scopri" onclick="openGallery()">Scopri &#8594;</button></div>
-      </article>
-
-      <!-- Instagram Growth -->
-      <article class="card reveal reveal-delay-5">
-        <div class="card-visual cv-instagram">
-          <div class="ig-top">
-            <span class="ig-label">INSTAGRAM GROWTH</span>
-            <span class="ig-year">2020</span>
-          </div>
-          <div class="ig-growth-line">
-            <span class="ig-line-dot"></span>
-            <span class="ig-line-bar"></span>
-            <span class="ig-line-dot"></span>
-          </div>
-          <div class="ig-metrics">
-            <div class="ig-metric">
-              <span>FATTURATO</span>
-              <strong>50K&#8364;+</strong>
+        <!-- Advertising & E-commerce -->
+        <article class="card reveal reveal-delay-1">
+          <div class="card-visual" style="cursor:pointer" onclick="openGallery()">
+            <div class="cv-results">
+              <div class="cv-stat"><div class="cv-stat-l">Entrate</div><div class="cv-stat-v">29.6k&#8364;</div><div class="cv-stat-d">&#8593; 72.6%</div></div>
+              <div class="cv-stat"><div class="cv-stat-l">ROAS</div><div class="cv-stat-v">34.2x</div><div class="cv-stat-d">&#8593; best</div></div>
+              <div class="cv-stat"><div class="cv-stat-l">Transaz.</div><div class="cv-stat-v">255</div><div class="cv-stat-d">&#8593; 66.7%</div></div>
+              <div class="cv-stat"><div class="cv-stat-l">Conv. rate</div><div class="cv-stat-v">2.73%</div><div class="cv-stat-d">&#8593; 4.6%</div></div>
             </div>
-            <div class="ig-metric">
-              <span>PERIODO</span>
-              <strong>12 MESI</strong>
+            <div class="gallery-hint" id="gallery-hint"><span style="font-size:12px;color:#fff;font-weight:600;">Visualizza risultati &#8594;</span></div>
+          </div>
+          <span class="card-tag">Advertising · E-commerce</span>
+          <h3>Advertising &amp; E-commerce</h3>
+          <p>Campagne Meta ADV su store e-commerce: ottimizzazione ROAS, scaling budget, struttura inserzioni e misurazione conversioni.</p>
+          <div class="card-actions"><button class="btn-scopri" onclick="openGallery()">Scopri &#8594;</button></div>
+        </article>
+
+        <!-- Instagram Growth -->
+        <article class="card reveal reveal-delay-2">
+          <div class="card-visual cv-instagram">
+            <div class="ig-top"><span class="ig-label">Instagram growth</span><span class="ig-year">2020–2022</span></div>
+            <div class="ig-growth-line"><span class="ig-line-dot"></span><span class="ig-line-bar"></span><span class="ig-line-dot"></span></div>
+            <div class="ig-metrics">
+              <div class="ig-metric"><span>Fatturato</span><strong>50k&#8364;+</strong></div>
+              <div class="ig-metric"><span>Periodo</span><strong>24 mesi</strong></div>
             </div>
+            <div class="ig-foot">Digital product business</div>
           </div>
-          <div class="ig-foot">DIGITAL PRODUCT BUSINESS</div>
-        </div>
-        <span class="card-tag">Growth Hacking / Instagram</span>
-        <h3>Crescita Instagram &amp; Digital Products</h3>
-        <p>Ho creato e gestito un sito dedicato alla vendita di prodotti legati alla crescita Instagram. Nel periodo 2020-2022 il progetto ha generato oltre 50.000&#8364; di fatturato, combinando acquisizione, gestione del traffico ADV, Seo, Influencer marketing e monetizzazione del progetto. Il nome del brand era Growthy, ed è stato chiuso dopo l'inizio della mia attuale avventura lavorativa</p>
-      </article>
+          <span class="card-tag">Growth Hacking · Instagram</span>
+          <h3>Crescita Instagram &amp; Digital Products</h3>
+          <p>Ho creato e gestito un sito dedicato alla vendita di prodotti legati alla crescita Instagram. Nel periodo 2020-2022 il progetto ha generato oltre 50.000&#8364; di fatturato, combinando acquisizione, gestione del traffico ADV, SEO, influencer marketing e monetizzazione. Il brand si chiamava Growthy, chiuso dopo l'inizio della mia attuale avventura lavorativa.</p>
+        </article>
 
-      <!-- Affiliate Marketing -->
-      <article class="card reveal reveal-delay-5">
-        <div class="card-visual cv-affiliate">
-          <div class="aff-header">
-            <span class="aff-label">AFFILIATE NETWORKS</span>
-            <span class="aff-live"><span class="aff-dot"></span>PERFORMANCE</span>
+        <!-- Affiliate Marketing -->
+        <article class="card reveal reveal-delay-3">
+          <div class="card-visual cv-affiliate">
+            <div class="aff-header"><span class="aff-label">Affiliate networks</span><span class="aff-live"><span class="aff-dot"></span>Performance</span></div>
+            <div class="aff-network"><span>Adverten</span><strong>Commission</strong></div>
+            <div class="aff-network"><span>AdCombo</span><strong>Commission</strong></div>
+            <div class="aff-network"><span>LosPollos</span><strong>Commission</strong></div>
+            <div class="aff-network"><span>Worldfilia</span><strong>Commission</strong></div>
+            <div class="aff-total"><span>Generate in 1 anno</span><strong>12.000&#8364;+</strong></div>
           </div>
-          <div class="aff-network"><span>ADVERTEN</span><strong>COMMISSION</strong></div>
-          <div class="aff-network"><span>ADCOMBO</span><strong>COMMISSION</strong></div>
-          <div class="aff-network"><span>LOSPOLLOS</span><strong>COMMISSION</strong></div>
-          <div class="aff-network"><span>WORLDFILIA</span><strong>COMMISSION</strong></div>
-          <div class="aff-total"><span>GENERATE IN 1 ANNO</span><strong>12.000&#8364;+</strong></div>
-        </div>
-        <span class="card-tag">Affiliate Marketing</span>
-        <h3>Performance &amp; Affiliate Marketing</h3>
-        <p>Ho lavorato come affiliato indipendente su diversi network di affiliazione, tra cui Adverten, AdCombo, LosPollos e Worldfilia. L'attività mi ha permesso di generare oltre 12.000&#8364; di commissioni in un anno attraverso acquisizione, testing delle offerte e ottimizzazione delle performance.</p>
-      </article>
+          <span class="card-tag">Affiliate Marketing</span>
+          <h3>Performance &amp; Affiliate Marketing</h3>
+          <p>Ho lavorato come affiliato indipendente su diversi network — Adverten, AdCombo, LosPollos e Worldfilia — generando oltre 12.000&#8364; di commissioni in un anno, tra acquisizione, testing delle offerte e ottimizzazione delle performance.</p>
+        </article>
 
-      <!-- CRO Professionale card -->
-      <article class="card reveal reveal-delay-5">
-        <div class="card-visual cv-cro">
-          <div class="cro-header">
-            <span class="cro-label">Funnel optimization</span>
-            <span class="cro-live"><span class="cro-dot"></span>ACTIVE</span>
-          </div>
-          <div class="cro-steps">
-            <div class="cro-step">
-              <div class="cro-step-bar-wrap"><div class="cro-step-bar csb-1"></div></div>
-              <span class="cro-step-label">Landing</span>
-              <span class="cro-step-val">100%</span>
+        <!-- CRO Professionale -->
+        <article class="card reveal reveal-delay-4">
+          <div class="card-visual cv-cro">
+            <div class="cro-header"><span class="cro-label">Funnel optimization</span><span class="cro-live"><span class="cro-dot"></span>Active</span></div>
+            <div class="cro-steps">
+              <div class="cro-step"><div class="cro-step-bar-wrap"><div class="cro-step-bar csb-1"></div></div><span class="cro-step-label">Landing</span><span class="cro-step-val">100%</span></div>
+              <div class="cro-step"><div class="cro-step-bar-wrap"><div class="cro-step-bar csb-2"></div></div><span class="cro-step-label">Step 1</span><span class="cro-step-val">71%</span></div>
+              <div class="cro-step"><div class="cro-step-bar-wrap"><div class="cro-step-bar csb-3"></div></div><span class="cro-step-label">Step 2</span><span class="cro-step-val">48%</span></div>
+              <div class="cro-step"><div class="cro-step-bar-wrap"><div class="cro-step-bar csb-4"></div></div><span class="cro-step-label">Converted</span><span class="cro-step-val cro-accent">24%</span></div>
             </div>
-            <div class="cro-step">
-              <div class="cro-step-bar-wrap"><div class="cro-step-bar csb-2"></div></div>
-              <span class="cro-step-label">Step 1</span>
-              <span class="cro-step-val">71%</span>
-            </div>
-            <div class="cro-step">
-              <div class="cro-step-bar-wrap"><div class="cro-step-bar csb-3"></div></div>
-              <span class="cro-step-label">Step 2</span>
-              <span class="cro-step-val">48%</span>
-            </div>
-            <div class="cro-step">
-              <div class="cro-step-bar-wrap"><div class="cro-step-bar csb-4"></div></div>
-              <span class="cro-step-label">Converted</span>
-              <span class="cro-step-val cro-accent">24%</span>
-            </div>
+            <div class="cro-footer"><span>Conversion rate</span><span class="cro-delta">&#8593; +38% vs baseline</span></div>
           </div>
-          <div class="cro-footer">
-            <span>Conversion rate</span>
-            <span class="cro-delta">&#8593; +38% vs baseline</span>
-          </div>
-        </div>
-        <span class="card-tag">CRO / Growth / NDA</span>
-        <h3>Ottimizzazione funnel & metriche business</h3>
-        <p>Lavoro su funnel di registrazione, percorsi di acquisizione e ottimizzazione di metriche chiave come i primi depositi, i tassi di conversione e il comportamento degli utenti lungo il percorso d'acquisto — in ambito gaming, e-commerce e digital.</p>
-        <p style="font-size:13px;color:var(--muted);margin-top:10px;font-family:var(--font-mono);letter-spacing:0.05em;">&#128274; Dettagli coperti da NDA.</p>
-      </article>
+          <span class="card-tag">CRO · Growth · NDA</span>
+          <h3>Ottimizzazione funnel &amp; metriche business</h3>
+          <p>Lavoro su funnel di registrazione, percorsi di acquisizione e ottimizzazione di metriche chiave come i primi depositi, i tassi di conversione e il comportamento degli utenti lungo il percorso d'acquisto — in ambito gaming, e-commerce e digital.</p>
+          <p style="font-size:13px;color:var(--muted);margin-top:10px;">&#128274; Dettagli coperti da NDA.</p>
+        </article>
 
-            <!-- Chatbot card -->
-      <article class="card reveal reveal-delay-5">
-        <div class="card-visual cv-chat">
-          <div class="chat-msg">
-            <div class="chat-avatar ca-gm">GM</div>
-            <div class="chat-bubble cb-gm">Ciao! Chiedimi qualsiasi cosa sul mio percorso professionale.</div>
+        <!-- Chatbot -->
+        <article class="card reveal reveal-delay-5">
+          <div class="card-visual cv-chat">
+            <div class="chat-msg"><div class="chat-avatar ca-gm">GM</div><div class="chat-bubble cb-gm">Ciao! Chiedimi qualsiasi cosa sul mio percorso professionale.</div></div>
+            <div class="chat-msg user"><div class="chat-avatar ca-you">Tu</div><div class="chat-bubble cb-you">Hai esperienza con Dynamic Yield?</div></div>
+            <div class="chat-msg"><div class="chat-avatar ca-gm">GM</div><div class="chat-bubble cb-gm">Sì, certificato Business e Technical Expert...<span class="chat-cursor"></span></div></div>
+            <div class="chat-foot"><span style="width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block"></span>AI · Gemini Studio</div>
           </div>
-          <div class="chat-msg user">
-            <div class="chat-avatar ca-you">Tu</div>
-            <div class="chat-bubble cb-you">Hai esperienza con Dynamic Yield?</div>
-          </div>
-          <div class="chat-msg">
-            <div class="chat-avatar ca-gm">GM</div>
-            <div class="chat-bubble cb-gm">Sì, sono certificato sia Business che Technical Expert...<span class="chat-cursor"></span></div>
-          </div>
-          <div class="chat-foot"><span style="width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block;box-shadow:0 0 6px var(--accent)"></span>AI powered · Claude</div>
-        </div>
-        <span class="card-tag">AI / Gemini Studio</span>
-        <h3>Ask GM</h3>
-        <p>Un assistente AI addestrato sul mio CV e percorso professionale creato con Claude. Fai domande su competenze, esperienze e progetti — risponde in prima persona.</p>
-        <div class="card-actions"><button class="btn-scopri" onclick="openIframe('chatbot.html','Ask GM — AI Assistant')">Prova →</button></div>
-      </article>
+          <span class="card-tag">AI · Assistant</span>
+          <h3>Ask GM</h3>
+          <p>Un assistente AI addestrato sul mio CV e percorso professionale. Fai domande su competenze, esperienze e progetti — risponde in prima persona.</p>
+          <div class="card-actions"><button class="btn-scopri" onclick="openIframe('chatbot.html','Ask GM')">Prova &#8594;</button></div>
+        </article>
 
-    </div>
-  </section>
+      </div>
+    </section>
 
-  <!-- TOOLS -->
-  <section id="tools">
-    <div class="section-heading reveal">
-      <h2 class="section-title">Tools & Platforms</h2>
-      <p class="section-intro">Una selezione dei principali strumenti e ambiti operativi su cui ho lavorato.</p>
-    </div>
-    <div class="tools-nav">
-      <button class="tools-arrow" id="tools-prev" onclick="toolsScroll(-1)">&#8249;</button>
-      <button class="tools-arrow" id="tools-next" onclick="toolsScroll(1)">&#8250;</button>
-    </div>
-    <div class="tools-strip" id="tools-strip">
+    <!-- TOOLS -->
+    <section id="tools">
+      <div class="section-heading">
+        <h2 class="section-title">Tools &amp; Platforms</h2>
+        <p class="section-intro">Una selezione dei principali strumenti e ambiti operativi su cui ho lavorato.</p>
+      </div>
+      <div class="tools-nav">
+        <button class="tools-arrow" id="tools-prev" onclick="toolsScroll(-1)">&#8249;</button>
+        <button class="tools-arrow" id="tools-next" onclick="toolsScroll(1)">&#8250;</button>
+      </div>
+      <div class="tools-strip" id="tools-strip">
 
-      <!-- GTM — DOM injection visual -->
-      <article class="tool-tab reveal reveal-delay-1">
-        <div class="card-visual cv-gtm">
-          <div class="inject-badge">INJECTING</div>
-          <div class="dom-tree">
+        <article class="tool-tab reveal reveal-delay-1">
+          <div class="card-visual cv-gtm">
+            <div class="inject-badge">Injecting</div>
             <div class="dom-node"><span class="dom-tag">&lt;body&gt;</span></div>
             <div class="dom-node"><span class="dom-indent"></span><span class="dom-tag">&lt;header&gt;</span></div>
             <div class="dom-node"><span class="dom-indent"></span><span class="dom-indent"></span><span class="dom-attr">class="nav"</span></div>
-            <div class="dom-node hl"><span class="dom-indent"></span><span class="dom-tag injected">&lt;div</span> <span class="dom-attr">id="dy-popup"</span><span class="dom-tag injected">&gt;</span><span style="color:rgba(103,255,212,0.5);font-size:9px"> &#8592; injected</span></div>
+            <div class="dom-node"><span class="dom-indent"></span><span class="dom-tag injected">&lt;div</span> <span class="dom-attr">id="dy-popup"</span><span class="dom-tag injected">&gt;</span></div>
             <div class="dom-node"><span class="dom-indent"></span><span class="dom-tag">&lt;main&gt;</span></div>
+            <div class="gtm-foot"><span>GTM</span><span class="cursor-blink">&#9611;</span><span>Custom HTML tag</span></div>
           </div>
-          <div class="gtm-foot"><span>GTM</span><span class="cursor-blink">&#9611;</span><span style="color:rgba(103,255,212,0.3)">Custom HTML tag</span></div>
-        </div>
-        <span class="tool-label">01</span>
-        <h3>GTM & Front-end</h3>
-        <p>Utilizzo <strong>Google Tag Manager</strong> per manipolazione del DOM, injection di <strong>CSS</strong>, <strong>JS</strong> e <strong>HTML</strong>, gestione attivatori e interventi rapidi su flussi digitali.</p>
-        <p>Ho lavorato su contesti <strong>SPA Angular</strong>, gestendo trigger e variazioni di stato su navigazioni dinamiche.</p>
-      </article>
+          <span class="tool-label">01</span>
+          <h3>GTM &amp; Front-end</h3>
+          <p>Utilizzo <strong>Google Tag Manager</strong> per manipolazione del DOM, injection di CSS, JS e HTML, gestione attivatori e interventi rapidi su flussi digitali.</p>
+          <p>Ho lavorato su contesti <strong>SPA Angular</strong>, gestendo trigger e variazioni di stato su navigazioni dinamiche.</p>
+        </article>
 
-      <!-- Analytics — Funnel visual -->
-      <article class="tool-tab reveal reveal-delay-2">
-        <div class="card-visual cv-analytics">
-          <div class="funnel-row"><span class="funnel-label">Sessions</span><div class="funnel-bar-wrap"><div class="funnel-bar fb-1"></div></div><span class="funnel-pct">100%</span></div>
-          <div class="funnel-row"><span class="funnel-label">Engaged</span><div class="funnel-bar-wrap"><div class="funnel-bar fb-2"></div></div><span class="funnel-pct">64%</span></div>
-          <div class="funnel-row"><span class="funnel-label">Add cart</span><div class="funnel-bar-wrap"><div class="funnel-bar fb-3"></div></div><span class="funnel-pct">38%</span></div>
-          <div class="funnel-row"><span class="funnel-label">Purchase</span><div class="funnel-bar-wrap"><div class="funnel-bar fb-4"></div></div><span class="funnel-pct">14%</span></div>
-          <div class="funnel-foot"><span>Conv. rate</span><span>2.73% <span style="color:rgba(103,255,212,0.55)">&#8593; 4.56%</span></span></div>
-        </div>
-        <span class="tool-label">02</span>
-        <h3>Analytics</h3>
-        <p>Strumenti di analisi quantitativa e qualitativa per leggere funnel, comportamenti, attriti e pattern di navigazione.</p>
-        <p>Tool: <strong>Contentsquare</strong>, <strong>GA4</strong>, <strong>Hotjar</strong>, <strong>Mouseflow</strong>, <strong>Glassbox</strong>, <strong>FullStory</strong>.</p>
-      </article>
-
-      <!-- Advertising — ROAS bars -->
-      <article class="tool-tab reveal reveal-delay-3">
-        <div class="card-visual cv-adv">
-          <div class="adv-header">
-            <span class="adv-title">Meta ADV — ROAS</span>
-            <span class="adv-live"><span class="adv-dot"></span>LIVE</span>
+        <article class="tool-tab reveal reveal-delay-2">
+          <div class="card-visual cv-analytics">
+            <div class="funnel-row"><span class="funnel-label">Sessions</span><div class="funnel-bar-wrap"><div class="funnel-bar fb-1"></div></div><span class="funnel-pct">100%</span></div>
+            <div class="funnel-row"><span class="funnel-label">Engaged</span><div class="funnel-bar-wrap"><div class="funnel-bar fb-2"></div></div><span class="funnel-pct">64%</span></div>
+            <div class="funnel-row"><span class="funnel-label">Add cart</span><div class="funnel-bar-wrap"><div class="funnel-bar fb-3"></div></div><span class="funnel-pct">38%</span></div>
+            <div class="funnel-row"><span class="funnel-label">Purchase</span><div class="funnel-bar-wrap"><div class="funnel-bar fb-4"></div></div><span class="funnel-pct">14%</span></div>
+            <div class="funnel-foot"><span>Conv. rate</span><span style="color:var(--accent);font-weight:600">2.73%</span></div>
           </div>
-          <div class="adv-row"><span class="adv-camp">Camp.1</span><div class="adv-bar-wrap"><div class="adv-bar ab-1"></div></div><span class="adv-val av-1">34x</span></div>
-          <div class="adv-row"><span class="adv-camp">Camp.2</span><div class="adv-bar-wrap"><div class="adv-bar ab-2"></div></div><span class="adv-val av-2">10x</span></div>
-          <div class="adv-row"><span class="adv-camp">Camp.3</span><div class="adv-bar-wrap"><div class="adv-bar ab-3"></div></div><span class="adv-val av-3">8x</span></div>
-          <div class="adv-foot"><span>Avg ROAS</span><span class="adv-roas">&#8593; 17.3x</span></div>
-        </div>
-        <span class="tool-label">03</span>
-        <h3>Advertising</h3>
-        <p>Attivazioni e gestione campagne con focus su <strong>Meta ADV</strong>, in coordinamento con obiettivi di acquisizione, misurazione e ottimizzazione delle performance.</p>
-      </article>
+          <span class="tool-label">02</span>
+          <h3>Analytics</h3>
+          <p>Analisi quantitativa e qualitativa per leggere funnel, comportamenti, attriti e pattern di navigazione.</p>
+          <p>Tool: <strong>Contentsquare</strong>, <strong>GA4</strong>, <strong>Hotjar</strong>, <strong>Mouseflow</strong>, <strong>Glassbox</strong>, <strong>FullStory</strong>.</p>
+        </article>
 
-      <!-- Personalization — A/B split -->
-      <article class="tool-tab reveal reveal-delay-4">
-        <div class="card-visual cv-ab">
-          <div class="ab-header"><span class="ab-label">A/B Test — Dynamic Yield</span></div>
-          <div class="ab-variants">
-            <div class="ab-var">
-              <div class="ab-var-name">Variant A</div>
-              <div class="ab-cr">3.1%</div>
-              <div class="ab-delta">baseline</div>
-              <div class="ab-bar-row"><div class="ab-mini-bar ambar-a" style="height:55%"></div><div class="ab-mini-bar ambar-a" style="height:48%"></div><div class="ab-mini-bar ambar-a" style="height:60%"></div><div class="ab-mini-bar ambar-a" style="height:52%"></div></div>
+        <article class="tool-tab reveal reveal-delay-3">
+          <div class="card-visual cv-adv">
+            <div class="adv-header"><span class="adv-title">Meta ADV · ROAS</span><span class="adv-live"><span class="adv-dot"></span>Live</span></div>
+            <div class="adv-row"><span class="adv-camp">Camp.1</span><div class="adv-bar-wrap"><div class="adv-bar ab-1"></div></div><span class="adv-val">34x</span></div>
+            <div class="adv-row"><span class="adv-camp">Camp.2</span><div class="adv-bar-wrap"><div class="adv-bar ab-2"></div></div><span class="adv-val">10x</span></div>
+            <div class="adv-row"><span class="adv-camp">Camp.3</span><div class="adv-bar-wrap"><div class="adv-bar ab-3"></div></div><span class="adv-val">8x</span></div>
+            <div class="adv-foot"><span>Avg ROAS</span><span class="adv-roas">&#8593; 17.3x</span></div>
+          </div>
+          <span class="tool-label">03</span>
+          <h3>Advertising</h3>
+          <p>Attivazioni e gestione campagne con focus su <strong>Meta ADV</strong>, in coordinamento con obiettivi di acquisizione, misurazione e ottimizzazione delle performance.</p>
+        </article>
+
+        <article class="tool-tab reveal reveal-delay-4">
+          <div class="card-visual cv-ab">
+            <div class="ab-header"><span class="ab-label">A/B Test · Dynamic Yield</span></div>
+            <div class="ab-variants">
+              <div class="ab-var"><div class="ab-var-name">Variant A</div><div class="ab-cr">3.1%</div><div class="ab-delta">baseline</div><div class="ab-bar-row"><div class="ab-mini-bar ambar-a" style="height:55%"></div><div class="ab-mini-bar ambar-a" style="height:48%"></div><div class="ab-mini-bar ambar-a" style="height:60%"></div><div class="ab-mini-bar ambar-a" style="height:52%"></div></div></div>
+              <div class="ab-var winner"><div class="ab-var-name w">Variant B</div><div class="ab-cr w">4.7%</div><div class="ab-delta up">&#8593; +51.6%</div><div class="ab-bar-row"><div class="ab-mini-bar ambar-b" style="height:78%"></div><div class="ab-mini-bar ambar-b" style="height:82%"></div><div class="ab-mini-bar ambar-b" style="height:75%"></div><div class="ab-mini-bar ambar-b" style="height:85%"></div></div><div class="ab-winner-badge">&#10003; Winner</div></div>
             </div>
-            <div class="ab-var winner">
-              <div class="ab-var-name w">Variant B</div>
-              <div class="ab-cr w">4.7%</div>
-              <div class="ab-delta up">&#8593; +51.6%</div>
-              <div class="ab-bar-row"><div class="ab-mini-bar ambar-b" style="height:78%"></div><div class="ab-mini-bar ambar-b" style="height:82%"></div><div class="ab-mini-bar ambar-b" style="height:75%"></div><div class="ab-mini-bar ambar-b" style="height:85%"></div></div>
-              <div class="ab-winner-badge">&#10003; WINNER</div>
-            </div>
+            <div class="ab-foot"><span>Confidence</span><span class="ab-confidence">96.2%</span></div>
           </div>
-          <div class="ab-foot"><span>Confidence</span><span class="ab-confidence">96.2%</span></div>
-        </div>
-        <span class="tool-label">04</span>
-        <h3>Personalization</h3>
-        <p>Personalizzazione dell'esperienza utente attraverso <strong>Dynamic Yield</strong>: targeting, contenuti dinamici, test e attivazioni onsite orientate a conversione e rilevanza.</p>
-      </article>
+          <span class="tool-label">04</span>
+          <h3>Personalization</h3>
+          <p>Personalizzazione dell'esperienza utente attraverso <strong>Dynamic Yield</strong>: targeting, contenuti dinamici, test e attivazioni onsite orientate a conversione e rilevanza.</p>
+        </article>
 
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog">
+      <div class="section-heading">
+        <h2 class="section-title">Dal blog</h2>
+        <p class="section-intro">Riflessioni su tech e sistemi digitali.</p>
+      </div>
+      <div class="blog-grid" id="homepage-blog"></div>
+      <div style="text-align:center;margin-top:36px;"><a class="btn btn-secondary" href="blog.html">Vedi tutti gli articoli</a></div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section id="newsletter">
+      <div class="section-heading"><h2 class="section-title">Newsletter</h2><p class="section-intro">Niente spam. Solo segnale.</p></div>
+      <div class="reveal" style="max-width:560px;margin:0 auto;">
+        <iframe width="540" height="380" src="https://1ba1dc10.sibforms.com/serve/MUIFAM3sJm71f89-zPYES70aJYpKGbcHFzlB8qS6uEI-KetC68LReXd5uL_HUylijY0bWZAwMv5YkZS4DxI1f4ory6SOTk2KVSFtRL2LEAwu0ZMC-R8ZqxKvX2hQwbkCdyukOIFFYlmgNGq6zC9yfXlEo8_2YvrrciCXfWLMDqe1bXQMjHO7wzh4YtdLQre5NNM4pkyCldvcQf1KpA==" frameborder="0" scrolling="auto" allowfullscreen style="display:block;margin:0 auto;max-width:100%;border:none;border-radius:14px;"></iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="container footer">
+    <div class="footer-badge"><span>&#10022;</span>No WordPress. No Webflow. Just code.</div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="cookie-policy.html">Cookie Policy</a>
     </div>
-  </section>
+    <div>&#169; 2026 Gianmarco Monaco</div>
+  </footer>
 
-  <!-- BLOG -->
-  <section id="blog">
-    <div class="section-heading reveal">
-      <h2 class="section-title">Dal blog</h2>
-      <p class="section-intro">Ultimi articoli su marketing, tecnologia e sistemi digitali. <a href="blog.html" style="color:var(--accent)">Vedi tutti →</a></p>
-    </div>
-    <div class="blog-grid" id="homepage-blog" style="margin-top:20px"></div>
-  </section>
-
-  <!-- NEWSLETTER -->
-  <section id="newsletter" style="padding:48px 0 20px;">
-    <div class="section-heading reveal">
-      <h2 class="section-title">Newsletter</h2>
-    </div>
-    <div class="reveal reveal-delay-1" style="max-width:560px;">
-      <iframe width="540" height="380" src="https://1ba1dc10.sibforms.com/serve/MUIFAM3sJm71f89-zPYES70aJYpKGbcHFzlB8qS6uEI-KetC68LReXd5uL_HUylijY0bWZAwMv5YkZS4DxI1f4ory6SOTk2KVSFtRL2LEAwu0ZMC-R8ZqxKvX2hQwbkCdyukOIFFYlmgNGq6zC9yfXlEo8_2YvrrciCXfWLMDqe1bXQMjHO7wzh4YtdLQre5NNM4pkyCldvcQf1KpA==" frameborder="0" scrolling="auto" allowfullscreen style="display:block;margin-left:auto;margin-right:auto;max-width:100%;border:none;border-radius:10px;"></iframe>
-    </div>
-  </section>
-
-</main>
-
-<footer class="container footer">
-  <div>&#169; 2026 Gianmarco Monaco</div>
-  <span class="footer-badge"><span class="footer-badge-icon">&#10022;</span>No WordPress. No Webflow. Just code.</span>
-  <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
-    <a href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
-    <a href="privacy.html" style="color:var(--muted);font-size:9px;">Privacy Policy</a>
-    <a href="cookie-policy.html" style="color:var(--muted);font-size:9px;">Cookie Policy</a>
-  </div>
-</footer>
-
-<!-- IFRAME MODAL -->
-<div class="modal-overlay" id="iframe-modal">
-  <div class="modal-box">
-    <div class="modal-hdr">
-      <span class="modal-title" id="iframe-title">&#8212;</span>
-      <button class="modal-close" onclick="closeModal('iframe-modal')">&#10005;</button>
-    </div>
-    <div class="modal-body">
-      <iframe class="modal-iframe" id="modal-iframe" src="" title="Demo"></iframe>
+  <!-- IFRAME MODAL -->
+  <div class="modal-overlay" id="iframe-modal">
+    <div class="modal-box">
+      <div class="modal-hdr"><span class="modal-title" id="iframe-title">&#8212;</span><button class="modal-close" onclick="closeModal('iframe-modal')">&#10005;</button></div>
+      <div class="modal-body"><iframe class="modal-iframe" id="modal-iframe" src="" title="Demo"></iframe></div>
     </div>
   </div>
-</div>
 
-<!-- GALLERY MODAL -->
-<div class="modal-overlay" id="gallery-modal">
-  <div class="modal-box">
-    <div class="modal-hdr">
-      <span class="modal-title">Advertising &amp; E-commerce &#8212; ADV</span>
-      <button class="modal-close" onclick="closeModal('gallery-modal')">&#10005;</button>
-    </div>
-    <div class="modal-body">
-      <div class="gallery-body">
-        <img class="gallery-img" src="images/risultati_1.jpg" alt="Panoramica e-commerce +72.63%" onclick="openLightbox(0)">
-        <img class="gallery-img" src="images/risultati_2.jpg" alt="Meta ADV ROAS campagne" onclick="openLightbox(1)">
-        <img class="gallery-img" src="images/risultati_3.jpg" alt="GA4 obiettivi conversion rate" onclick="openLightbox(2)">
-        <img class="gallery-img" src="images/risultati_4.jpg" alt="Vendite totali +544%" onclick="openLightbox(3)">
-        <img class="gallery-img" src="images/risultati_5.jpg" alt="251 spesi 2412 incassati" onclick="openLightbox(4)">
-        <img class="gallery-img" src="images/risultati_6.jpg" alt="ROAS medio 8.68x" onclick="openLightbox(5)">
+  <!-- GALLERY MODAL -->
+  <div class="modal-overlay" id="gallery-modal">
+    <div class="modal-box">
+      <div class="modal-hdr"><span class="modal-title">Advertising &amp; E-commerce</span><button class="modal-close" onclick="closeModal('gallery-modal')">&#10005;</button></div>
+      <div class="modal-body">
+        <div class="gallery-body">
+          <img class="gallery-img" src="images/risultati_1.jpg" alt="Panoramica e-commerce" onclick="openLightbox(0)">
+          <img class="gallery-img" src="images/risultati_2.jpg" alt="Meta ADV ROAS" onclick="openLightbox(1)">
+          <img class="gallery-img" src="images/risultati_3.jpg" alt="GA4 conversion rate" onclick="openLightbox(2)">
+          <img class="gallery-img" src="images/risultati_4.jpg" alt="Vendite totali" onclick="openLightbox(3)">
+          <img class="gallery-img" src="images/risultati_5.jpg" alt="Spesa e incasso" onclick="openLightbox(4)">
+          <img class="gallery-img" src="images/risultati_6.jpg" alt="ROAS medio" onclick="openLightbox(5)">
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox">
-  <button class="lb-close" onclick="closeLightbox()">&#10005;</button>
-  <button class="lb-prev" onclick="lbNav(-1)">&#8249;</button>
-  <img id="lb-img" src="" alt="">
-  <button class="lb-next" onclick="lbNav(1)">&#8250;</button>
-  <div class="lb-counter" id="lb-counter"></div>
-</div>
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" onclick="closeLightbox()">&#10005;</button>
+    <button class="lb-prev" onclick="lbNav(-1)">&#8249;</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-next" onclick="lbNav(1)">&#8250;</button>
+    <div class="lb-counter" id="lb-counter"></div>
+  </div>
 
-<script>
-  const cursor = document.getElementById('cursor');
-  if (window.matchMedia('(pointer: coarse)').matches) { cursor.style.display='none'; }
-  document.addEventListener('mousemove', e => { cursor.style.left=e.clientX+'px'; cursor.style.top=e.clientY+'px'; });
-  document.querySelectorAll('a,button,.card,.tool-tab,.focus-card').forEach(el => {
-    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-  });
-  document.addEventListener('mouseleave', () => cursor.style.opacity='0');
-  document.addEventListener('mouseenter', () => cursor.style.opacity='1');
+  <script>
+    (function(){
+      var root=document.documentElement, btn=document.getElementById('theme-toggle');
+      function cur(){ return root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); }
+      function icon(){ btn.innerHTML = cur()==='dark' ? '&#9728;' : '&#9790;'; }
+      icon();
+      btn.addEventListener('click', function(){ var n=cur()==='dark'?'light':'dark'; root.setAttribute('data-theme',n); try{localStorage.setItem('theme',n);}catch(e){} icon(); });
+    })();
 
-  const hint = document.getElementById('gallery-hint');
-  const advVis = document.querySelector('.cv-results');
-  if(advVis && hint){
-    advVis.addEventListener('mouseenter', () => hint.style.opacity='1');
-    advVis.addEventListener('mouseleave', () => hint.style.opacity='0');
-  }
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold:0.08, rootMargin:'0px 0px -40px 0px' });
+    document.querySelectorAll('.hero .reveal').forEach(function(el,i){ setTimeout(function(){ el.classList.add('visible'); }, 80 + i*140); });
+    document.querySelectorAll('.reveal:not(.hero .reveal)').forEach(function(el){ obs.observe(el); });
 
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
-  }, { threshold:0.1, rootMargin:'0px 0px -40px 0px' });
-  document.querySelectorAll('.hero .reveal').forEach((el,i) => setTimeout(() => el.classList.add('visible'), 80+i*160));
-  document.querySelectorAll('.reveal:not(.hero .reveal)').forEach(el => obs.observe(el));
+    document.querySelectorAll('main section[id]').forEach(function(s){
+      new IntersectionObserver(function(ent){
+        if(ent[0].isIntersecting){
+          document.querySelectorAll('nav a').forEach(function(a){ a.classList.remove('active'); });
+          var a = document.querySelector('nav a[href="#'+s.id+'"]'); if(a) a.classList.add('active');
+        }
+      }, { threshold:0.4 }).observe(s);
+    });
 
-  document.querySelectorAll('section[id]').forEach(s => {
-    new IntersectionObserver(([e]) => {
-      if(e.isIntersecting){
-        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
-        const a = document.querySelector('nav a[href="#'+s.id+'"]');
-        if(a) a.classList.add('active');
-      }
-    }, { threshold:0.4 }).observe(s);
-  });
+    function openIframe(src, title){ document.getElementById('modal-iframe').src = src; document.getElementById('iframe-title').textContent = title; document.getElementById('iframe-modal').classList.add('open'); document.body.style.overflow='hidden'; }
+    function openGallery(){ document.getElementById('gallery-modal').classList.add('open'); document.body.style.overflow='hidden'; }
+    function closeModal(id){ document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; if(id==='iframe-modal') setTimeout(function(){ document.getElementById('modal-iframe').src=''; }, 300); }
+    document.querySelectorAll('.modal-overlay').forEach(function(m){ m.addEventListener('click', function(e){ if(e.target===m) closeModal(m.id); }); });
+    window.openIframe=openIframe; window.openGallery=openGallery; window.closeModal=closeModal;
 
-  function openIframe(src, title){
-    document.getElementById('modal-iframe').src = src;
-    document.getElementById('iframe-title').textContent = title;
-    document.getElementById('iframe-modal').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function openGallery(){
-    document.getElementById('gallery-modal').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeModal(id){
-    document.getElementById(id).classList.remove('open');
-    document.body.style.overflow = '';
-    if(id==='iframe-modal') setTimeout(() => document.getElementById('modal-iframe').src='', 300);
-  }
-  document.querySelectorAll('.modal-overlay').forEach(m => {
-    m.addEventListener('click', e => { if(e.target===m) closeModal(m.id); });
-  });
+    var hint=document.getElementById('gallery-hint'), advVis=document.querySelector('.cv-results');
+    if(advVis && hint){ advVis.addEventListener('mouseenter', function(){ hint.style.opacity='1'; }); advVis.addEventListener('mouseleave', function(){ hint.style.opacity='0'; }); }
 
-  const lbImgs = ['images/risultati_1.jpg','images/risultati_2.jpg','images/risultati_3.jpg','images/risultati_4.jpg','images/risultati_5.jpg','images/risultati_6.jpg'];
-  let lbIdx = 0;
-  function openLightbox(i){ lbIdx=i; updateLb(); document.getElementById('lightbox').classList.add('open'); }
-  function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
-  function lbNav(dir){ lbIdx=(lbIdx+dir+lbImgs.length)%lbImgs.length; updateLb(); }
-  function updateLb(){ document.getElementById('lb-img').src=lbImgs[lbIdx]; document.getElementById('lb-counter').textContent=(lbIdx+1)+' / '+lbImgs.length; }
+    var lbImgs=['images/risultati_1.jpg','images/risultati_2.jpg','images/risultati_3.jpg','images/risultati_4.jpg','images/risultati_5.jpg','images/risultati_6.jpg'], lbIdx=0;
+    function openLightbox(i){ lbIdx=i; updateLb(); document.getElementById('lightbox').classList.add('open'); }
+    function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
+    function lbNav(d){ lbIdx=(lbIdx+d+lbImgs.length)%lbImgs.length; updateLb(); }
+    function updateLb(){ document.getElementById('lb-img').src=lbImgs[lbIdx]; document.getElementById('lb-counter').textContent=(lbIdx+1)+' / '+lbImgs.length; }
+    window.openLightbox=openLightbox; window.closeLightbox=closeLightbox; window.lbNav=lbNav;
 
-  // Tools strip arrow scroll
-  function toolsScroll(dir) {
-    const strip = document.getElementById('tools-strip');
-    const cardW = strip.querySelector('.tool-tab').offsetWidth + 14;
-    strip.scrollBy({ left: dir * cardW, behavior: 'smooth' });
-  }
-  // Load latest 3 posts
-  fetch('posts-index.json')
-    .then(r => r.ok ? r.json() : [])
-    .then(posts => {
-      const grid = document.getElementById('homepage-blog');
-      if (!grid || !posts.length) return;
-      grid.innerHTML = posts.slice(0, 3).map(post => `
-        <a href="${post.slug}.html" class="card-link">
-          <article class="card">
-            <span class="card-tag">${post.category || post.date || ''}</span>
-            <h3>${post.title}</h3>
-            ${post.description ? `<p>${post.description}</p>` : ''}
-          </article>
-        </a>
-      `).join('');
-    })
-    .catch(() => {});
+    function toolsScroll(d){ var s=document.getElementById('tools-strip'); var w=s.querySelector('.tool-tab').offsetWidth + 16; s.scrollBy({ left:d*w, behavior:'smooth' }); }
+    window.toolsScroll=toolsScroll;
 
-  document.addEventListener('keydown', e => {
-    if(e.key==='Escape'){ closeLightbox(); closeModal('gallery-modal'); closeModal('iframe-modal'); }
-    if(e.key==='ArrowLeft') lbNav(-1);
-    if(e.key==='ArrowRight') lbNav(1);
-  });
-</script>
+    fetch('posts-index.json').then(function(r){ return r.ok ? r.json() : []; }).then(function(posts){
+      var grid=document.getElementById('homepage-blog'); if(!grid || !posts.length) return;
+      grid.innerHTML = posts.slice(0,3).map(function(post){
+        return '<a href="'+post.slug+'.html" class="card-link"><article class="card"><span class="card-tag">'+(post.category||post.date||'')+'</span><h3>'+post.title+'</h3>'+(post.description?'<p>'+post.description+'</p>':'')+'</article></a>';
+      }).join('');
+    }).catch(function(){});
+
+    document.addEventListener('keydown', function(e){
+      if(e.key==='Escape'){ closeLightbox(); closeModal('gallery-modal'); closeModal('iframe-modal'); }
+      if(e.key==='ArrowLeft') lbNav(-1);
+      if(e.key==='ArrowRight') lbNav(1);
+    });
+  </script>
 </body>
 </html>
