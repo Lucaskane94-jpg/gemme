@@ -443,11 +443,11 @@ section { padding: clamp(56px, 9vw, 96px) 0 0; }
 .modal-overlay.open { opacity: 1; pointer-events: all; }
 .modal-box { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 20px; width: min(96vw, 1000px); max-height: 92vh; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); transform: translateY(20px); transition: transform 0.3s; overflow: hidden; }
 .modal-overlay.open .modal-box { transform: translateY(0); }
-.modal-hdr { display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; border-bottom: 1px solid var(--line-soft); flex-shrink: 0; }
+.modal-hdr { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; border-bottom: 1px solid var(--line-soft); flex-shrink: 0; }
 .modal-title { font-size: 15px; font-weight: 600; color: var(--text); }
 .modal-close { width: 32px; height: 32px; border-radius: 50%; background: var(--card2); border: none; color: var(--muted); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
 .modal-close:hover { background: var(--line); color: var(--text); }
-.modal-body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
 .modal-iframe { width: 100%; height: calc(92vh - 64px); border: none; display: block; }
 .gallery-body { padding: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 14px; }
 .gallery-img { width: 100%; border-radius: 12px; border: 1px solid var(--line-soft); cursor: pointer; transition: transform 0.2s; display: block; object-fit: cover; aspect-ratio: 4/3; }
