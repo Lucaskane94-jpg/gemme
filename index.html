@@ -186,6 +186,14 @@
     .cond-tech-h { font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin:20px 0 8px !important; }
     .ph-sync { display:inline-flex; align-items:center; gap:5px; font-size:9px; color:var(--green); font-weight:600; letter-spacing:.02em; margin-bottom:4px; }
     .ph-sync span { width:5px; height:5px; border-radius:50%; background:var(--green); animation:ping-dot 1.6s ease infinite; }
+    /* su mobile il telefono va sopra al testo: altrimenti finisce
+       sotto l'area visibile del pop-up e sembra che non ci sia */
+    @media (max-width:759px){
+      .cond-demo { padding:20px; gap:14px; }
+      .cond-demo .phone-wrap { order:-1; }
+      .cond-demo .phone { transform:scale(.78); transform-origin:top center; margin-bottom:-136px; }
+      .cond-demo-text h3 { font-size:20px; }
+    }
     @media (min-width:760px){ .cond-demo { grid-template-columns:1.05fr 0.95fr; gap:36px; } }
 
     /* ══ CONDOMINIO — featured + phone mockup ══ */
