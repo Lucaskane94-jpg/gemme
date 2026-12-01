@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -29,43 +31,38 @@
 
   <link rel="stylesheet" href="style.css">
   <style>
-    .blog-page-hero { padding: 48px 0 32px; }
-    .blog-section { padding: 0 0 64px; }
-    .blog-grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 24px; }
+    .blog-page-hero { padding: clamp(56px, 10vw, 100px) 0 clamp(32px, 6vw, 56px); text-align: center; }
+    .blog-page-hero h1 { font-size: clamp(48px, 9vw, 88px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; margin-top: 14px; }
+    .blog-page-hero p { margin: 20px auto 0; color: var(--muted); font-size: clamp(18px, 2.4vw, 22px); max-width: 540px; }
+    .blog-section { padding: 0 0 clamp(64px, 10vw, 100px); }
+    .blog-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 8px; }
     @media(min-width:768px){ .blog-grid{ grid-template-columns: repeat(2,1fr); } }
     @media(min-width:1100px){ .blog-grid{ grid-template-columns: repeat(3,1fr); } }
 
     .post-card {
       display: block; text-decoration: none; color: inherit;
-      border: 1px solid var(--line);
-      background: linear-gradient(145deg, var(--panel-strong), var(--panel));
+      border: 1px solid var(--line-soft);
+      background: var(--card);
       border-radius: var(--radius); overflow: hidden;
-      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s;
     }
-    .post-card:hover {
-      border-color: rgba(103,255,212,0.22);
-      transform: translateY(-5px);
-      box-shadow: 0 0 40px rgba(103,255,212,0.07);
-    }
-    .post-card-img {
-      width: 100%; height: 200px; object-fit: cover;
-      display: block; border-bottom: 1px solid var(--line);
-    }
+    .post-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .post-card-img { width: 100%; height: 200px; object-fit: cover; display: block; }
     .post-card-img-placeholder {
       width: 100%; height: 200px;
-      background: linear-gradient(135deg, rgba(103,255,212,0.05), rgba(120,80,255,0.08));
+      background: var(--card2);
       display: flex; align-items: center; justify-content: center;
-      border-bottom: 1px solid var(--line);
-      font-size: 32px; color: rgba(103,255,212,0.2);
+      font-size: 36px; color: var(--faint);
     }
-    .post-card-body { padding: 20px; }
-    .post-card-date { font-family: var(--font-mono); font-size: 10px; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px; display: block; }
-    .post-card-title { font-family: var(--font-display); font-weight: 700; font-size: 22px; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.1; margin-bottom: 10px; color: var(--text); }
-    .post-card-desc { font-size: 14px; color: #b2bfce; line-height: 1.6; margin-bottom: 16px; }
-    .post-card-read { font-family: var(--font-mono); font-size: 10px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; }
+    .post-card-body { padding: 24px; }
+    .post-card-date { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; display: block; font-weight: 500; }
+    .post-card-title { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 10px; color: var(--text); }
+    .post-card-desc { font-size: 15px; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
+    .post-card-read { font-size: 14px; color: var(--accent); font-weight: 500; }
 
-    .state-box { padding: 40px 0; color: var(--muted); font-family: var(--font-mono); font-size: 13px; }
-    .spinner { display:inline-block; width:14px; height:14px; border:2px solid rgba(103,255,212,0.2); border-top-color:var(--accent); border-radius:50%; animation:spin 0.7s linear infinite; vertical-align:middle; margin-right:8px; }
+    .state-box { padding: 48px 0; color: var(--muted); font-size: 15px; text-align: center; }
+    .spinner { display:inline-block; width:16px; height:16px; border:2px solid var(--line); border-top-color:var(--accent); border-radius:50%; animation:spin 0.7s linear infinite; vertical-align:middle; margin-right:8px; }
     @keyframes spin { to{ transform:rotate(360deg); } }
   </style>
 </head>
@@ -75,22 +72,24 @@
 
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="index.html" class="brand">GM</a>
+      <a href="index.html" class="brand">Gianmarco Monaco</a>
       <nav>
         <a href="index.html#about">About</a>
+        <a href="index.html#condominio">Condominio</a>
         <a href="index.html#experiments">Experiments</a>
         <a href="index.html#tools">Tools</a>
         <a href="blog.html" class="active">Blog</a>
       </nav>
-      <a class="header-cta" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">&#9728;</button>
+      <a class="header-cta" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </header>
 
   <div class="container">
     <div class="blog-page-hero">
-      <span class="eyebrow">Note & riflessioni</span>
-      <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(48px,10vw,96px);line-height:0.92;letter-spacing:-0.01em;text-transform:uppercase;margin-top:12px;">Blog</h1>
-      <p style="margin-top:16px;color:#b2bfce;font-size:17px;max-width:520px;">Pensieri su marketing, sistemi digitali, tool e deriva cibernetica.</p>
+      <span class="eyebrow">Note &amp; riflessioni</span>
+      <h1>Blog</h1>
+      <p>Pensieri su marketing, sistemi digitali, tool e tecnologia.</p>
     </div>
   </div>
 
@@ -103,53 +102,47 @@
   </div>
 
   <footer class="container footer">
-    <div>© 2026 Gianmarco Monaco</div>
-    <span class="footer-badge"><span class="footer-badge-icon">✦</span>No WordPress. No Webflow. Just code.</span>
-    <a href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <div class="footer-badge"><span>&#10022;</span>No WordPress. No Webflow. Just code.</div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="cookie-policy.html">Cookie Policy</a>
+    </div>
+    <div>&#169; 2026 Gianmarco Monaco</div>
   </footer>
 
   <script>
-    function fmtDate(iso) {
-      if (!iso) return '';
-      return new Date(iso).toLocaleDateString('it-IT', { day:'2-digit', month:'long', year:'numeric' });
-    }
+    (function(){
+      var root=document.documentElement, btn=document.getElementById('theme-toggle');
+      function cur(){ return root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); }
+      function icon(){ btn.innerHTML = cur()==='dark' ? '&#9728;' : '&#9790;'; }
+      icon();
+      btn.addEventListener('click', function(){ var n=cur()==='dark'?'light':'dark'; root.setAttribute('data-theme',n); try{localStorage.setItem('theme',n);}catch(e){} icon(); });
+    })();
 
-    async function loadBlog() {
-      const loading  = document.getElementById('loading');
-      const errorDiv = document.getElementById('error');
-      const grid     = document.getElementById('posts');
+    function fmtDate(iso){ if(!iso) return ''; return new Date(iso).toLocaleDateString('it-IT',{day:'2-digit',month:'long',year:'numeric'}); }
 
-      try {
-        // Load from static JSON generated by GitHub Actions
-        const res = await fetch('posts-index.json?v=' + Date.now());
-        if (!res.ok) throw new Error('posts-index.json non trovato (status ' + res.status + ')');
-        const posts = await res.json();
-
-        if (!posts.length) { loading.textContent = 'Nessun post pubblicato.'; return; }
-
-        loading.style.display = 'none';
-        grid.innerHTML = posts.map(post => `
-          <a class="post-card" href="${post.slug}.html">
-            ${post.image
-              ? `<img class="post-card-img" src="${post.image}" alt="${post.title}">`
-              : `<div class="post-card-img-placeholder">✦</div>`
-            }
-            <div class="post-card-body">
-              <span class="post-card-date">${fmtDate(post.date)}</span>
-              <div class="post-card-title">${post.title}</div>
-              ${post.description ? `<div class="post-card-desc">${post.description}</div>` : ''}
-              <span class="post-card-read">Leggi →</span>
-            </div>
-          </a>
-        `).join('');
-
-      } catch (err) {
-        loading.style.display = 'none';
-        errorDiv.style.display = 'block';
-        errorDiv.innerHTML = `<div style="padding:20px;background:rgba(255,80,80,0.05);border:1px solid rgba(255,80,80,0.15);border-radius:12px;color:#ff8080;font-family:var(--font-mono);font-size:13px;">Errore: ${err.message}</div>`;
+    async function loadBlog(){
+      var loading=document.getElementById('loading'), errorDiv=document.getElementById('error'), grid=document.getElementById('posts');
+      try{
+        var res = await fetch('posts-index.json?v=' + Date.now());
+        if(!res.ok) throw new Error('posts-index.json non trovato (status ' + res.status + ')');
+        var posts = await res.json();
+        if(!posts.length){ loading.textContent='Nessun post pubblicato.'; return; }
+        loading.style.display='none';
+        grid.innerHTML = posts.map(function(post){
+          return '<a class="post-card" href="'+post.slug+'.html">' +
+            (post.image ? '<img class="post-card-img" src="'+post.image+'" alt="'+post.title+'">' : '<div class="post-card-img-placeholder">&#10022;</div>') +
+            '<div class="post-card-body"><span class="post-card-date">'+fmtDate(post.date)+'</span>' +
+            '<div class="post-card-title">'+post.title+'</div>' +
+            (post.description ? '<div class="post-card-desc">'+post.description+'</div>' : '') +
+            '<span class="post-card-read">Leggi &#8594;</span></div></a>';
+        }).join('');
+      } catch(err){
+        loading.style.display='none'; errorDiv.style.display='block';
+        errorDiv.innerHTML = '<div style="padding:20px;background:var(--card2);border-radius:14px;color:var(--muted);font-size:14px;text-align:center;">Errore: '+err.message+'</div>';
       }
     }
-
     loadBlog();
   </script>
 
