@@ -508,3 +508,84 @@ section { padding: clamp(56px, 9vw, 96px) 0 0; }
   .projects-grid { grid-template-columns: repeat(3, 1fr); }
   .blog-grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* ═══════════════════════════════════════════════
+   EFFETTI: AURORA + BARRA IN VETRO + SFOCATURA
+   L'aurora vive solo nella prima schermata.
+   Sotto l'hero si spegne: le aree di lettura
+   restano identiche a prima.
+   ═══════════════════════════════════════════════ */
+
+html { background: var(--bg); }
+body { background: transparent; padding-top: 74px; }
+
+:root {
+  --b1: rgba(0,113,227,.30);
+  --b2: rgba(175,82,222,.22);
+  --b3: rgba(255,149,0,.16);
+}
+:root[data-theme="dark"] {
+  --b1: rgba(10,132,255,.42);
+  --b2: rgba(191,90,242,.30);
+  --b3: rgba(255,159,10,.18);
+}
+
+.aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; transition: opacity 0.8s ease; }
+body.past-hero .aurora { opacity: 0; }
+.aurora b { position: absolute; display: block; border-radius: 50%; filter: blur(90px); will-change: transform; }
+.aurora .x1 { width: 46vw; height: 46vw; min-width: 380px; min-height: 380px; background: var(--b1); top: -12vh; left: -6vw;  animation: aur1 26s ease-in-out infinite; }
+.aurora .x2 { width: 38vw; height: 38vw; min-width: 320px; min-height: 320px; background: var(--b2); top:  -4vh; right:-8vw;  animation: aur2 32s ease-in-out infinite; }
+.aurora .x3 { width: 34vw; height: 34vw; min-width: 280px; min-height: 280px; background: var(--b3); top:  38vh; left: 28vw;  animation: aur3 38s ease-in-out infinite; }
+
+@keyframes aur1 { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(8vw,6vh,0) scale(1.12); } }
+@keyframes aur2 { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-7vw,9vh,0) scale(1.08); } }
+@keyframes aur3 { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-6vw,-7vh,0) scale(1.15); } }
+
+.topbar {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1120px, calc(100% - 28px));
+  border-radius: 22px;
+  border: 1px solid light-dark(rgba(255,255,255,0.75), rgba(255,255,255,0.10));
+  background: light-dark(rgba(255,255,255,0.55), rgba(28,28,30,0.52));
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  backdrop-filter: blur(26px) saturate(190%);
+  box-shadow: 0 6px 26px rgba(0,0,0,0.07), inset 0 1px 0 light-dark(rgba(255,255,255,0.9), rgba(255,255,255,0.07));
+  transition: width 0.5s cubic-bezier(.22,1,.36,1), border-radius 0.5s cubic-bezier(.22,1,.36,1), box-shadow 0.5s ease;
+}
+.topbar.shrunk {
+  width: min(660px, calc(100% - 28px));
+  border-radius: 999px;
+  box-shadow: 0 10px 38px rgba(0,0,0,0.14), inset 0 1px 0 light-dark(rgba(255,255,255,0.9), rgba(255,255,255,0.07));
+}
+.topbar .container { max-width: none; padding-left: 16px; padding-right: 16px; }
+/* col menu mobile aperto la barra torna rettangolare */
+.topbar:has(nav.open) { border-radius: 22px; }
+
+/* il testo entra a fuoco invece di comparire */
+.reveal { filter: blur(14px); transition: opacity 0.9s cubic-bezier(.22,1,.36,1), transform 0.9s cubic-bezier(.22,1,.36,1), filter 0.9s cubic-bezier(.22,1,.36,1); }
+.reveal.visible { filter: blur(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora b { animation: none; }
+  .reveal { filter: none; }
+}
+
+/* su mobile la barra in vetro è più stretta: LinkedIn si sposta
+   dentro il menu, così nome + tema + hamburger stanno comodi */
+.nav-linkedin { display: none; }
+@media (max-width: 767px) {
+  .topbar .container { padding-left: 14px; padding-right: 14px; gap: 8px; }
+  .topbar .brand { font-size: 16px; white-space: nowrap; }
+  .topbar .header-cta { display: none; }
+  nav .nav-linkedin { display: block; }
+}
+
+/* telefoni molto stretti (iPhone SE di prima generazione) */
+@media (max-width: 360px) {
+  .topbar .container { padding-left: 10px; padding-right: 10px; gap: 6px; }
+  .topbar .brand { font-size: 15px; }
+  .topbar .theme-toggle, .topbar .nav-toggle { width: 32px; height: 32px; }
+}
