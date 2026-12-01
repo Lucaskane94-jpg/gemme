@@ -1,367 +1,331 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ask GM — AI Assistant</title>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #04050a; --panel: #080b12; --line: #111827;
-      --text: #e8edf5; --muted: #4a5568; --accent: #67ffd4;
-      --mono: 'IBM Plex Mono', monospace; --body: 'Barlow', sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--body); -webkit-font-smoothing: antialiased; overflow: hidden; }
-    body::after { content:''; position:fixed; inset:0; background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.025) 3px,rgba(0,0,0,0.025) 4px); pointer-events:none; z-index:9999; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<title>Ask GM</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:    light-dark(#f5f5f7, #000000);
+  --panel: light-dark(#ffffff, #1c1c1e);
+  --panel2:light-dark(#f2f2f7, #2c2c2e);
+  --text:  light-dark(#1d1d1f, #f5f5f7);
+  --muted: light-dark(#6e6e73, #98989d);
+  --line:  light-dark(rgba(60,60,67,.14), rgba(84,84,88,.5));
+  --accent:light-dark(#0071e3, #0a84ff);
+  --accent-dim: light-dark(rgba(0,113,227,.08), rgba(10,132,255,.18));
+  --green: light-dark(#248a3d, #30d158);
+  --font:'Inter',-apple-system,system-ui,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+:root[data-theme="light"]{ color-scheme: light; }
+:root[data-theme="dark"]{ color-scheme: dark; }
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ height:100%; background:var(--bg); color:var(--text); font-family:var(--font); -webkit-font-smoothing:antialiased; overflow:hidden; }
 
-    /* HEADER */
-    .hdr { display:flex; align-items:center; justify-content:space-between; padding:14px 20px; border-bottom:1px solid var(--line); background:rgba(4,5,10,0.92); backdrop-filter:blur(12px); flex-shrink:0; gap:12px; flex-wrap:wrap; }
-    .hdr-left { display:flex; align-items:center; gap:14px; }
-    .back-link { font-family:var(--mono); color:var(--muted); text-decoration:none; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; transition:color 0.2s; }
-    .back-link:hover { color:var(--accent); }
-    .hdr-title { font-family:var(--mono); font-size:13px; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); }
-    .hdr-sub { font-family:var(--mono); font-size:10px; color:var(--muted); letter-spacing:0.08em; }
-    .status { display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:10px; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; }
-    .status-dot { width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent); animation:pulse 2s ease infinite; }
-    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.layout{ display:flex; flex-direction:column; height:100%; }
 
-    /* LAYOUT */
-    .layout { display:flex; flex-direction:column; height:100vh; }
-    .messages { flex:1; overflow-y:auto; padding:20px; display:flex; flex-direction:column; gap:16px; scroll-behavior:smooth; }
-    .messages::-webkit-scrollbar { width:4px; }
-    .messages::-webkit-scrollbar-thumb { background:var(--line); border-radius:2px; }
+/* ── intestazione ── */
+.hdr{ display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:13px 18px; border-bottom:1px solid var(--line); flex-shrink:0;
+  background:light-dark(rgba(255,255,255,.72), rgba(28,28,30,.72));
+  -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%); }
+.hdr-title{ font-size:15px; font-weight:700; letter-spacing:-.02em; }
+.hdr-sub{ font-size:12px; color:var(--muted); margin-top:1px; }
+.status{ display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); white-space:nowrap; }
+.status-dot{ width:7px; height:7px; border-radius:50%; background:var(--green); }
 
-    /* MESSAGES */
-    .msg { display:flex; gap:12px; animation:msg-in 0.3s ease; max-width:720px; }
-    @keyframes msg-in { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
-    .msg.user { flex-direction:row-reverse; align-self:flex-end; }
-    .msg.assistant { align-self:flex-start; }
+/* ── messaggi ── */
+.messages{ flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:20px; display:flex; flex-direction:column; gap:14px; scroll-behavior:smooth; }
+.msg{ display:flex; gap:10px; max-width:760px; animation:in .3s ease; }
+@keyframes in{ from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+.msg.user{ flex-direction:row-reverse; align-self:flex-end; }
+.msg.assistant{ align-self:flex-start; }
+.avatar{ width:30px; height:30px; border-radius:50%; flex-shrink:0; display:flex; align-items:center;
+  justify-content:center; font-size:11px; font-weight:600; letter-spacing:.02em; }
+.avatar.gm{ background:var(--accent-dim); color:var(--accent); }
+.avatar.you{ background:var(--panel2); color:var(--muted); }
+.bubble{ padding:11px 15px; border-radius:18px; font-size:15px; line-height:1.55; max-width:580px; }
+.msg.user .bubble{ background:var(--accent); color:#fff; border-bottom-right-radius:5px; }
+.msg.assistant .bubble{ background:var(--panel); border:1px solid var(--line); border-bottom-left-radius:5px; }
+.bubble strong{ font-weight:600; }
+.bubble ul{ padding-left:18px; margin-top:7px; }
+.bubble li{ margin-bottom:4px; }
+.bubble p + p { margin-top:8px; }
 
-    .avatar { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:11px; flex-shrink:0; }
-    .avatar.gm { background:rgba(103,255,212,0.1); border:1px solid rgba(103,255,212,0.2); color:var(--accent); }
-    .avatar.you { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); color:var(--muted); }
+.typing-dot{ display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--muted);
+  animation:td 1.2s ease infinite; margin:0 2px; }
+.typing-dot:nth-child(2){ animation-delay:.2s; } .typing-dot:nth-child(3){ animation-delay:.4s; }
+@keyframes td{ 0%,100%{opacity:.3;transform:translateY(0)} 50%{opacity:1;transform:translateY(-4px)} }
 
-    .bubble { padding:12px 16px; border-radius:12px; font-size:15px; line-height:1.65; max-width:560px; }
-    .msg.user .bubble { background:rgba(103,255,212,0.08); border:1px solid rgba(103,255,212,0.14); color:var(--text); border-radius:12px 12px 2px 12px; }
-    .msg.assistant .bubble { background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:12px 12px 12px 2px; }
+/* ── benvenuto ── */
+.welcome{ text-align:center; padding:26px 16px 6px; }
+.welcome h2{ font-size:21px; font-weight:700; letter-spacing:-.02em; margin-bottom:7px; }
+.welcome p{ color:var(--muted); font-size:14.5px; line-height:1.55; max-width:420px; margin:0 auto; }
 
-    .bubble strong { color:var(--accent); font-weight:500; }
-    .bubble ul { padding-left:18px; margin-top:8px; }
-    .bubble li { margin-bottom:4px; }
+/* ── chip ── */
+.chips-wrap{ flex-shrink:0; border-top:1px solid var(--line); background:var(--bg); }
+.chips-tabs{ display:flex; gap:4px; overflow-x:auto; padding:9px 18px 0; scrollbar-width:none; }
+.chips-tabs::-webkit-scrollbar{ display:none; }
+.tab{ font-size:12.5px; font-weight:500; padding:5px 11px; border-radius:999px; border:none;
+  background:transparent; color:var(--muted); cursor:pointer; white-space:nowrap; transition:all .2s;
+  font-family:var(--font); }
+.tab:hover{ color:var(--text); }
+.tab.active{ background:var(--accent-dim); color:var(--accent); }
+.chips{ display:flex; gap:7px; overflow-x:auto; padding:9px 18px 12px; scrollbar-width:none; }
+.chips::-webkit-scrollbar{ display:none; }
+.chip{ font-size:13.5px; padding:8px 14px; border-radius:999px; border:1px solid var(--line);
+  background:var(--panel); color:var(--text); cursor:pointer; white-space:nowrap; transition:all .2s;
+  font-family:var(--font); }
+.chip:hover{ border-color:var(--accent); color:var(--accent); }
 
-    /* TYPING */
-    .typing-dot { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--accent); animation:typing 1.2s ease infinite; margin:0 2px; }
-    .typing-dot:nth-child(2) { animation-delay:0.2s; }
-    .typing-dot:nth-child(3) { animation-delay:0.4s; }
-    @keyframes typing { 0%,100%{opacity:0.3;transform:translateY(0)} 50%{opacity:1;transform:translateY(-4px)} }
+/* ── input ── */
+.input-area{ padding:12px 18px 14px; border-top:1px solid var(--line); display:flex; gap:9px;
+  align-items:flex-end; flex-shrink:0; background:var(--bg); }
+textarea{ flex:1; background:var(--panel); border:1px solid var(--line); border-radius:20px; color:var(--text);
+  font-family:var(--font); font-size:16px; padding:11px 15px; resize:none; outline:none; line-height:1.45;
+  max-height:120px; transition:border-color .2s; }
+textarea:focus{ border-color:var(--accent); }
+textarea::placeholder{ color:var(--muted); }
+.send-btn{ width:40px; height:40px; border-radius:50%; background:var(--accent); border:none; color:#fff;
+  font-size:17px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  transition:filter .2s; }
+.send-btn:hover{ filter:brightness(1.08); }
 
-    /* SUGGESTIONS */
-    .suggestions { padding:0 20px 12px; display:flex; gap:8px; flex-wrap:wrap; }
-    .suggestion { font-family:var(--mono); font-size:10px; letter-spacing:0.08em; text-transform:uppercase; padding:7px 12px; border:1px solid rgba(103,255,212,0.16); border-radius:999px; color:var(--muted); cursor:pointer; transition:all 0.2s; background:rgba(103,255,212,0.03); white-space:nowrap; }
-    .suggestion:hover { color:var(--accent); border-color:rgba(103,255,212,0.3); background:rgba(103,255,212,0.07); }
-
-    /* INPUT */
-    .input-area { padding:14px 20px; border-top:1px solid var(--line); background:rgba(4,5,10,0.9); display:flex; gap:10px; align-items:flex-end; flex-shrink:0; }
-    textarea { flex:1; background:rgba(0,0,0,0.35); border:1px solid var(--line); border-radius:12px; color:var(--text); font-family:var(--body); font-size:15px; padding:12px 14px; resize:none; outline:none; line-height:1.5; max-height:120px; transition:border-color 0.2s; }
-    textarea:focus { border-color:rgba(103,255,212,0.3); }
-    textarea::placeholder { color:var(--muted); }
-    .send-btn { width:42px; height:42px; border-radius:50%; background:rgba(103,255,212,0.1); border:1px solid rgba(103,255,212,0.22); color:var(--accent); font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s; flex-shrink:0; }
-    .send-btn:hover { background:rgba(103,255,212,0.18); box-shadow:0 0 16px rgba(103,255,212,0.15); }
-    .send-btn:disabled { opacity:0.3; cursor:default; }
-
-    /* WELCOME */
-    .welcome { text-align:center; padding:32px 20px; }
-    .welcome-icon { font-size:32px; margin-bottom:14px; }
-    .welcome h2 { font-family:var(--mono); font-size:18px; color:var(--accent); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px; }
-    .welcome p { color:var(--muted); font-size:14px; max-width:400px; margin:0 auto; line-height:1.65; }
-  </style>
+@media (max-width:600px){
+  .messages{ padding:16px; } .bubble{ font-size:14.5px; }
+  .chips-tabs, .chips{ padding-left:14px; padding-right:14px; }
+  .input-area{ padding:10px 14px 12px; }
+}
+</style>
 </head>
 <body>
 
 <div class="layout">
 
-  <!-- HEADER -->
-  <header class="hdr">
-    <div class="hdr-left">
-      <a href="index.html" class="back-link">← Back</a>
-      <div>
-        <div class="hdr-title">Ask GM</div>
-        <div class="hdr-sub">AI assistant · Gemini AI Studio</div>
-      </div>
-    </div>
-    <div class="status"><span class="status-dot"></span>Online</div>
-  </header>
-
-  <!-- MESSAGES -->
   <div class="messages" id="messages">
     <div class="welcome">
-      <div class="welcome-icon">✦</div>
-      <h2>Ciao, sono GM</h2>
-      <p>Puoi chiedermi qualsiasi cosa sul mio percorso professionale, competenze, progetti ed esperienze. Sono qui per rispondere.</p>
+      <h2>Ciao, sono Gianmarco</h2>
+      <p>Chiedimi del mio percorso, degli strumenti che uso o dei progetti che ho costruito. Usa gli spunti qui sotto, oppure scrivi la tua domanda.</p>
     </div>
   </div>
 
-  <!-- SUGGESTIONS -->
-  <div class="suggestions" id="suggestions">
-    <button class="suggestion" onclick="sendSuggestion(this)">Cosa sai fare?</button>
-    <button class="suggestion" onclick="sendSuggestion(this)">Dove hai lavorato?</button>
-    <button class="suggestion" onclick="sendSuggestion(this)">Quali certificazioni hai?</button>
-    <button class="suggestion" onclick="sendSuggestion(this)">Parlami di CRO</button>
-    <button class="suggestion" onclick="sendSuggestion(this)">Hai esperienza con GTM?</button>
+  <div class="chips-wrap">
+    <div class="chips-tabs" id="tabs"></div>
+    <div class="chips" id="chips"></div>
   </div>
 
-  <!-- INPUT -->
   <div class="input-area">
-    <textarea id="input" placeholder="Fai una domanda a Gianmarco..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
-    <button class="send-btn" id="send-btn" onclick="sendMessage()">↑</button>
+    <textarea id="input" placeholder="Scrivi una domanda..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+    <button class="send-btn" id="send-btn" onclick="sendMessage()" aria-label="Invia">&#8593;</button>
   </div>
 
 </div>
 
 <script>
-  // ── Keyword-based response engine ────────────────────────────
-  const RESPONSES = [
-    {
-      keys: ['ciao','salve','buongiorno','buonasera','hey','hi','hello'],
-      reply: `Ciao! Sono Gianmarco Monaco, professionista del Digital Marketing con 8 anni di esperienza. Sono qui per rispondere a qualsiasi domanda sul mio percorso. Da dove vuoi partire? 🙂`
-    },
-    {
-      keys: ['chi sei','chi è','presentati','parlami di te','chi è gianmarco','tell me about'],
-      reply: `Mi chiamo Gianmarco Monaco, sono un professionista del **Digital Marketing, CRO & Analytics** con circa 8 anni di esperienza. Attualmente lavoro come **CRO & Martech Supervisor** in Lottomatica Group, dove mi occupo di ottimizzazione della conversione, personalizzazione onsite e growth marketing per i brand Goldbet, Lottomatica e Planetwin365.
+// ══ SPUNTI A CHIP — sempre disponibili, divisi per argomento ══
+var TOPICS = {
+  'Percorso':   ['Chi sei?', 'Dove hai lavorato?', 'Cosa fai in Lottomatica?', 'Cosa hai studiato?'],
+  'Competenze': ['Di cosa ti occupi esattamente?', 'Che strumenti usi?', 'Sai usare GTM?', 'Cos’è la CRO?', 'Sei uno sviluppatore?'],
+  'Risultati':  ['Di quale risultato vai più fiero?', 'Hai certificazioni?', 'Hai vinto premi?'],
+  'Progetti':   ['Che progetti hai fatto?', 'Com’è fatto questo sito?', 'Parlami dell’app del condominio'],
+  'Contatti':   ['Come ti contatto?', 'Sei disponibile per opportunità?']
+};
 
-Ho un background che spazia dalla CRO al performance marketing, con una forte componente analitica e tecnica — ma mi considero prima di tutto un professionista del marketing, non uno sviluppatore.`
-    },
-    {
-      keys: ['lavori','lavoro','esperienz','dove hai lavorato','carriera','percorso','career'],
-      reply: `Ecco il mio percorso in sintesi:
+// ══ RISPOSTE ══
+var RESPONSES = [
+  { keys:['ciao','salve','buongiorno','buonasera','hey','ehi'],
+    reply:'Ciao! Sono Gianmarco Monaco, lavoro nel digital marketing tra CRO, martech e analytics. Chiedimi quello che vuoi sul mio percorso, oppure usa gli spunti qui sotto se non sai da dove partire.' },
 
-**Lottomatica Group** (2022 → oggi) — CRO & Martech Supervisor su Goldbet, Lottomatica e Planetwin365.
+  { keys:['chi sei','chi e gianmarco','presentati','parlami di te','raccontami di te'],
+    reply:'Mi chiamo **Gianmarco Monaco**, ho circa 8 anni di esperienza nel digital marketing. Oggi sono **CRO & Martech Supervisor** in Lottomatica Group, dove mi occupo di ottimizzazione della conversione, personalizzazione onsite e tracciamento per i brand Goldbet, Lottomatica e Planetwin365.\n\nIl mio profilo sta a metà tra marketing e tecnologia: ragiono per dati e ipotesi, e me la cavo abbastanza sul lato tecnico da implementare molte cose in autonomia. Ma resto una figura di marketing, non uno sviluppatore.' },
 
-**Seedble** (2019–2022) — Growth Marketing & Innovation Advisor. Ho mentored la startup Bettery fino alla vittoria della competizione Eni Joule.
+  { keys:['di cosa ti occupi','cosa fai','che lavoro fai','il tuo ruolo','cosa sai fare','competenz','skill'],
+    reply:'In concreto faccio quattro cose:\n\n- **CRO** — analizzo i funnel, formulo ipotesi, le metto a test e misuro\n- **Personalizzazione onsite** — contenuti e percorsi diversi per segmenti diversi\n- **Martech e tracciamento** — implementazioni, dataLayer, eventi, integrazioni fra piattaforme\n- **Analisi** — leggere i comportamenti per capire dove si perdono gli utenti\n\nIl filo conduttore è sempre lo stesso: capire perché le persone non fanno quello che ci aspettiamo, e togliere di mezzo l’attrito.' },
 
-**Freelance "Futurology"** (2019–2020) — CRO e performance marketing per PMI e e-commerce.
+  { keys:['dove hai lavorato','esperienz','carriera','percorso','curriculum','storia professionale'],
+    reply:'Il percorso in sintesi:\n\n**Lottomatica Group** (2022 → oggi) — CRO & Martech Supervisor su Goldbet, Lottomatica e Planetwin365.\n\n**Seedble** (2019–2022) — Growth Marketing & Innovation Advisor. Ho seguito come tutor la startup Bettery fino alla vittoria della competizione Eni Joule.\n\n**Futurology** (2019–2020) — il mio brand freelance: CRO e performance marketing per PMI ed e-commerce.\n\n**Pink Agency** (2016–2018) — digital marketing e campagne advertising su un portfolio di clienti diversi.' },
 
-**Pink Agency** (2016–2018) — Digital marketing e campagne advertising per un portfolio diversificato di clienti.`
-    },
-    {
-      keys: ['lottomatica','goldbet','planetwin','attuale','attualmente','oggi'],
-      reply: `Dal 2022 lavoro in **Lottomatica Group** come CRO & Martech Supervisor. Il mio ruolo copre tre brand: Goldbet, Lottomatica e Planetwin365.
+  { keys:['lottomatica','goldbet','planetwin','cosa fai in lottomatica','attualmente','adesso'],
+    reply:'Dal 2022 sono in **Lottomatica Group** come CRO & Martech Supervisor, su tre brand: Goldbet, Lottomatica e Planetwin365.\n\nMi occupo di ottimizzazione della conversione, personalizzazione, engagement e tracciamento. I tre brand girano su una piattaforma condivisa, quindi ogni intervento va pensato per funzionare in contesti diversi senza rompere niente.' },
 
-Mi occupo di ottimizzazione della conversione, customer engagement, personalizzazione onsite e growth marketing, usando i dati per migliorare il customer journey e le performance digitali degli asset aziendali.`
-    },
-    {
-      keys: ['seedble','eni','joule','startup','bettery','innovation'],
-      reply: `In **Seedble** (2019–2022) ho ricoperto il ruolo di Growth Marketing & Innovation Advisor, evolvendomi da Marketing Specialist. Ho sviluppato soluzioni di marketing data-driven e fornito consulenza strategica.
+  { keys:['gtm','google tag manager','tag manager','tracciament','tracking','datalayer'],
+    reply:'Sì, GTM è **uno degli strumenti con cui lavoro più spesso**, insieme a Dynamic Yield, GA4 e Contentsquare. Non lo metterei su un piedistallo: è un pezzo della cassetta degli attrezzi, non il mestiere.\n\nLo uso per trigger e variabili, per il dataLayer e il tracciamento degli eventi, e per interventi sul frontend — inclusi contesti rognosi come le **single page application in Angular**, dove le pagine non si ricaricano e il tracciamento va gestito in un altro modo.' },
 
-Una delle esperienze più significative: come tutor per Seedble ho mentored la startup **Bettery** (riciclo batterie), portandola a vincere la competizione **Eni Joule**.`
-    },
-    {
-      keys: ['gtm','google tag manager','tag manager'],
-      reply: `Google Tag Manager è uno degli strumenti con cui lavoro più intensamente. Lo uso per:
+  { keys:['che strumenti','quali strumenti','tool','stack','piattaform','software che usi'],
+    reply:'Gli strumenti su cui ho più ore di volo:\n\n- **Dynamic Yield** — personalizzazione, targeting, test A/B\n- **Google Tag Manager** — tracciamento e interventi frontend\n- **GA4** — eventi, funnel, analisi\n- **Contentsquare** — analisi comportamentale, heatmap, zoning\n- **Optimove** — CRM, segmentazione, lifecycle\n\nNessuno di questi è "il principale": servono insieme, e quale pesa di più dipende dal problema che ho davanti.' },
 
-- **Manipolazione del DOM** e injection di CSS, JS e HTML
-- Gestione trigger e variabili su siti complessi
-- Implementazioni su **SPA Angular** — dove bisogna gestire navigazioni dinamiche senza reload
-- Tracking avanzato e dataLayer management
+  { keys:['dynamic yield','personalizzaz','targeting','ab test','a/b','test a b','sperimentaz'],
+    reply:'**Dynamic Yield** è la piattaforma che uso di più per la personalizzazione onsite. Ho due certificazioni: Business e Technical Personalization Expert.\n\nCi costruisco logiche di targeting, contenuti dinamici, test A/B e attivazioni orientate alla conversione. È anche lo strumento su cui scrivo più codice custom.' },
 
-Non sono uno sviluppatore, ma a livello tecnico GTM è il mio strumento principale.`
-    },
-    {
-      keys: ['dynamic yield','dy','personalizzaz','targeting','ab test','a/b','sperimentaz'],
-      reply: `**Dynamic Yield** è la piattaforma che uso quotidianamente per la personalizzazione onsite. Ho due certificazioni: **Business** e **Technical Personalization Expert**.
+  { keys:['analytics','ga4','google analytics','contentsquare','hotjar','mouseflow','analisi dei dati'],
+    reply:'L’analisi è il punto di partenza di tutto quello che faccio. Gli strumenti:\n\n- **GA4** — eventi, funnel, segmenti\n- **Contentsquare** — analisi comportamentale e zoning\n- **Hotjar, Mouseflow, Glassbox, FullStory** — registrazioni e heatmap\n\nLi uso per capire dove gli utenti si bloccano, non per collezionare dashboard.' },
 
-Ci costruisco logiche di targeting, contenuti dinamici, test A/B, recommendation e attivazioni onsite orientate alla conversione. È uno degli strumenti su cui ho più esperienza pratica.`
-    },
-    {
-      keys: ['analytics','ga4','google analytics','contentsquare','hotjar','mouseflow','dati','data'],
-      reply: `L'analisi dei dati è centrale nel mio lavoro. I tool con cui ho esperienza:
+  { keys:['cro','conversion','ottimizzaz','funnel','tasso di conversione'],
+    reply:'La **CRO** è la mia specializzazione. In pratica significa aumentare la quota di persone che completano un’azione — iscriversi, acquistare, depositare — senza aumentare il traffico.\n\nIl metodo: guardo i dati, formulo un’ipotesi sul perché qualcosa non funziona, costruisco un test, misuro. Se l’ipotesi è sbagliata lo dicono i numeri, e va bene così: la maggior parte dei test non vince, e anche quelli che perdono insegnano qualcosa.' },
 
-- **GA4** — tracking, eventi, funnel
-- **Contentsquare** — ho vinto il titolo di **Worldwide Champion Q3 2024 e Q2 2025**
-- **Hotjar, Mouseflow, Glassbox, FullStory** — analisi qualitativa e heatmapping
+  { keys:['fiero','orgoglio','risultato','miglior risultato','soddisfaz','successo'],
+    reply:'Due cose, per motivi diversi.\n\nIl riconoscimento come **Contentsquare Worldwide Champion** nel Q3 2024 e nel Q2 2025, perché è arrivato dall’uso quotidiano dello strumento, non da un esame.\n\nE il periodo da freelance con **Futurology**, dove ho portato un e-commerce a un **ROAS di 34x** e a **+72% di entrate**: numeri piccoli in valore assoluto, ma lì la responsabilità era tutta mia.' },
 
-Uso questi strumenti per leggere comportamenti, identificare attriti e costruire ipotesi di ottimizzazione.`
-    },
-    {
-      keys: ['contentsquare','champion','worldwide','premio','award'],
-      reply: `Sì, sono stato riconosciuto come **ContentSquare Worldwide Champion** per il **Q3 2024** e il **Q2 2025** — un riconoscimento che viene assegnato agli utenti più attivi e competenti sulla piattaforma a livello globale. È uno dei risultati di cui vado più fiero.`
-    },
-    {
-      keys: ['cro','conversion','ottimizzaz','funnel','test'],
-      reply: `La CRO — Conversion Rate Optimization — è la mia specializzazione principale. Ho iniziato con il mio brand freelance **Futurology** lavorando con PMI e e-commerce, e ho continuato a svilupparla in Lottomatica Group.
+  { keys:['champion','premio','award','riconosciment','hai vinto'],
+    reply:'Sì: **Contentsquare Worldwide Champion** per il Q3 2024 e per il Q2 2025. È un riconoscimento che Contentsquare assegna a livello globale agli utenti più attivi e competenti sulla piattaforma.' },
 
-Il mio approccio: analisi dei dati → ipotesi → test → misurazione. Non faccio cambiamenti basati sull'intuizione, ma su evidenze concrete.`
-    },
-    {
-      keys: ['meta','facebook','advertising','adv','campagne','ads','roas'],
-      reply: `Ho esperienza con **Meta ADV** nella gestione e ottimizzazione di campagne orientate all'acquisizione. Nel mio periodo freelance ho lavorato su e-commerce raggiungendo risultati come **ROAS fino a 34x** e **+72% di entrate** periodo su periodo.
+  { keys:['certificaz','certificato','attestato'],
+    reply:'Le principali:\n\n- Dynamic Yield Business Certification\n- Dynamic Yield Technical Personalization Expert\n- Google Analytics Advanced\n- Contentsquare Certification Expert\n- Hotjar Advanced\n- Google Tag Manager Fundamentals\n- Audience Hub Expert Certification\n- Odoo CRM Certified' },
 
-Non è il mio focus principale oggi, ma ho basi solide su struttura inserzioni, ottimizzazione e misurazione conversioni.`
-    },
-    {
-      keys: ['certificaz','certificato','diploma','formazione'],
-      reply: `Le mie certificazioni principali:
+  { keys:['studi','universit','laurea','master','cosa hai studiato','formazione','luiss','roma tre'],
+    reply:'**Master in E-commerce, Retail e Management** (2020–2021) alla Luiss Business School.\n\n**Bachelor in Comunicazione e Marketing** (2013–2015) all’Università degli Studi Roma Tre.\n\nDetto questo, buona parte di quello che uso ogni giorno l’ho imparata lavorando e smanettando, non all’università.' },
 
-- Dynamic Yield Business Certification
-- Dynamic Yield Technical Personalization Expert
-- Google Analytics Advanced
-- ContentSquare Certification Expert
-- Hotjar Advanced
-- Google Tag Manager Fundamentals
-- Audience Hub Expert Certification
-- Odoo CRM Certified`
-    },
-    {
-      keys: ['studio','università','laurea','master','formazione','luiss','roma tre'],
-      reply: `Il mio percorso accademico:
+  { keys:['sviluppator','programm','coder','coding','scrivi codice','developer','sai programmare'],
+    reply:'No, e preferisco dirlo chiaramente: non sono uno sviluppatore.\n\nSo leggere e scrivere HTML, CSS e JavaScript a un livello che mi basta per implementare quello che mi serve, e so parlare la lingua dei team tecnici abbastanza da non far perdere tempo a nessuno. Ma quando serve software vero, serve uno sviluppatore vero.' },
 
-- **Master in E-commerce, Retail e Management** (2020–2021) — Luiss Business School
-- **Bachelor in Comunicazione e Marketing** (2013–2015) — Università degli Studi Roma Tre`
-    },
-    {
-      keys: ['sviluppator','programm','coder','coding','codice','developer'],
-      reply: `No, non sono uno sviluppatore. Ho competenze tecniche pratiche — so lavorare con HTML, CSS e JavaScript di base, e uso GTM per interventi sul frontend — ma il mio ruolo è sempre stato sul lato marketing e CRO.
+  { keys:['seedble','eni','joule','bettery','startup','innovation'],
+    reply:'In **Seedble** (2019–2022) ero Growth Marketing & Innovation Advisor: strategie data-driven e consulenza per clienti e startup.\n\nL’esperienza più bella è stata seguire come tutor **Bettery**, una startup sul riciclo delle batterie, fino alla vittoria della competizione **Eni Joule**.' },
 
-Mi considero un professionista del marketing con una buona sensibilità tecnica, che mi permette di dialogare con i team di sviluppo e realizzare alcune implementazioni in autonomia.`
-    },
-    {
-      keys: ['lingua','inglese','spagnolo','italian','language'],
-      reply: `Parlo **italiano** come madrelingua, **inglese** a livello B2 e ho una conoscenza base dello **spagnolo**.`
-    },
-    {
-      keys: ['contatt','email','telefono','linkedin','reach','contact'],
-      reply: `Puoi contattarmi qui:
+  { keys:['meta','facebook','advertising','adv','campagne','ads','roas','e-commerce','ecommerce'],
+    reply:'Ho gestito campagne **Meta ADV** orientate all’acquisizione, soprattutto nel periodo freelance, lavorando su e-commerce: lì ho raggiunto un **ROAS fino a 34x** e **+72% di entrate** periodo su periodo.\n\nOggi non è più il mio focus, ma le basi su struttura delle inserzioni, ottimizzazione e misurazione ci sono.' },
 
-📧 gianmarcomon94@gmail.com
-📱 +39 3401261637
-🔗 linkedin.com/in/gianmarco-m-58ba71167/
-🌐 gianmarcomonaco.org`
-    },
-    {
-      keys: ['disponibil','lavoro','opportunità','aperto','open to','cerca lavoro'],
-      reply: `Al momento sono impegnato in Lottomatica Group, ma sono sempre aperto a conversazioni interessanti. Se vuoi parlare di opportunità o collaborazioni, il modo migliore è contattarmi via email: **gianmarcomon94@gmail.com** oppure su LinkedIn.`
-    },
-    {
-      keys: ['progett','sito','portfolio','experiments','mortgage','polymarket','chatbot'],
-      reply: `Sul mio sito ho raccolto alcuni progetti personali:
+  { keys:['optimove','crm','retention','lifecycle','email marketing'],
+    reply:'Uso **Optimove** per CRM e lifecycle marketing: segmentazione, automazioni e comunicazioni basate sul comportamento. È il pezzo che collega quello che succede sul sito a quello che poi arriva all’utente fuori dal sito.' },
 
-- **Questo sito** — costruito in HTML/CSS/JS puro, hostato su Vercel con CMS headless
-- **Mortgage Rate Tracker** — tool browser-based per il calcolo dei mutui con scenari Euribor
-- **Polymarket bot** — bot di monitoraggio per mercati predittivi (observation mode)
-- **Chatbot AI** — questo assistente, costruito con Gemini AI Studio
+  { keys:['progett','portfolio','cosa hai costruito','side project','esperiment'],
+    reply:'Qualche progetto personale, tutto fuori dal contesto lavorativo:\n\n- **L’app del condominio** — legge i documenti, riassume, analizza le spese e segnala le incongruenze\n- **Questo sito** — HTML, CSS e JavaScript scritti a mano, senza framework\n- **Mortgage Rate Tracker** — calcolo del mutuo con scenari sull’Euribor\n- **Questo assistente** — quello con cui stai parlando\n\nLi costruisco per risolvere problemi miei, poi se funzionano li lascio online.' },
 
-Sono tutti progetti personali al di fuori del contesto lavorativo.`
-    },
-    {
-      keys: ['ottimov','optimove','crm','retention','lifecycle'],
-      reply: `Ho esperienza con **Optimove** per la gestione del CRM e del lifecycle marketing. È uno degli strumenti che uso in Lottomatica per segmentazione, automazioni e customer engagement basato su comportamenti.`
-    },
-    {
-      keys: ['pink','agenzia','agency','prima esperienza'],
-      reply: `La mia prima esperienza strutturata è stata in **Pink Agency** (2016–2018), dove gestivo campagne di digital marketing e advertising per un portfolio diversificato di clienti. Il ruolo andava oltre il marketing puro: includeva anche attività commerciali per soluzioni tecnologiche come cloud services, CRM e marketing automation.`
+  { keys:['condominio','spese condominiali'],
+    reply:'È un’app che ho fatto per leggere i documenti del mio condominio al posto mio. Si aggancia all’API dell’applicazione che li gestisce, recupera verbali, bilanci e movimenti, e un modello linguistico li legge: riassume le novità, ricostruisce le spese anno per anno e segnala le incongruenze.\n\nLa parte difficile non è stata leggere i dati, ma evitare i falsi allarmi: un sistema che segnala tutto non lo guarda più nessuno.' },
+
+  { keys:['questo sito','com e fatto il sito','come hai fatto il sito','tecnologie del sito'],
+    reply:'È HTML, CSS e JavaScript scritti a mano, senza framework. Sta su Vercel, gli articoli sono file Markdown trasformati in pagine statiche da uno script, e per scriverli uso un CMS headless.\n\nNiente WordPress, niente page builder: volevo capire ogni pezzo.' },
+
+  { keys:['angular','spa','single page'],
+    reply:'I brand su cui lavoro girano su una **single page application in Angular**: le pagine non si ricaricano mai davvero, cambia il contenuto e non il documento.\n\nPer tracciamento e personalizzazione cambia tutto, perché gli script devono accorgersi dei cambi di vista e gli elementi compaiono in modo asincrono. È la parte più tecnica del mio lavoro.' },
+
+  { keys:['lingua','inglese','spagnolo','che lingue'],
+    reply:'**Italiano** madrelingua, **inglese** B2, **spagnolo** a livello base.' },
+
+  { keys:['contatt','email','mail','telefono','linkedin','come ti scrivo','raggiung'],
+    reply:'Il modo migliore è l’email: **gianmarcomon94@gmail.com**\n\nOppure LinkedIn: **linkedin.com/in/gianmarco-m-58ba71167**' },
+
+  { keys:['disponibil','opportunit','sei aperto','offerta','assumer','cerchi lavoro','collaboraz'],
+    reply:'Al momento sono in Lottomatica e mi trovo bene, ma sono sempre disponibile a parlare di cose interessanti.\n\nPer quello scrivimi a **gianmarcomon94@gmail.com** o su LinkedIn.' },
+
+  { keys:['pink agency','agenzia','prima esperienza','come hai iniziato'],
+    reply:'Ho iniziato in **Pink Agency** (2016–2018), gestendo campagne di digital marketing e advertising per clienti molto diversi tra loro. Il ruolo includeva anche attività commerciale su soluzioni tecnologiche come cloud, CRM e marketing automation: utile per imparare a parlare con chi compra, non solo con chi esegue.' }
+];
+
+var FALLBACK = 'Su questo non ho una risposta pronta. Sono un assistente semplice: rispondo su un insieme di argomenti definito e non invento quello che non so.\n\nPosso parlarti del mio **percorso**, delle **competenze**, degli **strumenti** che uso, dei **risultati**, dei **progetti** personali e dei **contatti**. Prova con uno degli spunti qui sotto, oppure riformula la domanda.\n\nSe ti serve qualcosa di più specifico, scrivimi direttamente: **gianmarcomon94@gmail.com**';
+
+// ══ MOTORE: confronto su testo normalizzato, vince la chiave più lunga ══
+function normalize(s){
+  return s.toLowerCase()
+    .replace(/[‘’']/g, "'")
+    .replace(/[àá]/g,'a').replace(/[èé]/g,'e').replace(/[ìí]/g,'i')
+    .replace(/[òó]/g,'o').replace(/[ùú]/g,'u')
+    .replace(/[^a-z0-9\s]/g,' ')
+    .replace(/\s+/g,' ').trim();
+}
+function getReply(input){
+  var text = normalize(input), best = null, bestScore = 0;
+  for (var i=0;i<RESPONSES.length;i++){
+    var item = RESPONSES[i], score = 0;
+    for (var j=0;j<item.keys.length;j++){
+      var key = normalize(item.keys[j]);
+      if (key && text.indexOf(key) !== -1 && key.length > score) score = key.length;
     }
-  ];
+    if (score > bestScore){ bestScore = score; best = item; }
+  }
+  return best ? best.reply : FALLBACK;
+}
 
-  const DEFAULT_REPLY = `Domanda interessante! Per ora posso rispondere a domande su: il mio percorso professionale, competenze tecniche, certificazioni, formazione, strumenti che uso e progetti personali. Prova a chiedermi qualcosa di specifico 🙂`;
+// ══ CHIP ══
+var currentTopic = Object.keys(TOPICS)[0];
+function renderTabs(){
+  var t = document.getElementById('tabs');
+  t.innerHTML = '';
+  Object.keys(TOPICS).forEach(function(name){
+    var b = document.createElement('button');
+    b.className = 'tab' + (name === currentTopic ? ' active' : '');
+    b.textContent = name;
+    b.onclick = function(){ currentTopic = name; renderTabs(); renderChips(); };
+    t.appendChild(b);
+  });
+}
+function renderChips(){
+  var c = document.getElementById('chips');
+  c.innerHTML = '';
+  TOPICS[currentTopic].forEach(function(q){
+    var b = document.createElement('button');
+    b.className = 'chip';
+    b.textContent = q;
+    b.onclick = function(){ ask(q); };
+    c.appendChild(b);
+  });
+  c.scrollLeft = 0;
+}
 
-  function getReply(input) {
-    const text = input.toLowerCase().trim();
-    for (const item of RESPONSES) {
-      if (item.keys.some(k => text.includes(k))) {
-        return item.reply;
-      }
+// ══ INTERFACCIA ══
+function autoResize(el){ el.style.height='auto'; el.style.height=Math.min(el.scrollHeight,120)+'px'; }
+function handleKey(e){ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendMessage(); } }
+
+function escapeHtml(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function formatText(t){
+  var h = escapeHtml(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  var lines = h.split('\n'), out = '', inList = false;
+  for (var i=0;i<lines.length;i++){
+    var line = lines[i].trim();
+    if (line.indexOf('- ') === 0){
+      if(!inList){ out += '<ul>'; inList = true; }
+      out += '<li>' + line.slice(2) + '</li>';
+    } else {
+      if(inList){ out += '</ul>'; inList = false; }
+      if (line) out += '<p>' + line + '</p>';
     }
-    return DEFAULT_REPLY;
   }
+  if(inList) out += '</ul>';
+  return out;
+}
+function addMessage(role, text){
+  var c = document.getElementById('messages');
+  var w = c.querySelector('.welcome'); if (w) w.remove();
+  var div = document.createElement('div');
+  div.className = 'msg ' + role;
+  var av = document.createElement('div');
+  av.className = 'avatar ' + (role === 'user' ? 'you' : 'gm');
+  av.textContent = role === 'user' ? 'TU' : 'GM';
+  var b = document.createElement('div');
+  b.className = 'bubble';
+  b.innerHTML = formatText(text);
+  div.appendChild(av); div.appendChild(b);
+  c.appendChild(div);
+  c.scrollTop = c.scrollHeight;
+}
+function showTyping(){
+  var c = document.getElementById('messages');
+  var div = document.createElement('div');
+  div.className = 'msg assistant'; div.id = 'typing';
+  div.innerHTML = '<div class="avatar gm">GM</div><div class="bubble"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>';
+  c.appendChild(div); c.scrollTop = c.scrollHeight;
+}
+function removeTyping(){ var el = document.getElementById('typing'); if(el) el.remove(); }
 
-  // ── UI helpers ─────────────────────────────────────────────
-  function autoResize(el) {
-    el.style.height = 'auto';
-    el.style.height = Math.min(el.scrollHeight, 120) + 'px';
-  }
+function ask(question){
+  addMessage('user', question);
+  showTyping();
+  setTimeout(function(){ removeTyping(); addMessage('assistant', getReply(question)); }, 420 + Math.random()*340);
+}
+function sendMessage(){
+  var input = document.getElementById('input');
+  var text = input.value.trim();
+  if(!text) return;
+  input.value = ''; input.style.height = 'auto';
+  ask(text);
+}
 
-  function handleKey(e) {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
-  }
-
-  function sendSuggestion(btn) {
-    document.getElementById('input').value = btn.textContent;
-    document.getElementById('suggestions').style.display = 'none';
-    sendMessage();
-  }
-
-  function addMessage(role, text) {
-    const container = document.getElementById('messages');
-    const div = document.createElement('div');
-    div.className = `msg ${role}`;
-    const avatar = document.createElement('div');
-    avatar.className = `avatar ${role === 'assistant' ? 'gm' : 'you'}`;
-    avatar.textContent = role === 'assistant' ? 'GM' : 'Tu';
-    const bubble = document.createElement('div');
-    bubble.className = 'bubble';
-    bubble.innerHTML = formatText(text);
-    div.appendChild(avatar);
-    div.appendChild(bubble);
-    container.appendChild(div);
-    container.scrollTop = container.scrollHeight;
-  }
-
-  function formatText(text) {
-    // Bold: **text**
-    var parts = text.split('**');
-    var result = '';
-    for (var i = 0; i < parts.length; i++) {
-      if (i % 2 === 1) result += '<strong>' + parts[i] + '</strong>';
-      else result += parts[i];
-    }
-    // Newlines
-    result = result.split('\n\n').join('<br><br>');
-    result = result.split('\n').join('<br>');
-    return result;
-  }
-
-    function showTyping() {
-    const container = document.getElementById('messages');
-    const div = document.createElement('div');
-    div.className = 'msg assistant'; div.id = 'typing-indicator';
-    const avatar = document.createElement('div');
-    avatar.className = 'avatar gm'; avatar.textContent = 'GM';
-    const bubble = document.createElement('div');
-    bubble.className = 'bubble';
-    bubble.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
-    div.appendChild(avatar); div.appendChild(bubble);
-    container.appendChild(div);
-    container.scrollTop = container.scrollHeight;
-  }
-
-  function removeTyping() {
-    const el = document.getElementById('typing-indicator');
-    if (el) el.remove();
-  }
-
-  function sendMessage() {
-    const input = document.getElementById('input');
-    const btn = document.getElementById('send-btn');
-    const text = input.value.trim();
-    if (!text) return;
-
-    document.getElementById('suggestions').style.display = 'none';
-    addMessage('user', text);
-    input.value = '';
-    input.style.height = 'auto';
-    btn.disabled = true;
-    showTyping();
-
-    // Simulate thinking delay
-    setTimeout(() => {
-      removeTyping();
-      addMessage('assistant', getReply(text));
-      btn.disabled = false;
-      input.focus();
-    }, 600 + Math.random() * 400);
-  }
+renderTabs(); renderChips();
 </script>
-
 </body>
 </html>
