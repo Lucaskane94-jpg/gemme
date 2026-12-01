@@ -72,10 +72,12 @@
     .post-cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     @media(min-width:640px){ .post-cta { flex-direction: row; justify-content: space-between; align-items: center; } }
 
-    .newsletter-block { max-width: 560px; margin: 48px auto 0; }
   </style>
 </head>
 <body>
+
+  <div class="aurora" aria-hidden="true"><b class="x1"></b><b class="x2"></b><b class="x3"></b></div>
+
 
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TMD97R2M" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
@@ -88,6 +90,7 @@
         <a href="index.html#progetti">Progetti</a>
         <a href="index.html#tools">Tools</a>
         <a href="blog.html" class="active">Blog</a>
+          <a class="nav-linkedin" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
       </nav>
       <button class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">&#9728;</button>
       <a class="header-cta" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -157,11 +160,6 @@
 
       </div>
 
-      <div class="newsletter-block">
-        <div class="section-heading" style="margin-bottom:20px;"><h2 class="section-title">Newsletter</h2></div>
-        <iframe width="540" height="380" src="https://1ba1dc10.sibforms.com/serve/MUIFAM3sJm71f89-zPYES70aJYpKGbcHFzlB8qS6uEI-KetC68LReXd5uL_HUylijY0bWZAwMv5YkZS4DxI1f4ory6SOTk2KVSFtRL2LEAwu0ZMC-R8ZqxKvX2hQwbkCdyukOIFFYlmgNGq6zC9yfXlEo8_2YvrrciCXfWLMDqe1bXQMjHO7wzh4YtdLQre5NNM4pkyCldvcQf1KpA==" frameborder="0" scrolling="auto" allowfullscreen style="display:block;margin:0 auto;max-width:100%;border:none;border-radius:14px;"></iframe>
-      </div>
-
       <div class="post-cta">
         <div>
           <span class="card-tag">Continue exploring</span>
@@ -200,6 +198,19 @@
       if(!t||!n) return;
       t.addEventListener('click', function(){ var o=n.classList.toggle('open'); t.classList.toggle('open',o); t.setAttribute('aria-expanded',o); });
       n.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ n.classList.remove('open'); t.classList.remove('open'); t.setAttribute('aria-expanded','false'); }); });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      var bar = document.querySelector('.topbar');
+      if (!bar) return;
+      function onScroll(){
+        bar.classList.toggle('shrunk', window.scrollY > 60);
+        document.body.classList.toggle('past-hero', window.scrollY > 240);
+      }
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
 </body>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TMD97R2M');</script>
+
+  <title>Dynamic Yield su single page application: perché la campagna non si vede | Gianmarco Monaco</title>
+  <meta name="description" content="Le campagne Dynamic Yield funzionano in anteprima ma spariscono in produzione sulle SPA. Le quattro cause più frequenti, come riconoscerle e come risolverle.">
+  <meta name="author" content="Gianmarco Monaco">
+  <link rel="canonical" href="https://gianmarcomonaco.org/2026-12-01-dynamic-yield-su-single-page-application-perche-la-campagna-non-si-vede.html">
+
+  <meta property="og:title" content="Dynamic Yield su single page application: perché la campagna non si vede">
+  <meta property="og:description" content="Le campagne Dynamic Yield funzionano in anteprima ma spariscono in produzione sulle SPA. Le quattro cause più frequenti, come riconoscerle e come risolverle.">
+  <meta property="og:url" content="https://gianmarcomonaco.org/2026-12-01-dynamic-yield-su-single-page-application-perche-la-campagna-non-si-vede.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Gianmarco Monaco">
+  <meta property="og:image" content="https://gianmarcomonaco.org/images/uploads/copertina-dynamic-yield-spa.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dynamic Yield su single page application: perché la campagna non si vede">
+  <meta name="twitter:description" content="Le campagne Dynamic Yield funzionano in anteprima ma spariscono in produzione sulle SPA. Le quattro cause più frequenti, come riconoscerle e come risolverle.">
+
+  <!-- Cookie Consent -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.0.1/dist/cookieconsent.css">
+  <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.0.1/dist/cookieconsent.umd.js"></script>
+  <script defer src="cookie-config.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .article { max-width: 720px; margin: 0 auto; }
+    .article-hero { padding: clamp(48px, 8vw, 88px) 0 clamp(24px, 4vw, 40px); text-align: center; }
+    .article-hero .card-tag { display: inline-block; margin-bottom: 18px; }
+    .article-hero h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; }
+    .article-hero .lead { margin: 22px auto 0; font-size: clamp(19px, 2.6vw, 24px); color: var(--muted); line-height: 1.45; max-width: 600px; }
+    .article-meta { margin-top: 20px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
+
+    .post-hero-img { width: 100%; max-height: 460px; object-fit: cover; border-radius: var(--radius); margin: 8px 0 40px; }
+
+    .post-content h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 700; letter-spacing: -0.02em; margin: 48px 0 16px; line-height: 1.12; }
+    .post-content h3 { font-size: clamp(21px, 3vw, 26px); font-weight: 600; letter-spacing: -0.02em; margin: 36px 0 12px; }
+    .post-content p { font-size: 20px; line-height: 1.7; color: var(--text); margin-bottom: 24px; }
+    .post-content img { width: 100%; border-radius: var(--radius-sm); margin: 32px 0; }
+    .post-content ul, .post-content ol { margin: 0 0 24px; padding-left: 26px; font-size: 19px; line-height: 1.7; color: var(--text); }
+    .post-content li { margin-bottom: 8px; }
+    .post-content strong { font-weight: 600; }
+    .post-content em { color: var(--muted); }
+    .post-content blockquote { border-left: 3px solid var(--accent); padding: 6px 0 6px 22px; margin: 32px 0; font-size: 22px; line-height: 1.5; color: var(--muted); }
+    .post-content a { color: var(--accent); text-decoration: none; }
+    .post-content a:hover { text-decoration: underline; }
+    .post-content code { font-family: var(--font-mono); font-size: 15px; background: var(--card2); padding: 2px 7px; border-radius: 6px; }
+    .post-content pre { background: var(--card2); border-radius: var(--radius-sm); padding: 20px; overflow-x: auto; margin-bottom: 24px; }
+    .post-content pre code { background: none; padding: 0; font-size: 14px; }
+    .post-content hr { border: none; border-top: 1px solid var(--line); margin: 48px 0; }
+
+    .post-cta {
+      max-width: 720px; margin: 64px auto 0;
+      background: var(--card); border: 1px solid var(--line-soft);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 32px; display: flex; flex-direction: column; gap: 18px;
+      align-items: flex-start;
+    }
+    .post-cta h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 6px 0 4px; }
+    .post-cta p { color: var(--muted); font-size: 16px; margin: 0; }
+    .post-cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    @media(min-width:640px){ .post-cta { flex-direction: row; justify-content: space-between; align-items: center; } }
+
+  </style>
+</head>
+<body>
+
+  <div class="aurora" aria-hidden="true"><b class="x1"></b><b class="x2"></b><b class="x3"></b></div>
+
+
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TMD97R2M" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">Gianmarco Monaco</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Apri il menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+      <nav id="site-nav">
+        <a href="index.html#chisono">Chi sono</a>
+        <a href="index.html#progetti">Progetti</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="blog.html" class="active">Blog</a>
+          <a class="nav-linkedin" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">&#9728;</button>
+      <a class="header-cta" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article">
+      <div class="article-hero">
+        <span class="card-tag" style="margin-right:8px">digital marketing, Dynamic Yield, tool di personalizzazione, single page application</span>
+        <h1>Dynamic Yield su single page application: perché la campagna non si vede</h1>
+        <p class="lead">Le campagne Dynamic Yield funzionano in anteprima ma spariscono in produzione sulle SPA. Le quattro cause più frequenti, come riconoscerle e come risolverle.</p>
+        <div class="article-meta">01 dicembre 2026</div>
+      </div>
+
+      <div class="post-content">
+        <img src="/images/uploads/copertina-dynamic-yield-spa.png" alt="Dynamic Yield su single page application: perché la campagna non si vede" class="post-hero-img">
+        <p>C&#39;è una situazione che chiunque lavori con Dynamic Yield su un sito moderno ha vissuto almeno una volta. La campagna è attiva, il targeting è corretto, l&#39;anteprima nell&#39;editor funziona perfettamente. Poi vai in produzione, apri la pagina e non succede niente. Oppure succede la prima volta, e poi mai più.</p>
+<p>Nove volte su dieci il colpevole non è Dynamic Yield: è il fatto che il sito è una <strong>single page application</strong>. E le SPA rompono le assunzioni su cui si basa qualsiasi strumento di personalizzazione lato client.</p>
+<p>Questo articolo raccoglie le quattro cause più frequenti, come si riconoscono e come si risolvono. Sono problemi che chiunque lavori con strumenti di personalizzazione lato client prima o poi incontra, e che non ho trovato documentati quasi da nessuna parte: quello che segue mette insieme la documentazione ufficiale e un po&#39; di tentativi ed errori.</p>
+<h2>Il problema di fondo: la pagina non si ricarica mai</h2>
+<p>In un sito tradizionale ogni navigazione è un nuovo documento. Lo script di personalizzazione parte, trova il DOM già pronto, applica le modifiche e finisce lì.</p>
+<p>In una SPA il documento viene caricato <strong>una volta sola</strong>. Da quel momento è JavaScript a sostituire i contenuti, a cambiare l&#39;URL e a ridisegnare pezzi di interfaccia, senza che il browser ricarichi niente. Lo script di Dynamic Yield è partito all&#39;inizio, quando metà degli elementi che ti servono non esisteva ancora.</p>
+<p>Dynamic Yield lo sa e prova a gestirlo. Secondo la <a href="https://dy.dev/docs/spa">documentazione ufficiale</a>, lo script rileva il cambio di pagina osservando quattro segnali: le modifiche all&#39;URL tramite History API ed eventi <code>hashchange</code>, le modifiche al tag <code>title</code> o a <code>Document.title</code>, le modifiche all&#39;oggetto <code>DY.recommendationContext</code>, e le mutazioni del DOM tramite <code>MutationObserver</code>.</p>
+<p>Ci sono però due dettagli che spiegano buona parte dei malfunzionamenti, ed è bene conoscerli prima di aprire un ticket:</p>
+<ul>
+<li><strong>Le modifiche ai soli parametri in query string vengono ignorate.</strong> Se la tua navigazione cambia solo <code>?tab=dettagli</code>, per Dynamic Yield non è successo nulla.</li>
+<li><strong>Se il tipo di contesto e i suoi dati sono identici a prima, non viene registrata una nuova pagina.</strong> L&#39;esempio della documentazione è chiaro: se l&#39;URL cambia ma resti su una pagina prodotto con lo stesso SKU, per lo script sei sempre lì.</li>
+</ul>
+<p>Tenendo a mente questo, le quattro cause.</p>
+<h2>Causa 1 — Il selettore cerca un elemento che non esiste ancora</h2>
+<p><strong>Il sintomo:</strong> la campagna funziona se ricarichi la pagina con F5, non funziona se ci arrivi navigando dal menu.</p>
+<p>È il caso più frequente in assoluto. Il codice parte, cerca <code>.product-price</code>, non lo trova perché il componente non è ancora stato montato, e termina senza fare nulla. Nessun errore in console: dal suo punto di vista ha lavorato correttamente, semplicemente non c&#39;era niente da modificare.</p>
+<p>La tentazione è risolverlo con un <code>setTimeout</code> di qualche secondo. Non farlo: su una connessione lenta il tempo non basta, su una veloce introduci un ritardo visibile e l&#39;utente vede il contenuto cambiare sotto gli occhi.</p>
+<p>Dynamic Yield mette a disposizione una funzione pensata esattamente per questo, documentata ma poco usata: <code>DYO.waitForElement</code>. La firma completa è:</p>
+<pre><code class="language-js">DYO.waitForElement(selector, callback, minElements, interval, maximumRetries)
+
+</code></pre>
+<p>Il <code>selector</code> e il <code>callback</code> sono obbligatori. Gli altri tre sono opzionali: <code>minElements</code> è il numero minimo di elementi che devono essere presenti prima di eseguire il callback (default 1), <code>interval</code> è ogni quanti millisecondi ricontrollare (default 100), <code>maximumRetries</code> è dopo quanti tentativi arrendersi (default: infinito).</p>
+<p>Quel terzo parametro è più utile di quanto sembri. Su una griglia di prodotti caricata progressivamente, aspettare il primo elemento non basta: ne arriva uno, il callback parte, e gli altri undici si popolano dopo. Indicando il numero minimo aspetti che la griglia sia davvero pronta.</p>
+<pre><code class="language-js">DYO.waitForElement(&#39;.product-card&#39;, function () {
+  // qui la griglia è popolata davvero
+  applicaPersonalizzazione();
+}, 12);
+
+</code></pre>
+<p><strong>Una raccomandazione:</strong> imposta sempre <code>maximumRetries</code>. Il default infinito significa che su una pagina dove quell&#39;elemento non comparirà mai, lo script continua a interrogare il DOM dieci volte al secondo finché l&#39;utente non se ne va. Esiste anche la variante <code>DYO.waitForElementAsync</code>, che restituisce una promise se preferisci lavorare con <code>async/await</code>.</p>
+<h2>Causa 2 — Dynamic Yield non registra una nuova pagina</h2>
+<p><img src="/images/uploads/image-1.png" alt="image.png"></p>
+<p><strong>Il sintomo:</strong> la campagna parte una volta, poi navighi altrove e torni indietro, e non riparte. Oppure il targeting per tipo di pagina si comporta come se fossi rimasto sulla precedente.</p>
+<p>Qui il problema non è il DOM, è il <strong>contesto</strong>. Se la tua applicazione cambia vista senza modificare il titolo e cambiando solo la query string, nessuno dei segnali che Dynamic Yield osserva scatta davvero.</p>
+<p><a href="https://claude.ai/images/uploads/dy-spa-nuova-pagina.png">Schema: quando il contesto cambia Dynamic Yield registra una nuova pagina e rivaluta le campagne; quando il tipo di contesto e i dati restano identici la campagna non riparte, anche se l&#39;URL è cambiato</a></p>
+<p>La soluzione è smettere di sperare nel rilevamento automatico e dichiarare il contesto esplicitamente. L&#39;oggetto è <code>DY.recommendationContext</code> e la <a href="https://dy.dev/docs/page-context">documentazione</a> è esplicita sul fatto che nelle SPA va aggiornato <strong>a ogni cambio di contesto, agganciandolo agli hook o ai metodi del ciclo di vita</strong> del framework.</p>
+<pre><code class="language-js">DY.recommendationContext = { type: &#39;PRODUCT&#39;, data: [&#39;SKU-12345&#39;] };
+
+</code></pre>
+<p>I tipi ammessi vanno scritti in maiuscolo. Per l&#39;e-commerce sono <code>HOMEPAGE</code>, <code>CATEGORY</code>, <code>PRODUCT</code>, <code>CART</code> e <code>OTHER</code>; per i siti editoriali <code>HOMEPAGE</code>, <code>CATEGORY</code>, <code>POST</code> e <code>OTHER</code>. <code>OTHER</code> è il fallback quando nessun altro contesto viene rilevato — e se ti ritrovi tutto classificato come <code>OTHER</code>, hai appena trovato il tuo problema.</p>
+<p>Nei framework con un router — Angular, React, Vue — questo significa agganciare l&#39;aggiornamento agli eventi di navigazione, non metterlo dentro un componente che potrebbe non essere ricreato a ogni cambio vista. È il punto in cui serve parlare con chi sviluppa il frontend: non è una cosa che si risolve dall&#39;interfaccia di Dynamic Yield.</p>
+<h2>Causa 3 — Il framework ridisegna il nodo e cancella la modifica</h2>
+<p><img src="/images/uploads/image.png" alt="image.png"></p>
+<p><strong>Il sintomo:</strong> la modifica appare per una frazione di secondo e poi sparisce. Oppure sparisce quando l&#39;utente interagisce con un filtro o cambia tab.</p>
+<p>Questo è il più insidioso, perché dal punto di vista dello strumento <strong>ha funzionato</strong>: la modifica è stata applicata davvero. Solo che poi il framework ha rifatto il rendering di quel componente, sostituendo il nodo del DOM con uno nuovo. Il tuo testo personalizzato era attaccato al nodo vecchio, che non esiste più.</p>
+<p><a href="https://claude.ai/images/uploads/dy-spa-rendering.png">Sequenza in quattro passaggi: il DOM originale, la modifica applicata dalla campagna, il re-render del componente, e il nodo sostituito in cui la modifica è andata persa</a></p>
+<p>Non è un bug del framework: è esattamente il suo mestiere. Il framework considera lo stato dell&#39;applicazione come fonte di verità, e qualsiasi modifica fatta da fuori è, per lui, sporcizia da ripulire.</p>
+<p>La soluzione è osservare il contenitore e riapplicare la modifica quando serve:</p>
+<pre><code class="language-js">const target = document.querySelector(&#39;.price-container&#39;);
+
+const observer = new MutationObserver(() =&gt; {
+  if (!document.querySelector(&#39;.mia-personalizzazione&#39;)) {
+    applicaPersonalizzazione();
+  }
+});
+
+observer.observe(target, { childList: true, subtree: true });
+
+</code></pre>
+<p><strong>Attenzione al ciclo infinito</strong>, che è l&#39;errore classico: se il callback modifica il DOM e l&#39;observer sta osservando quel DOM, la tua modifica fa scattare di nuovo l&#39;observer, all&#39;infinito. Per questo nell&#39;esempio sopra c&#39;è il controllo che verifica se la personalizzazione è già presente: senza quella riga, blocchi il browser.</p>
+<p>Osserva sempre il contenitore più ristretto possibile, non <code>document.body</code>. Un observer su tutto il documento con <code>subtree: true</code> su una SPA complessa viene invocato centinaia di volte al secondo, e il costo si vede nelle performance.</p>
+<h2>Causa 4 — Il consenso cookie blocca lo script</h2>
+<p><strong>Il sintomo:</strong> non funziona nulla per nessuno, oppure funziona solo per te che hai già accettato i cookie mesi fa.</p>
+<p>Dynamic Yield rientra quasi sempre nella categoria che richiede consenso. Se la Consent Management Platform ne blocca il caricamento finché l&#39;utente non accetta, lo script parte <strong>dopo</strong> che la pagina è già stata renderizzata — quindi tutti i problemi di tempismo visti sopra peggiorano, perché adesso parte ancora più tardi.</p>
+<p>Il caso peggiore è il falso negativo in fase di test: tu stai testando con il consenso già dato da sempre, vedi tutto funzionare e dichiari chiusa l&#39;attività. L&#39;utente che arriva per la prima volta vede un&#39;altra cosa.</p>
+<p><strong>Verifica sempre in finestra anonima, partendo dal banner.</strong> È l&#39;unico modo per vedere quello che vede davvero la maggioranza del traffico.</p>
+<h2>La checklist prima di dire che &quot;non funziona&quot;</h2>
+<p>Quando una campagna non si vede, questo è l&#39;ordine in cui conviene guardare:</p>
+<ol>
+<li><strong>Lo script è caricato?</strong> Controlla in console che l&#39;oggetto <code>DY</code> esista. Se non c&#39;è, è un problema di consenso o di implementazione, non di campagna.</li>
+<li><strong>Funziona ricaricando la pagina ma non navigando?</strong> È la causa 1: l&#39;elemento non esiste ancora quando il codice gira.</li>
+<li><strong>Funziona la prima volta e mai più?</strong> È la causa 2: Dynamic Yield non sta registrando il cambio pagina.</li>
+<li><strong>Appare e sparisce?</strong> È la causa 3: il framework sta ridisegnando il nodo.</li>
+<li><strong>Funziona a te ma non agli altri?</strong> Prova in incognito accettando i cookie dal banner.</li>
+<li><strong>Il contesto è corretto?</strong> Se tutto risulta <code>OTHER</code>, il targeting per tipo di pagina non può funzionare.</li>
+</ol>
+<p>Nella documentazione di Dynamic Yield esiste anche una <a href="https://support.dynamicyield.com/hc/en-us/articles/6260716142877-Troubleshooting-Campaign-Issues">guida ufficiale al troubleshooting</a>, utile per le verifiche lato configurazione: stato della campagna, allocazione del traffico, condizioni di targeting.</p>
+<h2>Cosa resta difficile</h2>
+<p>Sarebbe disonesto chiudere dicendo che con questi quattro punti si risolve tutto.</p>
+<p>Resta difficile il <strong>flash of original content</strong>: quell&#39;istante in cui l&#39;utente vede il contenuto originale prima della modifica. Su una SPA, dove lo script agisce per forza dopo il rendering, eliminarlo del tutto lato client non è possibile. Si può mascherare, ma mascherare significa nascondere contenuto all&#39;utente per qualche centinaio di millisecondi, e questo ha un costo sulla percezione di velocità.</p>
+<p>E resta il fatto che ogni redesign del frontend può rompere i selettori di tutte le campagne attive in una volta sola. Non c&#39;è una soluzione tecnica a questo: c&#39;è solo il parlarsi con il team di sviluppo prima del rilascio, invece che dopo.</p>
+<p>Se ti occupi di personalizzazione su una SPA e hai incontrato un caso che qui non è coperto, scrivimi: mi interessa raccogliere i casi reali, perché su questo argomento la documentazione pubblica è quasi inesistente. Trovi gli altri articoli <a href="https://gianmarcomonaco.org/blog.html">sul blog</a> e i progetti personali nella <a href="https://gianmarcomonaco.org/#progetti">sezione progetti</a>.</p>
+<hr>
+<p><em>Questo articolo è scritto a titolo personale e non rappresenta la posizione di alcun datore di lavoro, presente o passato. Tutte le informazioni tecniche citate provengono da documentazione pubblicamente accessibile, linkata nel testo. Non contiene dati, codice, configurazioni o implementazioni riservate, né fa riferimento a progetti o clienti specifici.</em></p>
+
+      </div>
+
+      <div class="post-cta">
+        <div>
+          <span class="card-tag">Continue exploring</span>
+          <h3>Altri articoli</h3>
+          <p>Esplora altri contenuti o seguimi su LinkedIn.</p>
+        </div>
+        <div class="post-cta-actions">
+          <a class="btn btn-primary" href="blog.html">Vai al blog</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="container footer">
+    <div class="footer-badge"><span>&#10022;</span>No WordPress. No Webflow. Just code.</div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="cookie-policy.html">Cookie Policy</a>
+    </div>
+    <div>&#169; 2026 Gianmarco Monaco</div>
+  </footer>
+
+  <script>
+    (function(){
+      var root=document.documentElement, btn=document.getElementById('theme-toggle');
+      function cur(){ return root.getAttribute('data-theme') || 'light'; }
+      function icon(){ btn.innerHTML = cur()==='dark' ? '&#9728;' : '&#9790;'; }
+      icon();
+      btn.addEventListener('click', function(){ var n=cur()==='dark'?'light':'dark'; root.setAttribute('data-theme',n); try{localStorage.setItem('theme',n);}catch(e){} icon(); });
+    })();
+
+    (function(){
+      var t=document.getElementById('nav-toggle'), n=document.getElementById('site-nav');
+      if(!t||!n) return;
+      t.addEventListener('click', function(){ var o=n.classList.toggle('open'); t.classList.toggle('open',o); t.setAttribute('aria-expanded',o); });
+      n.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ n.classList.remove('open'); t.classList.remove('open'); t.setAttribute('aria-expanded','false'); }); });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      var bar = document.querySelector('.topbar');
+      if (!bar) return;
+      function onScroll(){
+        bar.classList.toggle('shrunk', window.scrollY > 60);
+        document.body.classList.toggle('past-hero', window.scrollY > 240);
+      }
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+</body>
+</html>
