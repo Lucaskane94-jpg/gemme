@@ -177,6 +177,17 @@
     .condo-tile em { font-size:9px; font-style:normal; color:var(--muted); font-weight:600; }
     .condo-tile em.green { color:var(--green); } .condo-tile em.orange { color:var(--orange); }
 
+    /* ══ CONDOMINIO — modal "come funziona" ══ */
+    .cond-demo { display:grid; grid-template-columns:1fr; gap:26px; padding:28px; align-items:center; }
+    .cond-demo-text h3 { font-size:22px; font-weight:700; letter-spacing:-0.02em; margin-bottom:12px; }
+    .cond-demo-text p { color:var(--muted); font-size:15px; line-height:1.55; margin-bottom:12px; }
+    .cond-demo-text p strong { color:var(--text); font-weight:600; }
+    .cond-note { font-size:12px; color:var(--faint); margin-top:4px; }
+    .cond-tech-h { font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin:20px 0 8px !important; }
+    .ph-sync { display:inline-flex; align-items:center; gap:5px; font-size:9px; color:var(--green); font-weight:600; letter-spacing:.02em; margin-bottom:4px; }
+    .ph-sync span { width:5px; height:5px; border-radius:50%; background:var(--green); animation:ping-dot 1.6s ease infinite; }
+    @media (min-width:760px){ .cond-demo { grid-template-columns:1.05fr 0.95fr; gap:36px; } }
+
     /* ══ CONDOMINIO — featured + phone mockup ══ */
     .feature { display:grid; grid-template-columns:1fr; gap:40px; align-items:center; max-width:960px; margin:0 auto; }
     .feature-copy .eyebrow { margin-bottom:16px; }
@@ -281,7 +292,7 @@
 
         <!-- Condominio (progetto personale) -->
         <article class="card reveal reveal-delay-1">
-          <div class="card-visual cv-condo" style="cursor:pointer" onclick="openIframe('condominio.html','Il tuo condominio')">
+          <div class="card-visual cv-condo" style="cursor:pointer" onclick="openCondModal()">
             <div class="condo-head"><span class="condo-label">Il tuo condominio</span><span class="condo-ok">aggiornato</span></div>
             <div class="condo-tiles">
               <div class="condo-tile"><span>Spesa anno</span><strong>18.4k&#8364;</strong><em class="green">&#8595; 6%</em></div>
@@ -293,7 +304,7 @@
           <span class="card-tag">Progetto personale · App</span>
           <h3>Il tuo condominio</h3>
           <p>Un'app che legge i documenti del condominio, riassume le novità, analizza le spese anno per anno e segnala le incongruenze — senza falsi allarmi. Numeri chiave a colpo d'occhio e una chat che risponde in italiano cercando nei dati.</p>
-          <div class="card-actions"><button class="btn-scopri" onclick="openIframe('condominio.html','Il tuo condominio')">Apri la demo &#8594;</button></div>
+          <div class="card-actions"><button class="btn-scopri" onclick="openCondModal()">Come funziona &#8594;</button></div>
         </article>
 
         <!-- Advertising & E-commerce -->
@@ -481,6 +492,74 @@
     <div>&#169; 2026 Gianmarco Monaco</div>
   </footer>
 
+  <!-- CONDOMINIO MODAL -->
+  <div class="modal-overlay" id="condominio-modal">
+    <div class="modal-box">
+      <div class="modal-hdr"><span class="modal-title">Il tuo condominio · come funziona</span><button class="modal-close" onclick="closeModal('condominio-modal')">&#10005;</button></div>
+      <div class="modal-body">
+        <div class="cond-demo">
+          <div class="cond-demo-text">
+            <h3>Il condominio, finalmente leggibile.</h3>
+            <p>Carico i documenti del condominio — verbali, bilanci, rendiconti — e l'app li legge al posto mio.</p>
+            <ul class="feature-points">
+              <li><span class="fp-icon">&#10003;</span><span><strong>Riassume le novità</strong> di ogni aggiornamento in poche righe</span></li>
+              <li><span class="fp-icon">&#10003;</span><span>Ricostruisce <strong>dove vanno i soldi</strong>, spese per anno e per voce</span></li>
+              <li><span class="fp-icon">&#10003;</span><span>Segnala solo le <strong>incongruenze reali</strong> — niente falsi allarmi</span></li>
+              <li><span class="fp-icon">&#10003;</span><span>Rispondo a domande <strong>in italiano</strong>, cercando nei dati</span></li>
+            </ul>
+            <p class="cond-tech-h">Sotto il cofano</p>
+            <p>L'app si <strong>aggancia all'API dell'applicazione</strong> che gestisce i documenti del condominio: ne recupera verbali, bilanci e movimenti di spesa tramite le sue chiamate di rete, li normalizza e li struttura. Un modello linguistico li legge, ricostruisce lo storico anno per anno, calcola gli scostamenti e risponde alle domande in linguaggio naturale — il tutto in automatico a ogni nuovo aggiornamento.</p>
+            <p class="cond-note">I numeri mostrati nel telefono sono dati di esempio, non reali.</p>
+          </div>
+
+          <div class="phone-wrap">
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="phone-track">
+                  <div class="phone-slide">
+                    <div class="ph-sync"><span></span>Connesso all'app &middot; dati sincronizzati</div>
+                    <div class="ph-h">Il tuo condominio</div>
+                    <div class="ph-sub">Gestione aggiornata &middot; tutto ok</div>
+                    <div class="ph-tiles">
+                      <div class="ph-tile"><div class="l">Spesa anno</div><div class="v">18.4k&#8364;</div><div class="d green">&#8595; 6%</div></div>
+                      <div class="ph-tile"><div class="l">La tua rata</div><div class="v">1.240&#8364;</div><div class="d">trimestre</div></div>
+                      <div class="ph-tile"><div class="l">Saldo cassa</div><div class="v">3.1k&#8364;</div><div class="d green">positivo</div></div>
+                      <div class="ph-tile"><div class="l">Controlli</div><div class="v">2</div><div class="d orange">da vedere</div></div>
+                    </div>
+                  </div>
+                  <div class="phone-slide">
+                    <div class="ph-h">Dove vanno i soldi</div>
+                    <div class="ph-sub">Spese per anno, per voce</div>
+                    <div class="ph-card"><div class="ph-bars"><div class="b" style="height:52%"></div><div class="b" style="height:68%"></div><div class="b" style="height:44%"></div><div class="b" style="height:82%"></div><div class="b" style="height:60%"></div></div></div>
+                  </div>
+                  <div class="phone-slide">
+                    <div class="ph-h">Controlli</div>
+                    <div class="ph-sub">Rifatti a ogni aggiornamento</div>
+                    <div class="ph-card">
+                      <div class="ph-list-row"><span class="ph-dot o"></span><span class="t">Spesa pulizie<small>+38% vs anno scorso</small></span><span class="eu">&#8364;2.1k</span></div>
+                      <div class="ph-list-row"><span class="ph-dot y"></span><span class="t">Doppio contatore<small>da verificare</small></span><span class="eu">&#8364;340</span></div>
+                      <div class="ph-list-row"><span class="ph-dot r"></span><span class="t">Fattura mancante<small>prot. 2024/118</small></span><span class="eu">&#8364;890</span></div>
+                    </div>
+                  </div>
+                  <div class="phone-slide">
+                    <div class="ph-h">Chiedi</div>
+                    <div class="ph-sub">Domande sui conti, in italiano</div>
+                    <div class="ph-card" style="display:flex;flex-direction:column;gap:8px;">
+                      <div class="ph-msg u">Quanto abbiamo speso per l'ascensore?</div>
+                      <div class="ph-msg a">Nel 2024 &#8364;1.420 in manutenzione, su 3 interventi. L'anno prima &#8364;980.</div>
+                      <div class="ph-msg u">È tanto?</div>
+                      <div class="ph-msg a">In linea con stabili simili. Nessuna anomalia.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- IFRAME MODAL -->
   <div class="modal-overlay" id="iframe-modal">
     <div class="modal-box">
@@ -550,7 +629,8 @@
     function openGallery(){ document.getElementById('gallery-modal').classList.add('open'); document.body.style.overflow='hidden'; }
     function closeModal(id){ document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; if(id==='iframe-modal') setTimeout(function(){ document.getElementById('modal-iframe').src=''; }, 300); }
     document.querySelectorAll('.modal-overlay').forEach(function(m){ m.addEventListener('click', function(e){ if(e.target===m) closeModal(m.id); }); });
-    window.openIframe=openIframe; window.openGallery=openGallery; window.closeModal=closeModal;
+    function openCondModal(){ document.getElementById('condominio-modal').classList.add('open'); document.body.style.overflow='hidden'; }
+    window.openIframe=openIframe; window.openGallery=openGallery; window.closeModal=closeModal; window.openCondModal=openCondModal;
 
     var hint=document.getElementById('gallery-hint'), advVis=document.querySelector('.cv-results');
     if(advVis && hint){ advVis.addEventListener('mouseenter', function(){ hint.style.opacity='1'; }); advVis.addEventListener('mouseleave', function(){ hint.style.opacity='0'; }); }
@@ -573,7 +653,7 @@
     }).catch(function(){});
 
     document.addEventListener('keydown', function(e){
-      if(e.key==='Escape'){ closeLightbox(); closeModal('gallery-modal'); closeModal('iframe-modal'); }
+      if(e.key==='Escape'){ closeLightbox(); closeModal('gallery-modal'); closeModal('iframe-modal'); closeModal('condominio-modal'); }
       if(e.key==='ArrowLeft') lbNav(-1);
       if(e.key==='ArrowRight') lbNav(1);
     });
