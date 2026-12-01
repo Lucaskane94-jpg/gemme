@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -33,108 +35,44 @@
 
   <link rel="stylesheet" href="style.css">
   <style>
-    .post-hero-img {
-      width: 100%;
-      max-height: 460px;
-      object-fit: cover;
-      border-radius: var(--radius);
-      margin-bottom: 32px;
-      border: 1px solid var(--line);
-    }
-    .post-content h2 {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(28px, 5vw, 40px);
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      color: var(--text);
-      margin: 40px 0 16px;
-      max-width: 700px;
-      line-height: 1.05;
-    }
-    .post-content h3 {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(22px, 4vw, 30px);
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      color: var(--accent);
-      margin: 32px 0 12px;
-      max-width: 700px;
-    }
-    .post-content p {
-      max-width: 700px;
-      font-size: 19px;
-      line-height: 1.85;
-      color: #e8edf5;
-      margin-bottom: 22px;
-    }
-    .post-content img {
-      width: 100%;
-      max-width: 700px;
-      border-radius: var(--radius-sm);
-      margin: 28px 0;
-      border: 1px solid var(--line);
-      display: block;
-    }
-    .post-content ul, .post-content ol {
-      max-width: 700px;
-      margin-bottom: 22px;
-      padding-left: 26px;
-      color: #e8edf5;
-      font-size: 18px;
-      line-height: 1.8;
-    }
+    .article { max-width: 720px; margin: 0 auto; }
+    .article-hero { padding: clamp(48px, 8vw, 88px) 0 clamp(24px, 4vw, 40px); text-align: center; }
+    .article-hero .card-tag { display: inline-block; margin-bottom: 18px; }
+    .article-hero h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; }
+    .article-hero .lead { margin: 22px auto 0; font-size: clamp(19px, 2.6vw, 24px); color: var(--muted); line-height: 1.45; max-width: 600px; }
+    .article-meta { margin-top: 20px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
+
+    .post-hero-img { width: 100%; max-height: 460px; object-fit: cover; border-radius: var(--radius); margin: 8px 0 40px; }
+
+    .post-content h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 700; letter-spacing: -0.02em; margin: 48px 0 16px; line-height: 1.12; }
+    .post-content h3 { font-size: clamp(21px, 3vw, 26px); font-weight: 600; letter-spacing: -0.02em; margin: 36px 0 12px; }
+    .post-content p { font-size: 20px; line-height: 1.7; color: var(--text); margin-bottom: 24px; }
+    .post-content img { width: 100%; border-radius: var(--radius-sm); margin: 32px 0; }
+    .post-content ul, .post-content ol { margin: 0 0 24px; padding-left: 26px; font-size: 19px; line-height: 1.7; color: var(--text); }
     .post-content li { margin-bottom: 8px; }
-    .post-content strong { color: var(--accent); font-weight: 500; }
-    .post-content em { color: #b2bfce; }
-    .post-content blockquote {
-      border-left: 3px solid var(--accent);
-      padding: 12px 20px;
-      margin: 32px 0;
-      max-width: 700px;
-      color: #b2bfce;
-      font-size: 20px;
-      line-height: 1.7;
-      background: rgba(103,255,212,0.04);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    .post-content strong { font-weight: 600; }
+    .post-content em { color: var(--muted); }
+    .post-content blockquote { border-left: 3px solid var(--accent); padding: 6px 0 6px 22px; margin: 32px 0; font-size: 22px; line-height: 1.5; color: var(--muted); }
+    .post-content a { color: var(--accent); text-decoration: none; }
+    .post-content a:hover { text-decoration: underline; }
+    .post-content code { font-family: var(--font-mono); font-size: 15px; background: var(--card2); padding: 2px 7px; border-radius: 6px; }
+    .post-content pre { background: var(--card2); border-radius: var(--radius-sm); padding: 20px; overflow-x: auto; margin-bottom: 24px; }
+    .post-content pre code { background: none; padding: 0; font-size: 14px; }
+    .post-content hr { border: none; border-top: 1px solid var(--line); margin: 48px 0; }
+
+    .post-cta {
+      max-width: 720px; margin: 64px auto 0;
+      background: var(--card); border: 1px solid var(--line-soft);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 32px; display: flex; flex-direction: column; gap: 18px;
+      align-items: flex-start;
     }
-    .post-content code {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      background: rgba(103,255,212,0.07);
-      border: 1px solid rgba(103,255,212,0.12);
-      padding: 2px 7px;
-      border-radius: 4px;
-      color: var(--accent);
-    }
-    .post-content pre {
-      background: rgba(0,0,0,0.4);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      padding: 20px;
-      overflow-x: auto;
-      margin-bottom: 22px;
-      max-width: 700px;
-    }
-    .post-content pre code {
-      background: none;
-      border: none;
-      padding: 0;
-      font-size: 14px;
-      color: #e8edf5;
-    }
-    .post-content a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .post-content hr {
-      border: none;
-      border-top: 1px solid var(--line);
-      margin: 40px 0;
-      max-width: 700px;
-    }
+    .post-cta h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 6px 0 4px; }
+    .post-cta p { color: var(--muted); font-size: 16px; margin: 0; }
+    .post-cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    @media(min-width:640px){ .post-cta { flex-direction: row; justify-content: space-between; align-items: center; } }
+
+    .newsletter-block { max-width: 560px; margin: 48px auto 0; }
   </style>
 </head>
 <body>
@@ -143,40 +81,38 @@
 
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="index.html" class="brand">GM</a>
-      <nav>
-        <a href="index.html#about">About</a>
-        <a href="index.html#experiments">Experiments</a>
+      <a href="index.html" class="brand">Gianmarco Monaco</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Apri il menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+      <nav id="site-nav">
+        <a href="index.html#chisono">Chi sono</a>
+        <a href="index.html#progetti">Progetti</a>
         <a href="index.html#tools">Tools</a>
         <a href="blog.html" class="active">Blog</a>
       </nav>
-      <a class="header-cta" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">&#9728;</button>
+      <a class="header-cta" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </header>
 
   <main class="container">
-
-    <article>
-      <section class="post-hero premium-block" style="padding:24px; margin-top:24px;">
+    <article class="article">
+      <div class="article-hero">
         <span class="card-tag" style="margin-right:8px">Smartphone, Tecnologia, Innovazione</span>
-        <span class="card-tag">13 aprile 2026</span>
-        <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(36px,8vw,72px);line-height:0.95;letter-spacing:-0.01em;text-transform:uppercase;margin:16px 0;max-width:800px;">Nothing Phone 4a Pro e Carl Pei: quando la tecnologia torna ad avere un’anima</h1>
-        <p class="hero-copy" style="margin-top:12px;font-size:18px;color:#b2bfce;max-width:640px;">Il Nothing Phone 4a Pro segna un ritorno a una tecnologia più umana, espressiva e meno prevedibile. In questo approfondimento analizziamo la visione di Carl Pei, il percorso da OnePlus a Nothing e il modo in cui il nuovo smartphone ridefinisce design, esperienza utente e rapporto con le notifiche grazie al sistema Glyph. Un articolo di cultura tech che esplora perché il Nothing Phone 4a Pro non è solo un dispositivo, ma un’alternativa reale in un mercato sempre più uniforme</p>
-        <div class="post-meta" style="margin-top:16px;">
-          <span>13 aprile 2026</span>
-        </div>
-      </section>
+        <h1>Nothing Phone 4a Pro e Carl Pei: quando la tecnologia torna ad avere un’anima</h1>
+        <p class="lead">Il Nothing Phone 4a Pro segna un ritorno a una tecnologia più umana, espressiva e meno prevedibile. In questo approfondimento analizziamo la visione di Carl Pei, il percorso da OnePlus a Nothing e il modo in cui il nuovo smartphone ridefinisce design, esperienza utente e rapporto con le notifiche grazie al sistema Glyph. Un articolo di cultura tech che esplora perché il Nothing Phone 4a Pro non è solo un dispositivo, ma un’alternativa reale in un mercato sempre più uniforme</p>
+        <div class="article-meta">13 aprile 2026</div>
+      </div>
 
-      <section class="post-content" style="padding-top:32px;padding-bottom:64px;">
+      <div class="post-content">
         <img src="/images/uploads/nothing-phone-4a-pro-22.jpg" alt="Nothing Phone 4a Pro e Carl Pei: quando la tecnologia torna ad avere un’anima" class="post-hero-img">
         <h2>La fine della noia nel mondo smartphone</h2>
-<p>Negli ultimi anni il mercato degli smartphone è diventato prevedibile, quasi sterile, dominato da prodotti perfetti ma intercambiabili, progettati per ottimizzare tutto tranne l’emozione. In questo scenario si inserisce <a href="https://it.nothing.tech/?utm_medium=PaidSearch&utm_source=Google&utm_campaign=HQ_PaidSearch_Google_Lower_Brand_IT_IT&utm_content=Brand&gad_source=1&gad_campaignid=20954706373&gbraid=0AAAAAoV16x50-IGZoAn_i0mxC7aht7bpz&gclid=Cj0KCQjwqPLOBhCiARIsAKRMPZoFYmVjv4yhNVgZsFHaX7NL0VtHMmBUn4T9dGjf_zfbZZwtAC4uUuIaAlivEALw_wcB">Nothing</a>, un brand che non sta cercando di fare “il telefono migliore”, ma qualcosa di molto più raro: <strong>riportare significato e divertimento nell’esperienza tecnologica</strong>. Il nuovo Nothing Phone 4a Pro rappresenta il punto più avanzato di questa visione, un dispositivo che non vive di specifiche ma di intenzione, e che prova a rispondere a una domanda che quasi nessuno si fa più: perché usare uno smartphone dovrebbe essere interessante?</p>
+<p>Negli ultimi anni il mercato degli smartphone è diventato prevedibile, quasi sterile, dominato da prodotti perfetti ma intercambiabili, progettati per ottimizzare tutto tranne l’emozione. In questo scenario si inserisce <a href="https://it.nothing.tech/?utm_medium=PaidSearch&amp;utm_source=Google&amp;utm_campaign=HQ_PaidSearch_Google_Lower_Brand_IT_IT&amp;utm_content=Brand&amp;gad_source=1&amp;gad_campaignid=20954706373&amp;gbraid=0AAAAAoV16x50-IGZoAn_i0mxC7aht7bpz&amp;gclid=Cj0KCQjwqPLOBhCiARIsAKRMPZoFYmVjv4yhNVgZsFHaX7NL0VtHMmBUn4T9dGjf_zfbZZwtAC4uUuIaAlivEALw_wcB">Nothing</a>, un brand che non sta cercando di fare “il telefono migliore”, ma qualcosa di molto più raro: <strong>riportare significato e divertimento nell’esperienza tecnologica</strong>. Il nuovo Nothing Phone 4a Pro rappresenta il punto più avanzato di questa visione, un dispositivo che non vive di specifiche ma di intenzione, e che prova a rispondere a una domanda che quasi nessuno si fa più: perché usare uno smartphone dovrebbe essere interessante?</p>
 <p><img src="/images/uploads/17761037680392527190425764569738.jpg" alt="17761037680392527190425764569738.jpg"></p>
 <h2>Carl Pei e la lezione di OnePlus che non è andata persa</h2>
 <p>Per capire davvero Nothing bisogna partire da <a href="https://en.wikipedia.org/wiki/Carl_Pei">Carl Pei,</a> dal suo passato in OnePlus, perché è lì che nasce tutto. <strong>OnePlus non era solo un brand, era una tensione culturale</strong>, un modo diverso di stare dentro la tecnologia, fatto di community, hype controllato e senso di appartenenza. Poi la crescita, la normalizzazione, la perdita progressiva di identità. Nothing nasce come risposta a quel ciclo, ma senza nostalgia sterile, piuttosto come evoluzione consapevole. <strong>Pei non sta ripetendo OnePlus, sta correggendo OnePlus.</strong></p>
 <p><img src="/images/uploads/17761037930754796144369970751639.jpg" alt="Carl pei"></p>
 <h2>Nothing Phone 4a Pro: design come linguaggio, non come estetica</h2>
-<p>Il <a href="https://it.nothing.tech/products/phone-4a-pro?Colour=Silver&Capacity=8%2B128GB">Nothing Phone 4a Pro</a> non è interessante perché è trasparente, ma perché usa il design come linguaggio. L’estetica iconica del brand non è un esercizio di stile, <strong>è un modo per rendere visibile la tecnologia, per toglierle quell’opacità che negli anni l’ha resa distante e impersonale</strong>. Il sistema Glyph è l’esempio più evidente di questo approccio: non è un gimmick, ma un layer comunicativo che riduce la necessità di guardare continuamente lo schermo, trasformando le notifiche in segnali, in ritmo, quasi in un codice.</p>
+<p>Il <a href="https://it.nothing.tech/products/phone-4a-pro?Colour=Silver&amp;Capacity=8%2B128GB">Nothing Phone 4a Pro</a> non è interessante perché è trasparente, ma perché usa il design come linguaggio. L’estetica iconica del brand non è un esercizio di stile, <strong>è un modo per rendere visibile la tecnologia, per toglierle quell’opacità che negli anni l’ha resa distante e impersonale</strong>. Il sistema Glyph è l’esempio più evidente di questo approccio: non è un gimmick, ma un layer comunicativo che riduce la necessità di guardare continuamente lo schermo, trasformando le notifiche in segnali, in ritmo, quasi in un codice.</p>
 <p>Questa scelta ha implicazioni profonde, perché introduce un’interazione meno invasiva e più fisica, in cui <strong>il telefono smette di essere un buco nero di attenzione</strong> e torna a essere un oggetto che comunica senza sovrastare.</p>
 <h2>Esperienza d’uso e filosofia: meno overload, più intenzione</h2>
 <p>Nel Nothing Phone 4a Pro tutto sembra costruito attorno a un’idea precisa: <strong>ridurre il rumore</strong>. In un ecosistema digitale dove ogni app compete per catturare attenzione, Nothing lavora per sottrarre, non per aggiungere. Le notifiche diventano più intelligenti, le interazioni più leggere, il sistema operativo meno opprimente.</p>
@@ -196,28 +132,52 @@
 <p>La tecnologia torna ad avere senso quando riesce a creare un legame emotivo, quando smette di essere solo funzionale e torna a essere significativa. Nothing sta lavorando esattamente in questa direzione, cercando di riportare intenzione, sorpresa e identità in un settore che aveva progressivamente perso tutte e tre.</p>
 <p>Se il passato di OnePlus è stato una scintilla, <strong>il presente di Nothing sembra qualcosa di più strutturato</strong> e consapevole. Il Nothing Phone 4a Pro non è solo uno smartphone, ma un segnale chiaro che la tecnologia può ancora evolversi non solo in potenza, ma in significato. E in un mercato che ha ottimizzato tutto, questo potrebbe essere il vero vantaggio competitivo.</p>
 
-      </section>
+      </div>
 
-      <section class="post-cta premium-block" style="padding:24px;margin-bottom:48px;">
+      <div class="newsletter-block">
+        <div class="section-heading" style="margin-bottom:20px;"><h2 class="section-title">Newsletter</h2></div>
+        <iframe width="540" height="380" src="https://1ba1dc10.sibforms.com/serve/MUIFAM3sJm71f89-zPYES70aJYpKGbcHFzlB8qS6uEI-KetC68LReXd5uL_HUylijY0bWZAwMv5YkZS4DxI1f4ory6SOTk2KVSFtRL2LEAwu0ZMC-R8ZqxKvX2hQwbkCdyukOIFFYlmgNGq6zC9yfXlEo8_2YvrrciCXfWLMDqe1bXQMjHO7wzh4YtdLQre5NNM4pkyCldvcQf1KpA==" frameborder="0" scrolling="auto" allowfullscreen style="display:block;margin:0 auto;max-width:100%;border:none;border-radius:14px;"></iframe>
+      </div>
+
+      <div class="post-cta">
         <div>
-          <span class="mini-label">Continue exploring</span>
-          <h3 style="font-family:var(--font-display);font-size:28px;text-transform:uppercase;margin:8px 0;">Altri articoli</h3>
-          <p style="color:#b2bfce;">Esplora altri contenuti o seguimi su LinkedIn.</p>
+          <span class="card-tag">Continue exploring</span>
+          <h3>Altri articoli</h3>
+          <p>Esplora altri contenuti o seguimi su LinkedIn.</p>
         </div>
         <div class="post-cta-actions">
           <a class="btn btn-primary" href="blog.html">Vai al blog</a>
-          <a class="btn btn-secondary" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
-      </section>
+      </div>
     </article>
-
   </main>
 
   <footer class="container footer">
-    <div>© 2026 Gianmarco Monaco</div>
-    <span class="footer-badge"><span class="footer-badge-icon">✦</span>No WordPress. No Webflow. Just code.</span>
-    <a href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <div class="footer-badge"><span>&#10022;</span>No WordPress. No Webflow. Just code.</div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="cookie-policy.html">Cookie Policy</a>
+    </div>
+    <div>&#169; 2026 Gianmarco Monaco</div>
   </footer>
 
+  <script>
+    (function(){
+      var root=document.documentElement, btn=document.getElementById('theme-toggle');
+      function cur(){ return root.getAttribute('data-theme') || 'light'; }
+      function icon(){ btn.innerHTML = cur()==='dark' ? '&#9728;' : '&#9790;'; }
+      icon();
+      btn.addEventListener('click', function(){ var n=cur()==='dark'?'light':'dark'; root.setAttribute('data-theme',n); try{localStorage.setItem('theme',n);}catch(e){} icon(); });
+    })();
+
+    (function(){
+      var t=document.getElementById('nav-toggle'), n=document.getElementById('site-nav');
+      if(!t||!n) return;
+      t.addEventListener('click', function(){ var o=n.classList.toggle('open'); t.classList.toggle('open',o); t.setAttribute('aria-expanded',o); });
+      n.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ n.classList.remove('open'); t.classList.remove('open'); t.setAttribute('aria-expanded','false'); }); });
+    })();
+  </script>
 </body>
 </html>
