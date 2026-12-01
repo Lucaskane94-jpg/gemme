@@ -68,6 +68,9 @@
 </head>
 <body>
 
+  <div class="aurora" aria-hidden="true"><b class="x1"></b><b class="x2"></b><b class="x3"></b></div>
+
+
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TMD97R2M" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <header class="topbar">
@@ -79,6 +82,7 @@
         <a href="index.html#progetti">Progetti</a>
         <a href="index.html#tools">Tools</a>
         <a href="blog.html" class="active">Blog</a>
+          <a class="nav-linkedin" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
       </nav>
       <button class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">&#9728;</button>
       <a class="header-cta" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -153,5 +157,18 @@
     loadBlog();
   </script>
 
+
+  <script>
+    (function(){
+      var bar = document.querySelector('.topbar');
+      if (!bar) return;
+      function onScroll(){
+        bar.classList.toggle('shrunk', window.scrollY > 60);
+        document.body.classList.toggle('past-hero', window.scrollY > 240);
+      }
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
 </body>
 </html>
