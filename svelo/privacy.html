@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Svelo — Informativa privacy</title>
+<meta name="description" content="Informativa privacy dell'estensione Chrome Svelo. Nessun dato lascia il tuo browser.">
+<link rel="icon" href="/svelo/img/svelo-icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;color:#1d1d1f;background:#f7f6fb;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:40px 22px 80px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:36px}
+header img{width:44px;height:44px}
+header a{color:#1d1d1f;text-decoration:none;font-weight:700;font-size:22px;letter-spacing:-.4px}
+.lang{margin-left:auto;font-size:14px}
+.lang a{color:#5e3bef;text-decoration:none;margin-left:10px}
+h1{font-size:40px;letter-spacing:-1.2px;line-height:1.1;margin:0 0 8px}
+.upd{color:#6e6e73;margin:0 0 32px}
+.card{background:#fff;border-radius:20px;padding:26px 28px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card.key{background:linear-gradient(135deg,#5e3bef,#8b5cf6);color:#fff}
+.card.key p{margin:0;font-size:19px;font-weight:600}
+h2{font-size:20px;letter-spacing:-.3px;margin:0 0 8px}
+p,li{font-size:16px} ul{padding-left:20px;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 0;border-bottom:1px solid #eee;vertical-align:top} td:first-child{font-family:ui-monospace,Menlo,monospace;font-size:13px;width:38%;padding-right:12px}
+footer{margin-top:40px;color:#6e6e73;font-size:14px}
+footer a{color:#5e3bef}
+#en{display:none} #en:target{display:block} body:has(#en:target) #it{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="/svelo/img/svelo-icon.svg" alt=""><a href="/svelo">svelo</a><span class="lang"><a href="#it">Italiano</a><a href="#en">English</a></span></header>
+
+<section lang="it" id="it">
+<h1>Informativa privacy</h1>
+<p class="upd">Estensione Chrome «Svelo» · Ultimo aggiornamento: 14 dicembre 2026</p>
+
+<div class="card key"><p>Svelo non raccoglie, non invia e non vende i tuoi dati. Tutto avviene nel tuo browser.</p></div>
+
+<div class="card"><h2>Chi è il titolare</h2>
+<p>Svelo è sviluppata da Gianmarco Monaco (gianmarcomonaco.org). Per qualsiasi domanda sulla privacy scrivi a <a href="mailto:gianmarcomon94@gmail.com">gianmarcomon94@gmail.com</a>.</p></div>
+
+<div class="card"><h2>Cosa fa Svelo</h2>
+<p>Svelo serve a capire e controllare come i siti trattano la tua privacy e il consenso ai cookie: mostra cosa un sito invia ai servizi di tracciamento prima e dopo la tua scelta sul banner e, se lo attivi, ti aiuta a difenderti.</p></div>
+
+<div class="card"><h2>Quali dati legge e perché</h2>
+<ul>
+<li><b>Durante un'analisi</b>, solo nella scheda analizzata: le richieste di rete della pagina, i cookie scritti, il dataLayer, lo stato del Consent Mode, il banner dei cookie, i testi, i timer e i prezzi della pagina, e alla fine i cookie leggibili, localStorage e sessionStorage del sito. Servono a creare il report.</li>
+<li><b>Le informative del sito analizzato</b>: Svelo scarica la cookie policy e la privacy policy del sito per confrontarle con i cookie trovati e mostrarti il contatto privacy.</li>
+<li><b>Ispettore live</b> (si può spegnere dalle impostazioni): le richieste verso servizi di tracciamento delle pagine che visiti, per mostrartele nel pannello. Restano nella memoria temporanea e si cancellano alla chiusura della scheda.</li>
+<li><b>Scudo</b> (spento finché non lo attivi): Svelo riconosce il banner dei cookie per cliccare «Rifiuta», ricorda in locale su quali siti l'ha fatto e blocca le richieste verso servizi pubblicitari, di statistica e di registrazione delle sessioni su quei siti.</li>
+</ul>
+<p>I dati personali eventualmente trovati (per esempio un'email inviata a un tracker) vengono mascherati nel report.</p></div>
+
+<div class="card"><h2>Dove finiscono</h2>
+<p>Tutto viene elaborato e salvato nel tuo browser (memoria locale dell'estensione). Svelo non ha server, non usa analytics né cookie propri, non crea profili e non richiede un account. Nessun dato viene trasmesso a Gianmarco Monaco o a terzi.</p>
+<p>Le uniche connessioni che Svelo apre sono verso il sito che stai analizzando, per scaricarne le pagine e le informative.</p></div>
+
+<div class="card"><h2>Quanto restano</h2>
+<p>Il report e lo storico delle analisi restano nel browser finché non li cancelli, non avvii la funzione «Nuova analisi» o non rimuovi l'estensione. I dati dell'ispettore live si cancellano alla chiusura della scheda. Rimuovendo Svelo da Chrome si cancella tutto.</p></div>
+
+<div class="card"><h2>Cancellazione dei dati dei siti</h2>
+<p>Per simulare un primo accesso, all'avvio di un'analisi e prima del test «Accetta» Svelo cancella cookie e dati salvati del solo sito analizzato. Lo stesso avviene quando premi «Cancella i dati di questo sito» nello Scudo.</p></div>
+
+<div class="card"><h2>Permessi richiesti</h2>
+<table>
+<tr><td>webRequest, cookies</td><td>osservare cosa parte prima e dopo il consenso</td></tr>
+<tr><td>browsingData</td><td>ripartire puliti e cancellare i dati di un sito su tua richiesta</td></tr>
+<tr><td>scripting</td><td>cliccare il banner, leggere la pagina e, se lo attivi, la protezione dall'impronta digitale</td></tr>
+<tr><td>declarativeNetRequest</td><td>bloccare i tracker in «Prova la correzione» e nello Scudo</td></tr>
+<tr><td>storage, unlimitedStorage</td><td>salvare report e impostazioni nel browser</td></tr>
+<tr><td>sidePanel</td><td>mostrare il pannello laterale</td></tr>
+<tr><td>alarms, notifications</td><td>controllo settimanale dei siti che scegli di monitorare</td></tr>
+<tr><td>accesso a tutti i siti</td><td>poter analizzare e proteggere qualsiasi sito che apri</td></tr>
+</table></div>
+
+<div class="card"><h2>I tuoi diritti</h2>
+<p>Poiché Svelo non raccoglie dati su di te, non c'è nulla da consultare o cancellare sui nostri sistemi: tutto è nel tuo browser e lo controlli tu. Per domande scrivi all'indirizzo sopra.</p></div>
+
+<div class="card"><h2>Modifiche</h2>
+<p>Se l'informativa cambia, la data in alto viene aggiornata. Le modifiche importanti vengono segnalate nelle note di aggiornamento dell'estensione.</p></div>
+</section>
+
+<section lang="en" id="en">
+<h1>Privacy policy</h1>
+<p class="upd">«Svelo» Chrome extension · Last updated: 14 December 2026</p>
+<div class="card key"><p>Svelo does not collect, send or sell your data. Everything happens in your browser.</p></div>
+<div class="card"><h2>Who we are</h2><p>Svelo is developed by Gianmarco Monaco (gianmarcomonaco.org). For any privacy question write to <a href="mailto:gianmarcomon94@gmail.com">gianmarcomon94@gmail.com</a>.</p></div>
+<div class="card"><h2>What Svelo does</h2><p>Svelo helps you understand and control how websites handle your privacy and cookie consent: it shows what a site sends to tracking services before and after your banner choice and, if you turn it on, helps you protect yourself.</p></div>
+<div class="card"><h2>What it reads and why</h2><ul>
+<li><b>During an analysis</b>, only in the analysed tab: the page's network requests, cookies set, dataLayer, Consent Mode state, cookie banner, page texts, timers and prices, and at the end the site's readable cookies, localStorage and sessionStorage. Used to build the report.</li>
+<li><b>The analysed site's policies</b>: Svelo downloads the site's cookie and privacy policy to compare them with the cookies found and show you its privacy contact.</li>
+<li><b>Live inspector</b> (can be turned off in settings): requests to tracking services on the pages you visit, shown in the panel. Kept in temporary memory and cleared when the tab closes.</li>
+<li><b>Shield</b> (off until you turn it on): Svelo finds the cookie banner to click «Reject», remembers locally on which sites it did so, and blocks requests to advertising, analytics and session-recording services on those sites.</li></ul>
+<p>Any personal data found (for example an email sent to a tracker) is masked in the report.</p></div>
+<div class="card"><h2>Where it goes</h2><p>Everything is processed and stored in your browser (the extension's local storage). Svelo has no server, no analytics or cookies of its own, builds no profiles and needs no account. No data is transmitted to Gianmarco Monaco or to third parties. The only connections Svelo opens are to the site you are analysing, to download its pages and policies.</p></div>
+<div class="card"><h2>How long it stays</h2><p>Reports and history stay in your browser until you delete them, start a new analysis or remove the extension. Live inspector data is cleared when the tab closes. Removing Svelo from Chrome deletes everything.</p></div>
+<div class="card"><h2>Deleting site data</h2><p>To simulate a first visit, when an analysis starts and before the «Accept» test Svelo deletes the cookies and stored data of the analysed site only. The same happens when you press «Delete this site's data» in Shield.</p></div>
+<div class="card"><h2>Permissions</h2><p>webRequest and cookies to observe what fires before and after consent; browsingData to start clean and delete a site's data on request; scripting to click the banner, read the page and, if enabled, apply fingerprint protection; declarativeNetRequest to block trackers in «Try the fix» and Shield; storage to keep reports and settings; sidePanel for the panel; alarms and notifications for the weekly check of sites you choose; access to all sites so you can analyse and protect any site you open.</p></div>
+<div class="card"><h2>Your rights</h2><p>Since Svelo collects no data about you, there is nothing to access or delete on our systems: everything is in your browser and under your control. For questions, write to the address above.</p></div>
+<div class="card"><h2>Changes</h2><p>If this policy changes, the date above is updated. Important changes are noted in the extension's release notes.</p></div>
+</section>
+
+<footer>Questa pagina non usa cookie né strumenti di tracciamento. · <a href="/svelo">Svelo</a> · <a href="/">gianmarcomonaco.org</a></footer>
+</div>
+</body>
+</html>

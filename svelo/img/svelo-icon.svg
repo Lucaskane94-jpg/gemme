@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#6E6BFF"/><stop offset=".55" stop-color="#5E3BEF"/><stop offset="1" stop-color="#2A1A8C"/>
+  </linearGradient>
+  <radialGradient id="glow" cx=".72" cy=".24" r=".5"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE38A"/><stop offset="1" stop-color="#FF9F0A"/></linearGradient>
+</defs>
+<rect width="120" height="120" rx="27" fill="url(#bg)"/>
+<rect width="120" height="120" rx="27" fill="url(#glow)"/>
+<path class="lid-low" d="M22 66 C40 88 80 88 98 66" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+<path class="lid-up" d="M22 66 C36 40 66 30 92 44" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+<circle class="pupil" cx="62" cy="64" r="12" fill="#fff"/>
+<circle class="spark" cx="95" cy="30" r="7" fill="url(#spark)"/></svg>

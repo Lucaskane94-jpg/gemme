@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Svelo — Il sito ti osserva. Ora lo osservi tu.</title>
+<meta name="description" content="Estensione Chrome gratuita: scopri in un clic cosa fa un sito con i tuoi dati prima del consenso, controlla il Consent Mode v2 e difenditi con lo Scudo.">
+<meta property="og:title" content="Svelo — Il sito ti osserva. Ora lo osservi tu.">
+<meta property="og:description" content="Estensione Chrome gratuita per privacy e consenso ai cookie. Tutto resta nel tuo browser.">
+<meta property="og:image" content="https://gianmarcomonaco.org/svelo/img/analisi.jpg">
+<link rel="icon" href="/svelo/img/svelo-icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+:root{--v:#5e3bef;--muted:#6e6e73}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;color:#1d1d1f;-webkit-font-smoothing:antialiased;
+ background:radial-gradient(900px 520px at 10% 0%,#ece6ff 0%,rgba(236,230,255,0) 60%),radial-gradient(800px 520px at 100% 30%,#ffe9da 0%,rgba(255,233,218,0) 60%),#f7f6fb}
+a{color:var(--v)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{display:flex;align-items:center;gap:10px;padding:22px 0}
+nav img{width:34px;height:34px} nav b{font-size:20px;letter-spacing:-.4px}
+nav .r{margin-left:auto;display:flex;gap:22px;font-size:15px} nav .r a{color:#1d1d1f;text-decoration:none}
+.hero{text-align:center;padding:60px 0 40px}
+.hero img.i{width:96px;height:96px}
+h1{font-size:clamp(40px,7vw,76px);letter-spacing:-2.4px;line-height:1.02;margin:22px 0 0}
+.grad{background:linear-gradient(90deg,#5e3bef,#9b5cff 55%,#ff7a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:640px;margin:22px auto 0;line-height:1.45}
+.cta{display:inline-block;margin-top:30px;background:linear-gradient(180deg,#6d4cff,#5e3bef);color:#fff;text-decoration:none;font-weight:600;font-size:18px;padding:16px 30px;border-radius:16px;box-shadow:0 10px 30px rgba(94,59,239,.3)}
+.pills{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pills span{background:#fff;border-radius:30px;padding:8px 16px;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(40,20,90,.06)}
+.pills span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#34c759;margin-right:8px;vertical-align:1px}
+.shot{margin:40px auto 0;max-width:1000px;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(40,20,90,.16)}
+.shot img{display:block;width:100%}
+section{padding:70px 0 10px}
+h2{font-size:clamp(30px,4.5vw,46px);letter-spacing:-1.4px;line-height:1.08;margin:0 0 14px;text-align:center}
+.sub{color:var(--muted);text-align:center;font-size:18px;max-width:620px;margin:0 auto 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.f{background:#fff;border-radius:20px;padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.f .e{font-size:28px} .f h3{margin:10px 0 6px;font-size:19px;letter-spacing:-.3px} .f p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin-top:30px}
+.two img{width:100%;border-radius:18px;box-shadow:0 20px 50px rgba(40,20,90,.14)}
+.two h3{font-size:28px;letter-spacing:-.8px;margin:0 0 10px} .two p{color:var(--muted);font-size:17px;line-height:1.55}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.box{background:#fff;border-radius:22px;padding:30px;max-width:720px;margin:0 auto;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.box p{color:var(--muted);font-size:16px;line-height:1.55;margin:0 0 16px}
+.btn2{display:inline-block;background:#1d1d1f;color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:12px;margin:4px 6px 4px 0}
+.reasons{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.reasons a{background:#f1f0f5;color:#1d1d1f;text-decoration:none;border-radius:20px;padding:8px 14px;font-size:14px}
+#bye{display:none} #bye:target{display:block}
+footer{padding:70px 0 50px;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><img src="/svelo/img/svelo-icon.svg" alt=""><b>svelo</b><div class="r"><a href="#funzioni">Funzioni</a><a href="#feedback">Feedback</a><a href="/svelo/privacy.html">Privacy</a></div></nav>
+
+<section id="bye" style="padding-top:30px">
+  <div class="box" style="text-align:center">
+    <h2 style="font-size:32px">Ci dispiace vederti andare.</h2>
+    <p>Mi dici in un clic perché hai rimosso Svelo? Mi aiuta a migliorarla.</p>
+    <div class="reasons" style="justify-content:center">
+      <a href="mailto:gianmarcomon94@gmail.com?subject=Svelo%20rimossa%3A%20non%20funzionava">Non funzionava</a>
+      <a href="mailto:gianmarcomon94@gmail.com?subject=Svelo%20rimossa%3A%20troppo%20complicata">Troppo complicata</a>
+      <a href="mailto:gianmarcomon94@gmail.com?subject=Svelo%20rimossa%3A%20rompeva%20dei%20siti">Rompeva dei siti</a>
+      <a href="mailto:gianmarcomon94@gmail.com?subject=Svelo%20rimossa%3A%20non%20mi%20serve%20pi%C3%B9">Non mi serve più</a>
+    </div>
+  </div>
+</section>
+
+<div class="hero">
+  <img class="i" src="/svelo/img/svelo-icon.svg" alt="Svelo">
+  <h1>Il sito ti osserva.<br><span class="grad">Ora lo osservi tu.</span></h1>
+  <p class="lead">Svelo è un'estensione per Chrome che ti mostra in un clic cosa fa un sito con i tuoi dati, prima e dopo il banner dei cookie. E ti aiuta a difenderti.</p>
+  <!-- Sostituisci href con il link della scheda Chrome Web Store appena è pubblicata -->
+  <a class="cta" id="install" href="#feedback">Presto sul Chrome Web Store</a>
+  <div class="pills"><span>Gratis</span><span>Tutto resta nel tuo browser</span><span>Nessun account</span><span>5 lingue</span></div>
+  <div class="shot"><img src="/svelo/img/analisi.jpg" alt="Svelo analizza un sito dimostrativo"></div>
+</div>
+
+<section id="funzioni">
+  <h2>Un clic. Tutto svelato.</h2>
+  <p class="sub">Svelo ricarica il sito da zero, clicca da solo «Rifiuta» e «Accetta» e in circa 40 secondi ti consegna un report completo.</p>
+  <div class="grid">
+    <div class="f"><div class="e">🎯</div><h3>Un punteggio chiaro</h3><p>E le 3 cose da sistemare per prime, con la prova raccolta.</p></div>
+    <div class="f"><div class="e">🧩</div><h3>Consent Mode v2</h3><p>Controlla i segnali inviati a Google prima e dopo la scelta.</p></div>
+    <div class="f"><div class="e">🛠️</div><h3>Correzione per GTM</h3><p>Un file pronto da importare in Google Tag Manager.</p></div>
+    <div class="f"><div class="e">🧪</div><h3>Prova la correzione</h3><p>Ripete il test bloccando i tracker illeciti e ti mostra il nuovo punteggio.</p></div>
+    <div class="f"><div class="e">🌍</div><h3>Dove vanno i dati</h3><p>Aziende e Paesi che ricevono i dati, dentro e fuori dall'UE.</p></div>
+    <div class="f"><div class="e">📡</div><h3>Ispettore live</h3><p>Ogni dato inviato ai tracker, in tempo reale, su qualsiasi sito.</p></div>
+  </div>
+
+  <div class="two">
+    <img src="/svelo/img/hacker.jpg" alt="Modalità hacker">
+    <div><h3>Modalità hacker</h3><p>Traduce in parole semplici cosa riceve davvero ogni tracker. Trova dati personali inviati in chiaro, impronte digitali del browser e tracker mascherati da servizi del sito.</p></div>
+  </div>
+  <div class="two">
+    <div><h3>Trucchi e manipolazioni</h3><p>Smaschera timer che ripartono, «persone che stanno guardando» inventate, prezzi che cambiano dopo «Accetta», banner che tornano e lo stesso ID mandato a più aziende.</p></div>
+    <img src="/svelo/img/trucchi.jpg" alt="Trucchi e manipolazioni">
+  </div>
+  <div class="two">
+    <img src="/svelo/img/scudo.jpg" alt="Scudo">
+    <div><h3>Scudo</h3><p>Lo attivi quando vuoi. Rifiuta i banner al posto tuo, blocca i tracker sui siti dove hai detto no, ferma la registrazione delle sessioni e ti protegge dall'impronta digitale. Lo puoi spegnere su un singolo sito.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>La tua privacy, prima di tutto.</h2>
+  <p class="sub">Svelo non ha server, non usa analytics e non chiede un account. Ogni analisi avviene nel tuo browser e nessun dato esce dal tuo computer. <a href="/svelo/privacy.html">Leggi l'informativa</a>.</p>
+</section>
+
+<section id="feedback">
+  <h2>Feedback</h2>
+  <div class="box">
+    <p>Hai trovato un errore, un sito dove Svelo non funziona bene o hai un'idea? Scrivimi: leggo tutto.</p>
+    <a class="btn2" href="mailto:gianmarcomon94@gmail.com?subject=Svelo%20%E2%80%93%20segnalazione">Segnala un errore</a>
+    <a class="btn2" style="background:#f1f0f5;color:#1d1d1f" href="mailto:gianmarcomon94@gmail.com?subject=Svelo%20%E2%80%93%20idea">Proponi un'idea</a>
+    <p style="margin-top:18px;font-size:14px">Se scrivi di un errore, indica il sito e cosa ti aspettavi. Svelo è uno strumento di verifica tecnica, non una consulenza legale.</p>
+  </div>
+</section>
+
+<footer>Questa pagina non usa cookie né strumenti di tracciamento.<br>Svelo è creata da <a href="/">Gianmarco Monaco</a> · <a href="/svelo/privacy.html">Privacy</a></footer>
+</div>
+</body>
+</html>
