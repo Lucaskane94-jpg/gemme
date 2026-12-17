@@ -4,7 +4,7 @@
 const KB = require('./_kb.js');
 
 // Provati in ordine: se un modello non c'è più o non è nel piano gratuito, passa al successivo.
-const MODELS = ['@cf/google/gemma-4-26b-a4b-it', '@cf/zai-org/glm-4.7-flash', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct-fast'];
+const MODELS = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/google/gemma-4-26b-a4b-it', '@cf/meta/llama-3.1-8b-instruct-fast'];
 const MAX_Q = 500;
 const LIMIT_PER_HOUR = 20;
 const hits = new Map(); // limite per IP, per istanza (sufficiente come freno)
@@ -66,7 +66,7 @@ module.exports = async (req, res) => {
   for (const model of MODELS) {
     try {
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 15000);
+      const timer = setTimeout(() => ctrl.abort(), 9000);
       const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/ai/run/${model}`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${CF_API_TOKEN}`, 'Content-Type': 'application/json' },
