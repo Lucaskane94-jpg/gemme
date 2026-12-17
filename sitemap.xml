@@ -1,79 +1,104 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://gianmarcomonaco.org/</loc>
+    <loc>https://www.gianmarcomonaco.org/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://gianmarcomonaco.org/blog.html</loc>
+    <loc>https://www.gianmarcomonaco.org/blog.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gianmarcomonaco.org/2026-12-01-dynamic-yield-su-single-page-application-perche-la-campagna-non-si-vede.html</loc>
+    <loc>https://www.gianmarcomonaco.org/svelo/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.gianmarcomonaco.org/svelo/privacy.html</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.gianmarcomonaco.org/2026-12-01-dynamic-yield-su-single-page-application-perche-la-campagna-non-si-vede.html</loc>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gianmarcomonaco.org/2026-08-12-apple-ha-gia-vinto-la-prossima-guerra-dellai-il-vantaggio-su-nvidia-che-pochi-vedono.html</loc>
+    <loc>https://www.gianmarcomonaco.org/2026-08-12-apple-ha-gia-vinto-la-prossima-guerra-dellai-il-vantaggio-su-nvidia-che-pochi-vedono.html</loc>
+    <lastmod>2026-08-12</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gianmarcomonaco.org/2026-07-28-affittare-il-proprio-volto-allai-in-cina-nasce-il-mercato-delle-identita-digitali.html</loc>
+    <loc>https://www.gianmarcomonaco.org/2026-07-28-affittare-il-proprio-volto-allai-in-cina-nasce-il-mercato-delle-identita-digitali.html</loc>
+    <lastmod>2026-07-28</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gianmarcomonaco.org/2026-07-26-amule-301-e-tornato-download-novita-e-compatibilita.html</loc>
+    <loc>https://www.gianmarcomonaco.org/2026-07-26-amule-301-e-tornato-download-novita-e-compatibilita.html</loc>
+    <lastmod>2026-07-26</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gianmarcomonaco.org/2026-07-01-deepseek-dspark-accelera-lai-fino-all85percent-il-framework-open-source-che-riduce-i-costi-dellinferenza.html</loc>
+    <loc>https://www.gianmarcomonaco.org/2026-07-01-deepseek-dspark-accelera-lai-fino-all85percent-il-framework-open-source-che-riduce-i-costi-dellinferenza.html</loc>
+    <lastmod>2026-07-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gianmarcomonaco.org/2026-06-29-ho-visto-la-cina-del-futuro-e-leuropa-dovrebbe-preoccuparsi.html</loc>
+    <loc>https://www.gianmarcomonaco.org/2026-06-29-ho-visto-la-cina-del-futuro-e-leuropa-dovrebbe-preoccuparsi.html</loc>
+    <lastmod>2026-06-29</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gianmarcomonaco.org/2026-06-27-emma-e-la-lezione-che-litalia-dovrebbe-imparare-dalla-cina-sullintelligenza-artificiale.html</loc>
+    <loc>https://www.gianmarcomonaco.org/2026-06-27-emma-e-la-lezione-che-litalia-dovrebbe-imparare-dalla-cina-sullintelligenza-artificiale.html</loc>
+    <lastmod>2026-06-27</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gianmarcomonaco.org/2026-05-17-dark-matter-la-serie-tv-che-usa-il-multiverso-per-ricordarci-che-la-vita-vera-era-gia-qui.html</loc>
+    <loc>https://www.gianmarcomonaco.org/2026-05-17-dark-matter-la-serie-tv-che-usa-il-multiverso-per-ricordarci-che-la-vita-vera-era-gia-qui.html</loc>
+    <lastmod>2026-05-17</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gianmarcomonaco.org/2026-04-28-jailbreak-deepseek-il-prompt-che-uccide-letica-dellai.html</loc>
+    <loc>https://www.gianmarcomonaco.org/2026-04-28-jailbreak-deepseek-il-prompt-che-uccide-letica-dellai.html</loc>
+    <lastmod>2026-04-28</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gianmarcomonaco.org/2026-04-21-vibe-coding-perche-creare-app-da-soli-e-un-atto-di-resistenza-digitale-e-di-privacy.html</loc>
+    <loc>https://www.gianmarcomonaco.org/2026-04-21-vibe-coding-perche-creare-app-da-soli-e-un-atto-di-resistenza-digitale-e-di-privacy.html</loc>
+    <lastmod>2026-04-21</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gianmarcomonaco.org/2026-04-13-nothing-phone-4a-pro-e-carl-pei-quando-la-tecnologia-torna-ad-avere-unanima.html</loc>
+    <loc>https://www.gianmarcomonaco.org/2026-04-13-nothing-phone-4a-pro-e-carl-pei-quando-la-tecnologia-torna-ad-avere-unanima.html</loc>
+    <lastmod>2026-04-13</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gianmarcomonaco.org/2026-04-11-project-glasswing-lai-di-anthropic-che-puo-cambiare-per-sempre-la-cybersecurity.html</loc>
+    <loc>https://www.gianmarcomonaco.org/2026-04-11-project-glasswing-lai-di-anthropic-che-puo-cambiare-per-sempre-la-cybersecurity.html</loc>
+    <lastmod>2026-04-11</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gianmarcomonaco.org/2026-04-08-ho-tolto-google-dal-mio-telefono-cosa-succede-davvero-dopo-7-giorni.html</loc>
+    <loc>https://www.gianmarcomonaco.org/2026-04-08-ho-tolto-google-dal-mio-telefono-cosa-succede-davvero-dopo-7-giorni.html</loc>
+    <lastmod>2026-04-08</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gianmarcomonaco.org/2026-04-05-.html</loc>
+    <loc>https://www.gianmarcomonaco.org/2026-04-05-data-center-nello-spazio-quando-lai-prova-a-scappare-dalla-terra.html</loc>
+    <lastmod>2026-04-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gianmarcomonaco.org/2026-04-05-lai-sostituira-i-radiologi-il-vero-rischio-non-e-la-tecnologia-ma-chi-la-usa.html</loc>
+    <loc>https://www.gianmarcomonaco.org/2026-04-05-lai-sostituira-i-radiologi-il-vero-rischio-non-e-la-tecnologia-ma-chi-la-usa.html</loc>
+    <lastmod>2026-04-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gianmarcomonaco.org/2026-04-05-nick-land-e-la-neo-cina-quando-laccelerazionismo-diventa-realta.html</loc>
+    <loc>https://www.gianmarcomonaco.org/2026-04-05-nick-land-e-la-neo-cina-quando-laccelerazionismo-diventa-realta.html</loc>
+    <lastmod>2026-04-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gianmarcomonaco.org/referendum-italia.html</loc>
+    <loc>https://www.gianmarcomonaco.org/referendum-italia.html</loc>
+    <lastmod>2026-03-26</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>

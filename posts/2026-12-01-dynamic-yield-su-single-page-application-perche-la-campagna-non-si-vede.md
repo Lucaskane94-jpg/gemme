@@ -143,7 +143,7 @@ Resta difficile il **flash of original content**: quell'istante in cui l'utente 
 
 E resta il fatto che ogni redesign del frontend può rompere i selettori di tutte le campagne attive in una volta sola. Non c'è una soluzione tecnica a questo: c'è solo il parlarsi con il team di sviluppo prima del rilascio, invece che dopo.
 
-Se ti occupi di personalizzazione su una SPA e hai incontrato un caso che qui non è coperto, scrivimi: mi interessa raccogliere i casi reali, perché su questo argomento la documentazione pubblica è quasi inesistente. Trovi gli altri articoli [sul blog](https://gianmarcomonaco.org/blog.html) e i progetti personali nella [sezione progetti](https://gianmarcomonaco.org/#progetti).
+Se ti occupi di personalizzazione su una SPA e hai incontrato un caso che qui non è coperto, scrivimi: mi interessa raccogliere i casi reali, perché su questo argomento la documentazione pubblica è quasi inesistente. Trovi gli altri articoli [sul blog](https://www.gianmarcomonaco.org/blog.html) e i progetti personali nella [sezione progetti](https://www.gianmarcomonaco.org/#progetti).
 
 ---
 

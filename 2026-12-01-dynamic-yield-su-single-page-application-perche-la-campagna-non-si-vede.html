@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 
@@ -13,14 +13,17 @@
   <title>Dynamic Yield su single page application: perché la campagna non si vede | Gianmarco Monaco</title>
   <meta name="description" content="Le campagne Dynamic Yield funzionano in anteprima ma spariscono in produzione sulle SPA. Le quattro cause più frequenti, come riconoscerle e come risolverle.">
   <meta name="author" content="Gianmarco Monaco">
-  <link rel="canonical" href="https://gianmarcomonaco.org/2026-12-01-dynamic-yield-su-single-page-application-perche-la-campagna-non-si-vede.html">
+  <link rel="canonical" href="https://www.gianmarcomonaco.org/2026-12-01-dynamic-yield-su-single-page-application-perche-la-campagna-non-si-vede.html">
 
   <meta property="og:title" content="Dynamic Yield su single page application: perché la campagna non si vede">
   <meta property="og:description" content="Le campagne Dynamic Yield funzionano in anteprima ma spariscono in produzione sulle SPA. Le quattro cause più frequenti, come riconoscerle e come risolverle.">
-  <meta property="og:url" content="https://gianmarcomonaco.org/2026-12-01-dynamic-yield-su-single-page-application-perche-la-campagna-non-si-vede.html">
+  <meta property="og:url" content="https://www.gianmarcomonaco.org/2026-12-01-dynamic-yield-su-single-page-application-perche-la-campagna-non-si-vede.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Gianmarco Monaco">
-  <meta property="og:image" content="https://gianmarcomonaco.org/images/uploads/copertina-dynamic-yield-spa.png">
+  <meta property="og:image" content="https://www.gianmarcomonaco.org/images/uploads/copertina-dynamic-yield-spa.png">
+  <meta name="twitter:image" content="https://www.gianmarcomonaco.org/images/uploads/copertina-dynamic-yield-spa.png">
+  <meta property="og:locale" content="it_IT">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Dynamic Yield su single page application: perché la campagna non si vede","description":"Le campagne Dynamic Yield funzionano in anteprima ma spariscono in produzione sulle SPA. Le quattro cause più frequenti, come riconoscerle e come risolverle.","image":"https://www.gianmarcomonaco.org/images/uploads/copertina-dynamic-yield-spa.png","datePublished":"2026-12-01","dateModified":"2026-12-01","inLanguage":"it-IT","wordCount":1744,"keywords":"digital marketing, Dynamic Yield, tool di personalizzazione, single page application","mainEntityOfPage":"https://www.gianmarcomonaco.org/2026-12-01-dynamic-yield-su-single-page-application-perche-la-campagna-non-si-vede.html","author":{"@type":"Person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/"},"publisher":{"@type":"Person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/"}}</script>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dynamic Yield su single page application: perché la campagna non si vede">
   <meta name="twitter:description" content="Le campagne Dynamic Yield funzionano in anteprima ma spariscono in produzione sulle SPA. Le quattro cause più frequenti, come riconoscerle e come risolverle.">
@@ -69,9 +72,32 @@
     .post-cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     @media(min-width:640px){ .post-cta { flex-direction: row; justify-content: space-between; align-items: center; } }
 
+    /* Barra di lettura */
+    .read-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 200; background: linear-gradient(90deg,#0071e3,#5e3bef,#9b5cff); transition: width .1s linear; }
+
+    /* Chiedi all'AI di questo articolo */
+    .post-ai { max-width: 720px; margin: 56px auto 0; border-radius: var(--radius); padding: 26px; background: linear-gradient(135deg, rgba(94,59,239,.07), rgba(0,113,227,.05)); border: 1px solid rgba(94,59,239,.16); }
+    .post-ai-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .post-ai-tag { flex-shrink: 0; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; background: linear-gradient(135deg,#5e3bef,#9b5cff); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 980px; }
+    .post-ai h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+    .post-ai > p { color: var(--muted); font-size: 15px; margin: 4px 0 16px; }
+    .post-ai-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .post-ai-chips button { border: 1px solid var(--line); background: var(--card); color: var(--text); font: 500 14px/1 var(--font); padding: 9px 14px; border-radius: 980px; cursor: pointer; }
+    .post-ai-chips button:hover { border-color: #5e3bef; color: #5e3bef; }
+    .post-ai-form { display: flex; gap: 8px; }
+    .post-ai-form input { flex: 1; min-width: 0; font: 16px var(--font); padding: 12px 16px; border-radius: 980px; border: 1px solid var(--line); background: var(--card); color: var(--text); outline: none; }
+    .post-ai-form input:focus { border-color: #5e3bef; }
+    .post-ai-form button { border: 0; border-radius: 980px; padding: 0 18px; background: #5e3bef; color: #fff; font: 600 15px var(--font); cursor: pointer; }
+    .post-ai-answers { display: grid; gap: 12px; margin-top: 16px; }
+    .post-ai-q { font-weight: 600; font-size: 15px; }
+    .post-ai-a { background: var(--card); border-radius: 16px; padding: 14px 16px; font-size: 16px; line-height: 1.6; }
+    .post-ai-a p { margin: 0 0 8px; } .post-ai-a p:last-child { margin: 0; } .post-ai-a ul { margin: 4px 0 8px; padding-left: 20px; }
+    .post-ai-a.wait { color: var(--muted); }
+
   </style>
 </head>
 <body>
+  <div class="read-progress" aria-hidden="true"></div>
 
   <div class="aurora" aria-hidden="true"><b class="x1"></b><b class="x2"></b><b class="x3"></b></div>
 
@@ -97,7 +123,7 @@
         <span class="card-tag" style="margin-right:8px">digital marketing, Dynamic Yield, tool di personalizzazione, single page application</span>
         <h1>Dynamic Yield su single page application: perché la campagna non si vede</h1>
         <p class="lead">Le campagne Dynamic Yield funzionano in anteprima ma spariscono in produzione sulle SPA. Le quattro cause più frequenti, come riconoscerle e come risolverle.</p>
-        <div class="article-meta">01 dicembre 2026</div>
+        <div class="article-meta">01 dicembre 2026 · 9 min di lettura</div>
       </div>
 
       <div class="post-content">
@@ -183,11 +209,26 @@ observer.observe(target, { childList: true, subtree: true });
 <p>Sarebbe disonesto chiudere dicendo che con questi quattro punti si risolve tutto.</p>
 <p>Resta difficile il <strong>flash of original content</strong>: quell&#39;istante in cui l&#39;utente vede il contenuto originale prima della modifica. Su una SPA, dove lo script agisce per forza dopo il rendering, eliminarlo del tutto lato client non è possibile. Si può mascherare, ma mascherare significa nascondere contenuto all&#39;utente per qualche centinaio di millisecondi, e questo ha un costo sulla percezione di velocità.</p>
 <p>E resta il fatto che ogni redesign del frontend può rompere i selettori di tutte le campagne attive in una volta sola. Non c&#39;è una soluzione tecnica a questo: c&#39;è solo il parlarsi con il team di sviluppo prima del rilascio, invece che dopo.</p>
-<p>Se ti occupi di personalizzazione su una SPA e hai incontrato un caso che qui non è coperto, scrivimi: mi interessa raccogliere i casi reali, perché su questo argomento la documentazione pubblica è quasi inesistente. Trovi gli altri articoli <a href="https://gianmarcomonaco.org/blog.html">sul blog</a> e i progetti personali nella <a href="https://gianmarcomonaco.org/#progetti">sezione progetti</a>.</p>
+<p>Se ti occupi di personalizzazione su una SPA e hai incontrato un caso che qui non è coperto, scrivimi: mi interessa raccogliere i casi reali, perché su questo argomento la documentazione pubblica è quasi inesistente. Trovi gli altri articoli <a href="https://www.gianmarcomonaco.org/blog.html">sul blog</a> e i progetti personali nella <a href="https://www.gianmarcomonaco.org/#progetti">sezione progetti</a>.</p>
 <hr>
 <p><em>Questo articolo è scritto a titolo personale e non rappresenta la posizione di alcun datore di lavoro, presente o passato. Tutte le informazioni tecniche citate provengono da documentazione pubblicamente accessibile, linkata nel testo. Non contiene dati, codice, configurazioni o implementazioni riservate, né fa riferimento a progetti o clienti specifici.</em></p>
 
       </div>
+
+      <section class="post-ai" aria-label="Chiedi all'AI di questo articolo">
+        <div class="post-ai-head"><span class="post-ai-tag">&#10022; AI</span><h3>Chiedi all&rsquo;AI di questo articolo</h3></div>
+        <p>Un riassunto veloce o una domanda sul tema: risponde in base all&rsquo;articolo.</p>
+        <div class="post-ai-chips">
+          <button type="button" data-q="Riassumi l'articolo in 3 punti">Riassumilo in 3 punti</button>
+          <button type="button" data-q="Qual è la tesi principale dell'articolo?">Qual è la tesi?</button>
+          <button type="button" data-q="Spiegamelo in parole semplici, come a un amico">Spiegamelo semplice</button>
+        </div>
+        <form class="post-ai-form" autocomplete="off">
+          <input type="text" maxlength="400" placeholder="Fai una domanda sull'articolo..." aria-label="Domanda sull'articolo">
+          <button type="submit">Chiedi</button>
+        </form>
+        <div class="post-ai-answers" aria-live="polite"></div>
+      </section>
 
       <div class="post-cta">
         <div>
@@ -227,6 +268,44 @@ observer.observe(target, { childList: true, subtree: true });
       if(!t||!n) return;
       t.addEventListener('click', function(){ var o=n.classList.toggle('open'); t.classList.toggle('open',o); t.setAttribute('aria-expanded',o); });
       n.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ n.classList.remove('open'); t.classList.remove('open'); t.setAttribute('aria-expanded','false'); }); });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      var bar = document.querySelector('.read-progress'), art = document.querySelector('.post-content');
+      if (!bar || !art) return;
+      function upd(){ var r = art.getBoundingClientRect(), total = art.offsetHeight - innerHeight * 0.6; var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0; bar.style.width = (p * 100) + '%'; }
+      upd(); addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
+    })();
+
+    (function(){
+      var box = document.querySelector('.post-ai'); if (!box) return;
+      var form = box.querySelector('form'), input = form.querySelector('input'), out = box.querySelector('.post-ai-answers');
+      var title = (document.querySelector('.article-hero h1') || {}).textContent || document.title;
+      var text = ((document.querySelector('.post-content') || {}).innerText || '').slice(0, 9000);
+      var busy = false;
+      function esc(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+      function fmt(t){
+        var h = esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>'), lines = h.split('\n'), o = '', ul = false;
+        lines.forEach(function(l){ l = l.trim().replace(/^[*•]\s+/, '- ');
+          if (l.indexOf('- ') === 0){ if(!ul){ o += '<ul>'; ul = true; } o += '<li>' + l.slice(2) + '</li>'; }
+          else { if(ul){ o += '</ul>'; ul = false; } if (l) o += '<p>' + l + '</p>'; } });
+        if (ul) o += '</ul>'; return o;
+      }
+      function ask(q){
+        if (busy || !q) return; busy = true;
+        var qd = document.createElement('div'); qd.className = 'post-ai-q'; qd.textContent = q;
+        var ad = document.createElement('div'); ad.className = 'post-ai-a wait'; ad.textContent = 'Sto leggendo l\u2019articolo…';
+        out.appendChild(qd); out.appendChild(ad);
+        fetch('/api/ask', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ q: q, article: { title: title, text: text } }) })
+          .then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
+          .then(function(d){ ad.classList.remove('wait'); ad.innerHTML = fmt(d.reply || ''); })
+          .catch(function(s){ ad.classList.remove('wait'); ad.textContent = s === 429 ? 'Hai fatto molte domande: riprova tra un po\u2019.' : 'L\u2019AI ora non è disponibile. Riprova più tardi.'; })
+          .finally(function(){ busy = false; });
+      }
+      box.querySelectorAll('.post-ai-chips button').forEach(function(b){ b.addEventListener('click', function(){ ask(b.getAttribute('data-q')); }); });
+      form.addEventListener('submit', function(e){ e.preventDefault(); var q = input.value.trim(); input.value = ''; ask(q); });
     })();
   </script>
 
