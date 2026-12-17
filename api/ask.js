@@ -77,7 +77,7 @@ module.exports = async (req, res) => {
       const data = await r.json().catch(() => ({}));
       const res0 = data?.result || {};
       const reply = res0.response || res0.choices?.[0]?.message?.content || (typeof res0 === 'string' ? res0 : '');
-      if (r.ok && reply) return res.status(200).json({ reply: String(reply).trim() });
+      if (r.ok && reply) return res.status(200).json({ reply: String(reply).trim(), model: model.split('/').pop(), skipped: errors.length });
       errors.push({ model, status: r.status, code: data?.errors?.[0]?.code });
       if (r.status === 401 || r.status === 429) break;
     } catch (e) {
