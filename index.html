@@ -129,6 +129,12 @@
     .ab-foot { position:absolute; bottom:0; left:0; right:0; padding:8px 16px; font-size:9px; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; border-top:1px solid var(--line-soft); display:flex; justify-content:space-between; }
     .ab-confidence { color:var(--accent); font-weight:600; }
 
+    /* ══ SVELO — progetto in corso ══ */
+    .svelo-shot { border-radius:18px; overflow:hidden; background:#fff; box-shadow:0 24px 60px rgba(40,20,90,.16), 0 4px 14px rgba(0,0,0,.06); }
+    .svelo-shot img { display:block; width:100%; height:auto; }
+    .soon-badge { display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; letter-spacing:.02em; color:#5e3bef; background:rgba(94,59,239,.10); border-radius:980px; padding:6px 12px; margin-bottom:14px; }
+    .soon-badge span { width:7px; height:7px; border-radius:50%; background:#5e3bef; animation:ping-dot 1.6s ease infinite; }
+
     /* ══ CONDOMINIO — modal "come funziona" ══ */
     .cond-demo { display:grid; grid-template-columns:1fr; gap:26px; padding:28px; align-items:center; }
     .cond-demo-text h3 { font-size:22px; font-weight:700; letter-spacing:-0.02em; margin-bottom:12px; }
@@ -274,7 +280,7 @@
       </div>
     </section>
 
-    <!-- PROGETTO IN CORSO: CONDOMINIO -->
+    <!-- PROGETTO IN CORSO: SVELO -->
     <section id="progetto">
       <div class="section-heading">
         <h2 class="section-title">Progetto in corso</h2>
@@ -283,60 +289,21 @@
 
       <div class="feature reveal">
         <div class="feature-copy">
-          <span class="eyebrow" style="margin-bottom:12px;">Progetto personale · App</span>
-          <h2>Il condominio,<br>finalmente leggibile.</h2>
-          <p>Un'app che legge i documenti del condominio — verbali, bilanci, rendiconti — riassume le novità, ricostruisce dove vanno i soldi e segnala le incongruenze. Senza falsi allarmi.</p>
+          <span class="soon-badge"><span></span>Coming soon &middot; Chrome Web Store</span>
+          <span class="eyebrow" style="margin-bottom:12px;">Progetto personale &middot; Estensione Chrome</span>
+          <h2>Il sito ti osserva.<br>Ora lo osservi tu.</h2>
+          <p><strong>Svelo</strong> mostra in un clic cosa fa un sito con i tuoi dati, prima e dopo il banner dei cookie. E ti aiuta a difenderti.</p>
           <ul class="feature-points">
-            <li><span class="fp-icon">&#10003;</span><span>Riassume le novità di ogni aggiornamento in poche righe</span></li>
-            <li><span class="fp-icon">&#10003;</span><span>Ricostruisce dove vanno i soldi, spese per anno e per voce</span></li>
-            <li><span class="fp-icon">&#10003;</span><span>Rispondo a domande in italiano, cercando nei dati</span></li>
+            <li><span class="fp-icon">&#10003;</span><span>Analisi completa in 40 secondi: rifiuta, accetta e registra tutto da sola</span></li>
+            <li><span class="fp-icon">&#10003;</span><span>Consent Mode v2, tracker senza consenso e correzione pronta per GTM</span></li>
+            <li><span class="fp-icon">&#10003;</span><span>Scudo: rifiuta i banner al posto tuo e blocca i tracker</span></li>
           </ul>
           <div class="card-actions">
-            <button class="btn btn-primary" onclick="openCondModal()">Come funziona &#8594;</button>
+            <a class="btn btn-primary" href="/svelo">Scopri Svelo &#8594;</a>
           </div>
         </div>
-        <div class="phone-wrap">
-          <div class="phone">
-            <div class="phone-screen">
-              <div class="phone-track">
-                <div class="phone-slide">
-                  <div class="ph-sync"><span></span>Connesso all'app &middot; dati sincronizzati</div>
-                  <div class="ph-h">Il tuo condominio</div>
-                  <div class="ph-sub">Gestione aggiornata &middot; tutto ok</div>
-                  <div class="ph-tiles">
-                    <div class="ph-tile"><div class="l">Spesa anno</div><div class="v">18.4k&#8364;</div><div class="d green">&#8595; 6%</div></div>
-                    <div class="ph-tile"><div class="l">La tua rata</div><div class="v">1.240&#8364;</div><div class="d">trimestre</div></div>
-                    <div class="ph-tile"><div class="l">Saldo cassa</div><div class="v">3.1k&#8364;</div><div class="d green">positivo</div></div>
-                    <div class="ph-tile"><div class="l">Controlli</div><div class="v">2</div><div class="d orange">da vedere</div></div>
-                  </div>
-                </div>
-                <div class="phone-slide">
-                  <div class="ph-h">Dove vanno i soldi</div>
-                  <div class="ph-sub">Spese per anno, per voce</div>
-                  <div class="ph-card"><div class="ph-bars"><div class="b" style="height:52%"></div><div class="b" style="height:68%"></div><div class="b" style="height:44%"></div><div class="b" style="height:82%"></div><div class="b" style="height:60%"></div></div></div>
-                </div>
-                <div class="phone-slide">
-                  <div class="ph-h">Controlli</div>
-                  <div class="ph-sub">Rifatti a ogni aggiornamento</div>
-                  <div class="ph-card">
-                    <div class="ph-list-row"><span class="ph-dot o"></span><span class="t">Spesa pulizie<small>+38% vs anno scorso</small></span><span class="eu">&#8364;2.1k</span></div>
-                    <div class="ph-list-row"><span class="ph-dot y"></span><span class="t">Doppio contatore<small>da verificare</small></span><span class="eu">&#8364;340</span></div>
-                    <div class="ph-list-row"><span class="ph-dot r"></span><span class="t">Fattura mancante<small>prot. 2024/118</small></span><span class="eu">&#8364;890</span></div>
-                  </div>
-                </div>
-                <div class="phone-slide">
-                  <div class="ph-h">Chiedi</div>
-                  <div class="ph-sub">Domande sui conti, in italiano</div>
-                  <div class="ph-card" style="display:flex;flex-direction:column;gap:8px;">
-                    <div class="ph-msg u">Quanto abbiamo speso per l'ascensore?</div>
-                    <div class="ph-msg a">Nel 2024 &#8364;1.420 in manutenzione, su 3 interventi. L'anno prima &#8364;980.</div>
-                    <div class="ph-msg u">È tanto?</div>
-                    <div class="ph-msg a">In linea con stabili simili. Nessuna anomalia.</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="svelo-shot">
+          <img src="/svelo/img/svelo-demo.gif" width="640" height="640" loading="lazy" alt="Svelo analizza un sito dimostrativo: il pannello mostra i passaggi e il punteggio finale">
         </div>
       </div>
     </section>
