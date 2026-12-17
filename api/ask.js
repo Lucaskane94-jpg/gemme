@@ -36,8 +36,10 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
   if (!allowed(req)) return res.status(403).json({ error: 'origin' });
-  const { CF_ACCOUNT_ID, CF_API_TOKEN } = process.env;
+  const CF_ACCOUNT_ID = String(process.env.CF_ACCOUNT_ID || '').trim().replace(/^["']|["']$/g, '');
+  const CF_API_TOKEN = String(process.env.CF_API_TOKEN || '').trim().replace(/^["']|["']$/g, '').replace(/^Bearer\s+/i, '');
   if (!CF_ACCOUNT_ID || !CF_API_TOKEN) return res.status(503).json({ error: 'not_configured' });
+  if (!/^[0-9a-f]{32}$/i.test(CF_ACCOUNT_ID)) return res.status(503).json({ error: 'bad_account_id', len: CF_ACCOUNT_ID.length, looksLikeToken: CF_ACCOUNT_ID.startsWith('cf') });
 
   const ip = clientIp(req);
   const now = Date.now();
