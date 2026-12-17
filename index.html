@@ -135,6 +135,14 @@
     .soon-badge { display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; letter-spacing:.02em; color:#5e3bef; background:rgba(94,59,239,.10); border-radius:980px; padding:6px 12px; margin-bottom:14px; }
     .soon-badge span { width:7px; height:7px; border-radius:50%; background:#5e3bef; animation:ping-dot 1.6s ease infinite; }
 
+    .svelo-feats { list-style:none; padding:0; margin:18px 0 24px; display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; }
+    .svelo-feats li { position:relative; padding-left:22px; font-size:13.5px; line-height:1.4; color:var(--muted); }
+    .svelo-feats li::before { content:"✓"; position:absolute; left:0; top:1px; width:15px; height:15px; border-radius:50%; background:rgba(94,59,239,.12); color:#5e3bef; font-size:9.5px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+    .svelo-feats b { display:block; color:var(--text); font-weight:600; font-size:14px; }
+    @media (max-width:520px){ .svelo-feats { grid-template-columns:1fr; } }
+    #progetto .feature { align-items:start; }
+    @media (min-width:760px){ #progetto .svelo-shot { position:sticky; top:120px; } }
+    @media (max-width:759px){ #progetto .svelo-shot { order:-1; margin-bottom:8px; } }
     /* ══ CONDOMINIO — modal "come funziona" ══ */
     .cond-demo { display:grid; grid-template-columns:1fr; gap:26px; padding:28px; align-items:center; }
     .cond-demo-text h3 { font-size:22px; font-weight:700; letter-spacing:-0.02em; margin-bottom:12px; }
@@ -293,11 +301,7 @@
           <span class="eyebrow" style="margin-bottom:12px;">Progetto personale &middot; Estensione Chrome</span>
           <h2>Il sito ti osserva.<br>Ora lo osservi tu.</h2>
           <p><strong>Svelo</strong> mostra in un clic cosa fa un sito con i tuoi dati, prima e dopo il banner dei cookie. E ti aiuta a difenderti.</p>
-          <ul class="feature-points">
-            <li><span class="fp-icon">&#10003;</span><span>Analisi completa in 40 secondi: rifiuta, accetta e registra tutto da sola</span></li>
-            <li><span class="fp-icon">&#10003;</span><span>Consent Mode v2, tracker senza consenso e correzione pronta per GTM</span></li>
-            <li><span class="fp-icon">&#10003;</span><span>Scudo: rifiuta i banner al posto tuo e blocca i tracker</span></li>
-          </ul>
+          <ul class="svelo-feats"><li><b>Analisi in un clic</b><span>Rifiuta, accetta e registra tutto da sola in 40 secondi</span></li><li><b>Punteggio e priorità</b><span>Le 3 cose da sistemare per prime, con le prove</span></li><li><b>Consent Mode v2</b><span>Controlla i segnali inviati a Google prima e dopo la scelta</span></li><li><b>Correzione per GTM</b><span>Un file pronto da importare in Google Tag Manager</span></li><li><b>Prova la correzione</b><span>Ripete il test bloccando i tracker illeciti</span></li><li><b>Dove vanno i dati</b><span>Aziende e Paesi che li ricevono, dentro e fuori dall'UE</span></li><li><b>Controllo del banner</b><span>Rifiuta nascosto, caselle già spuntate, consenso con lo scroll</span></li><li><b>Cookie policy</b><span>Confronta i cookie trovati con quelli dichiarati</span></li><li><b>Modalità hacker</b><span>Cosa ricevono davvero i tracker, dati personali e impronte digitali</span></li><li><b>Trucchi smascherati</b><span>Timer finti, prezzi che cambiano, banner insistenti</span></li><li><b>Cosa ha salvato su di te</b><span>Cookie, localStorage e token del sito, decodificati</span></li><li><b>Ispettore live</b><span>Ogni dato inviato ai tracker, in tempo reale, su ogni sito</span></li><li><b>Scudo</b><span>Rifiuta i banner per te, blocca i tracker e la registrazione delle sessioni</span></li><li><b>Strumenti dei siti</b><span>Scopre le oltre 180 tecnologie che usa qualsiasi sito</span></li><li><b>Confronta</b><span>Mette in classifica fino a 5 siti, anche dei concorrenti</span></li><li><b>Monitora</b><span>Tiene d'occhio i siti che scegli e ti avvisa se peggiorano</span></li><li><b>Report ed export</b><span>PDF, CSV e JSON, in 5 lingue</span></li><li><b>Privacy</b><span>Tutto nel browser: niente server, niente account</span></li></ul>
           <div class="card-actions">
             <a class="btn btn-primary" href="/svelo">Scopri Svelo &#8594;</a>
           </div>
