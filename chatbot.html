@@ -410,7 +410,7 @@ function formatText(t){
   var h = escapeHtml(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
   var lines = h.split('\n'), out = '', inList = false;
   for (var i=0;i<lines.length;i++){
-    var line = lines[i].trim();
+    var line = lines[i].trim().replace(/^[*•]\s+/, '- ');
     if (line.indexOf('- ') === 0){
       if(!inList){ out += '<ul>'; inList = true; }
       out += '<li>' + line.slice(2) + '</li>';
