@@ -3,7 +3,8 @@
 // Se mancano, o la quota gratuita è finita, risponde 503 e la pagina usa le risposte pronte.
 const KB = require('./_kb.js');
 
-const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+// Provati in ordine: se un modello non c'è più o non è nel piano gratuito, passa al successivo.
+const MODELS = ['@cf/google/gemma-4-26b-a4b-it', '@cf/zai-org/glm-4.7-flash', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct-fast'];
 const MAX_Q = 500;
 const LIMIT_PER_HOUR = 20;
 const hits = new Map(); // limite per IP, per istanza (sufficiente come freno)
@@ -58,21 +59,27 @@ module.exports = async (req, res) => {
   }
   messages.push({ role: 'user', content: q });
 
-  try {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 15000);
-    const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/ai/run/${MODEL}`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${CF_API_TOKEN}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages, max_tokens: 400, temperature: 0.4 }),
-      signal: ctrl.signal,
-    });
-    clearTimeout(timer);
-    const data = await r.json().catch(() => ({}));
-    const reply = data?.result?.response;
-    if (!r.ok || !reply) return res.status(503).json({ error: 'upstream', status: r.status });
-    return res.status(200).json({ reply: String(reply).trim() });
-  } catch (e) {
-    return res.status(503).json({ error: 'upstream' });
+  const errors = [];
+  for (const model of MODELS) {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
+      const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/ai/run/${model}`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${CF_API_TOKEN}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages, max_tokens: 400, temperature: 0.4 }),
+        signal: ctrl.signal,
+      });
+      clearTimeout(timer);
+      const data = await r.json().catch(() => ({}));
+      const res0 = data?.result || {};
+      const reply = res0.response || res0.choices?.[0]?.message?.content || (typeof res0 === 'string' ? res0 : '');
+      if (r.ok && reply) return res.status(200).json({ reply: String(reply).trim() });
+      errors.push({ model, status: r.status, code: data?.errors?.[0]?.code });
+      if (r.status === 401 || r.status === 429) break;
+    } catch (e) {
+      errors.push({ model, status: 'timeout' });
+    }
   }
+  return res.status(503).json({ error: 'upstream', tried: errors });
 };
