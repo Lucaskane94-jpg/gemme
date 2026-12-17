@@ -136,6 +136,11 @@
       #iframe-modal .modal-hdr { padding:12px 18px; }
     }
     .ask-btn { position:relative; }
+    .ask-btn b { font-weight:inherit; }
+    .ask-short { display:none; }
+    @media (max-width:1199px){ .ask-long { display:none; } .ask-short { display:inline; } }
+    @media (min-width:768px) and (max-width:1023px){ .topbar .header-cta { display:none; } }
+    @media (min-width:768px) and (max-width:899px){ .ask-btn > span { display:none; } .ask-btn { width:36px; height:36px; padding:0; justify-content:center; border-radius:50%; } }
     .ask-live { position:absolute; top:-2px; right:-2px; width:10px; height:10px; border-radius:50%; background:#34c759; border:2px solid var(--bg-soft,#fff); animation:ping-dot 1.6s ease infinite; }
     .hero-ai { display:inline-flex; align-items:center; gap:10px; margin-top:22px; padding:9px 16px 9px 10px; border:0; border-radius:980px; background:rgba(94,59,239,.08); color:var(--text); font:500 15px/1.2 var(--font, inherit); cursor:pointer; transition:background .2s, transform .15s; }
     .hero-ai:hover { background:rgba(94,59,239,.14); transform:translateY(-1px); }
@@ -208,7 +213,7 @@
       </nav>
       <button class="ask-btn" id="ask-btn" onclick="openIframe('chatbot.html','Ask GM · chiedi all\u2019AI')" aria-label="Chiedi all'AI su Gianmarco">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>Chiedi all&rsquo;AI</span><i class="ask-live" aria-hidden="true"></i>
+        <span><b class="ask-long">Chiedi all&rsquo;AI</b><b class="ask-short">Chiedi</b></span><i class="ask-live" aria-hidden="true"></i>
       </button>
       <button class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">&#9728;</button>
       <a class="header-cta" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
