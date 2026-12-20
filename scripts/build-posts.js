@@ -120,6 +120,20 @@ posts.sort((a, b) => new Date(b.date) - new Date(a.date));
 fs.writeFileSync(INDEX_OUTPUT, JSON.stringify(posts, null, 2));
 console.log(`✓ Generated posts-index.json (${posts.length} posts)`);
 
+// Elenco articoli scritto direttamente in blog.html: subito visibile e leggibile da Google
+const BLOG = path.join(OUTPUT_DIR, 'blog.html');
+const fmt = d => d ? new Date(d).toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' }) : '';
+const cards = posts.map((p, i) => `        <a class="post-card" href="${encodeURI(p.slug)}.html">` +
+  (p.image ? `<img class="post-card-img" src="${esc(encodeURI(p.image))}" alt=""${sizeAttrs(p.image)} ${i === 0 ? 'fetchpriority="high" ' : i < 3 ? '' : 'loading="lazy" '}decoding="async">` : '<div class="post-card-img-placeholder">&#10022;</div>') +
+  `<div class="post-card-body"><span class="post-card-date">${fmt(p.date)}</span><h2 class="post-card-title">${esc(p.title)}</h2>` +
+  (p.description ? `<div class="post-card-desc">${esc(p.description)}</div>` : '') +
+  '<span class="post-card-read">Leggi &#8594;</span></div></a>').join('\n');
+const blogHtml = fs.readFileSync(BLOG, 'utf8');
+const blogNew = blogHtml.replace(/(<!-- POSTS:START[^>]*-->)[\s\S]*?(\s*<!-- POSTS:END -->)/, (_, s, e) => `${s}\n      <div id="posts" class="blog-grid">\n${cards}\n      </div>${e}`);
+if (blogNew === blogHtml && !blogHtml.includes('POSTS:START')) throw new Error('blog.html: segnaposto POSTS mancanti');
+fs.writeFileSync(BLOG, blogNew);
+console.log(`✓ Updated blog.html (${posts.length} cards)`);
+
 // Generate sitemap.xml automatically
 const sitemapUrls = [
   { loc: `${BASE}/`, priority: '1.0' },

@@ -109,7 +109,15 @@ h1, h2, h3, h4 { margin: 0; letter-spacing: -0.02em; line-height: 1.08; font-wei
   font-size: 19px;
   letter-spacing: -0.01em;
 }
-.brand:hover { color: var(--accent); }
+.brand { display: inline-flex; align-items: center; gap: 9px; flex: none; }
+.gm-name { display: block; flex: none; }
+/* Logo GM: l'immagine ferma resta finché lo sprite non gira */
+.gm { position: relative; display: block; flex: none; width: 42px; height: 42px; }
+.gm img { display: block; width: 100%; height: 100%; }
+.gm i { position: absolute; inset: 0; visibility: hidden; background-repeat: no-repeat; }
+.gm.on img { visibility: hidden; }
+.gm.on i { visibility: visible; }
+.gm-hero { width: clamp(148px, 20vw, 220px); height: clamp(148px, 20vw, 220px); margin: 0 auto 22px; }
 
 nav {
   display: flex;
@@ -212,7 +220,7 @@ nav a:hover, nav a.active { color: var(--text); background: var(--card2); }
 
 /* ── HERO ── */
 .hero {
-  padding: clamp(72px, 12vw, 140px) 0 clamp(48px, 8vw, 88px);
+  padding: clamp(28px, 5vw, 64px) 0 clamp(48px, 8vw, 88px);
   text-align: center;
   position: relative;
 }
