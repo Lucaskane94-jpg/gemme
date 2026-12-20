@@ -41,3 +41,5 @@ Il vibe coding viene spesso raccontato come una scorciatoia verso la privacy, ma
 ## Vibe coding e cultura digitale: verso un web più libero
 
 Il vibe coding non è una moda, è una risposta. Una risposta a un web diventato troppo complesso, troppo centralizzato, troppo orientato al profitto. È il ritorno a un approccio hacker, ma accessibile a tutti: **costruire, testare, distruggere, ricostruire. Senza chiedere permesso.** Senza dover passare da un team di sviluppo o da una piattaforma dominante. In un certo senso, è la versione moderna dell’open web: meno manifesto, più pratica quotidiana. E soprattutto, è una forma di autodifesa digitale. Perché oggi, più che mai, **chi controlla il software controlla i dati. E chi controlla i dati controlla te.**
+
+E se lo strumento che ti sei costruito risolve un problema anche ad altri, può diventare un lavoro: ne parlo in [come guadagnare con l'AI in 5 regole](https://www.gianmarcomonaco.org/2026-12-20-guadagnare-con-lai-metodo-elon-musk.html).

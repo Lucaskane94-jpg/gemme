@@ -85,6 +85,8 @@ Nel primo caso,il medico resta al centro.Nel secondo,diventa un fallback.
 
 E questo cambia tutto.
 
+È lo stesso errore che Elon Musk ammise in Tesla, cioè automatizzare troppo e troppo presto: lo spiego parlando del suo [algoritmo in 5 passi](https://www.gianmarcomonaco.org/2026-12-20-guadagnare-con-lai-metodo-elon-musk.html).
+
 Perché nel momento in cui l’AI diventa il primo livello decisionale,stai ridefinendo il sistema sanitario senza dirlo apertamente.
 
 ## Il vero tema: fiducia e responsabilità

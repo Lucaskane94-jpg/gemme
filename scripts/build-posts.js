@@ -11,6 +11,45 @@ const BASE = 'https://www.gianmarcomonaco.org';
 const DEFAULT_OG = '/images/og/og-default.png';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+// Su Google il titolo si taglia oltre ~60 caratteri: il nome si aggiunge solo se ci sta
+const SUFFIX = ' | Gianmarco Monaco';
+const seoTitle = t => (t + SUFFIX).length <= 60 ? t + SUFFIX : t;
+
+// Legge larghezza e altezza di PNG, JPEG e WebP senza dipendenze
+function imageSize(src) {
+  try {
+    const b = fs.readFileSync(path.join(OUTPUT_DIR, decodeURI(src.split('?')[0])));
+    if (b.toString('latin1', 1, 4) === 'PNG') return [b.readUInt32BE(16), b.readUInt32BE(20)];
+    if (b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP') {
+      const k = b.toString('latin1', 12, 16);
+      if (k === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+      if (k === 'VP8X') return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+      if (k === 'VP8L') { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >>> 14) & 0x3fff) + 1]; }
+    }
+    if (b[0] === 0xff && b[1] === 0xd8) {
+      let i = 2, rot = false; // rot: foto da telefono ruotata via EXIF
+      while (i < b.length - 9) {
+        if (b[i] !== 0xff) { i++; continue; }
+        const m = b[i + 1];
+        if (m === 0xff) { i++; continue; }
+        if (m === 0xe1 && b.toString('latin1', i + 4, i + 8) === 'Exif') {
+          const o = i + 10, le = b.toString('latin1', o, o + 2) === 'II';
+          const r16 = p => le ? b.readUInt16LE(p) : b.readUInt16BE(p);
+          const d = o + (le ? b.readUInt32LE(o + 4) : b.readUInt32BE(o + 4));
+          for (let n = 0; n < r16(d); n++) if (r16(d + 2 + n * 12) === 0x112) rot = r16(d + 10 + n * 12) >= 5;
+        }
+        if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) { const w = b.readUInt16BE(i + 7), h = b.readUInt16BE(i + 5); return rot ? [h, w] : [w, h]; }
+        i += 2 + b.readUInt16BE(i + 2);
+      }
+    }
+  } catch (e) { /* immagine non trovata: nessuna dimensione */ }
+  return null;
+}
+const sizeAttrs = src => { const s = imageSize(src); return s ? ` width="${s[0]}" height="${s[1]}"` : ''; };
+// Dimensioni (niente salti di layout) e caricamento differito per le immagini nel testo
+const enhanceImages = html => html.replace(/<img src="(\/images\/[^"]+)"/g,
+  (_, src) => `<img src="${src}"${sizeAttrs(src)} loading="lazy" decoding="async"`);
+
 // Configure marked for clean HTML
 marked.setOptions({ breaks: true, gfm: true });
 
@@ -23,7 +62,7 @@ fs.readdirSync(POSTS_DIR).forEach(file => {
   const { data, content } = matter(raw);
   const slug     = file.replace('.md', '');
   const category = data.category || '';
-  const html    = marked.parse(content || '');
+  const html    = enhanceImages(marked.parse(content || ''));
   const date    = data.date ? new Date(data.date).toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' }) : '';
   const dateISO = data.date ? new Date(data.date).toISOString().split('T')[0] : '';
   const image   = data.image || '';
@@ -44,6 +83,7 @@ fs.readdirSync(POSTS_DIR).forEach(file => {
 
   // Generate full HTML page from template
   let page = TEMPLATE
+    .replace(/{{SEO_TITLE}}/g,   seoTitle(title))
     .replace(/{{TITLE}}/g,       title)
     .replace(/{{DESCRIPTION}}/g, desc)
     .replace(/{{DATE}}/g,        date)
@@ -59,7 +99,7 @@ fs.readdirSync(POSTS_DIR).forEach(file => {
 
   // Hero image block
   const imgBlock = image
-    ? `<img src="${image}" alt="${title}" class="post-hero-img">`
+    ? `<img src="${image}" alt="${title}" class="post-hero-img"${sizeAttrs(image)} fetchpriority="high">`
     : '';
   page = page.replace('{{IMAGE_BLOCK}}', imgBlock);
 

@@ -10,7 +10,7 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});</script>
   <!-- GTM si carica solo dopo il consenso: vedi cookie-config.js -->
 
-  <title>Apple ha già vinto la prossima guerra dell’AI? Il vantaggio su NVIDIA che pochi vedono | Gianmarco Monaco</title>
+  <title>Apple ha già vinto la prossima guerra dell’AI? Il vantaggio su NVIDIA che pochi vedono</title>
   <meta name="description" content="Apple potrebbe avere un vantaggio decisivo nella prossima fase dell’AI grazie a memoria unificata, MLX e inferenza locale. NVIDIA deve davvero preoccuparsi?">
   <meta name="author" content="Gianmarco Monaco">
   <link rel="canonical" href="https://www.gianmarcomonaco.org/2026-08-12-apple-ha-gia-vinto-la-prossima-guerra-dellai-il-vantaggio-su-nvidia-che-pochi-vedono.html">
@@ -42,12 +42,12 @@
     .article-hero .lead { margin: 22px auto 0; font-size: clamp(19px, 2.6vw, 24px); color: var(--muted); line-height: 1.45; max-width: 600px; }
     .article-meta { margin-top: 20px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
 
-    .post-hero-img { width: 100%; max-height: 460px; object-fit: cover; border-radius: var(--radius); margin: 8px 0 40px; }
+    .post-hero-img { width: 100%; height: auto; max-height: 460px; object-fit: cover; border-radius: var(--radius); margin: 8px 0 40px; }
 
     .post-content h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 700; letter-spacing: -0.02em; margin: 48px 0 16px; line-height: 1.12; }
     .post-content h3 { font-size: clamp(21px, 3vw, 26px); font-weight: 600; letter-spacing: -0.02em; margin: 36px 0 12px; }
     .post-content p { font-size: 20px; line-height: 1.7; color: var(--text); margin-bottom: 24px; }
-    .post-content img { width: 100%; border-radius: var(--radius-sm); margin: 32px 0; }
+    .post-content img { width: 100%; height: auto; border-radius: var(--radius-sm); margin: 32px 0; }
     .post-content ul, .post-content ol { margin: 0 0 24px; padding-left: 26px; font-size: 19px; line-height: 1.7; color: var(--text); }
     .post-content li { margin-bottom: 8px; }
     .post-content strong { font-weight: 600; }
@@ -127,7 +127,7 @@
       </div>
 
       <div class="post-content">
-        <img src="/images/uploads/Tim-Cook.jpg" alt="Apple ha già vinto la prossima guerra dell’AI? Il vantaggio su NVIDIA che pochi vedono" class="post-hero-img">
+        <img src="/images/uploads/Tim-Cook.jpg" alt="Apple ha già vinto la prossima guerra dell’AI? Il vantaggio su NVIDIA che pochi vedono" class="post-hero-img" width="800" height="1200" fetchpriority="high">
         <blockquote>
 <p><strong>Riassunto</strong>: La tesi è semplice: mentre il mercato guarda alla potenza dei modelli e ai data center pieni di GPU NVIDIA, Apple potrebbe avere costruito un vantaggio molto più importante per la prossima fase dell’AI. Memoria unificata, MLX, consumi ridotti e possibilità di eseguire modelli enormi in locale rendono i Mac una piattaforma sorprendentemente competitiva per l’inferenza privata.</p>
 <p><em>Questo non significa che NVIDIA sia “finita”: resta dominante nel training e nel cloud. Ma se una parte crescente dell’AI si sposterà dai data center ai dispositivi, Apple potrebbe essere molto più avanti di quanto oggi sembri.</em></p>
@@ -139,7 +139,7 @@
 <p>Dire che <strong>NVIDIA sia un “dead man walking” mi sembra francamente eccessivo</strong>. Ma andando oltre la provocazione c’è un ragionamento molto interessante, perché mette in discussione il modo in cui stiamo raccontando la competizione nell’intelligenza artificiale.</p>
 <p>Forse stiamo guardando la classifica sbagliata.</p>
 <h2>LA GUERRA DELL’AI NON È SOLO UNA GARA AL MODELLO PIÙ POTENTE</h2>
-<p><img src="/images/uploads/file_000000003a3881f49d809515186dbb9a.png" alt=""></p>
+<p><img src="/images/uploads/file_000000003a3881f49d809515186dbb9a.png" width="1672" height="941" loading="lazy" decoding="async" alt=""></p>
 <p>Negli ultimi anni abbiamo misurato quasi tutto attraverso due parametri: chi possiede il modello migliore e chi dispone della maggiore potenza di calcolo.</p>
 <p>OpenAI presenta un nuovo GPT, Anthropic risponde con Claude, Google aggiorna Gemini, le aziende cinesi rilasciano modelli sempre più competitivi e NVIDIA vende le GPU utilizzate per addestrarli e farli funzionare.</p>
 <p>Sembra una struttura di mercato quasi perfetta per NVIDIA.</p>
@@ -151,7 +151,7 @@
 <p>E proprio qui Apple entra in gioco.</p>
 <h2>IL VANTAGGIO NASCOSTO DI APPLE SI CHIAMA UNIFIED MEMORY</h2>
 <p>Per capire il punto bisogna dimenticare per un momento i benchmark tradizionali.</p>
-<p><img src="/images/uploads/file_0000000023b481f8ba28e78cb679cdc8.png" alt=""></p>
+<p><img src="/images/uploads/file_0000000023b481f8ba28e78cb679cdc8.png" width="1672" height="941" loading="lazy" decoding="async" alt=""></p>
 <p>Quando dobbiamo eseguire localmente un Large Language Model molto grande, uno dei problemi principali è avere abbastanza memoria veloce per mantenerne i parametri disponibili durante l’inferenza.</p>
 <p>Le GPU tradizionali NVIDIA utilizzano memoria dedicata. È velocissima, ma la quantità disponibile sulle singole schede rimane necessariamente limitata e salire verso configurazioni con centinaia di gigabyte significa entrare rapidamente nel mondo delle workstation professionali o dei sistemi server.</p>
 <p>Apple ha seguito una strada completamente differente.</p>
@@ -170,7 +170,7 @@
 <p>Non significa che un Mac sia improvvisamente diventato un sostituto di un cluster NVIDIA.</p>
 <p>Significa qualcosa di forse più interessante: <strong>esistono workload AI per i quali Apple Silicon sta diventando una categoria hardware a sé</strong>.</p>
 <h2>IL DETTAGLIO PIÙ DIVERTENTE? NVIDIA HA CREATO DGX SPARK</h2>
-<p><img src="/images/uploads/file_00000000de6c81f4b0f9f6f782be1029.png" alt=""></p>
+<p><img src="/images/uploads/file_00000000de6c81f4b0f9f6f782be1029.png" width="1672" height="941" loading="lazy" decoding="async" alt=""></p>
 <p>Qui la storia prende una piega interessante.</p>
 <p>NVIDIA ha realizzato <a href="https://docs.nvidia.com/dgx/dgx-spark/">DGX Spark</a>, un piccolo computer AI da scrivania basato su Grace Blackwell.</p>
 <p>Forma compatta. CPU e GPU integrate. Consumi relativamente contenuti. <strong>128 GB di memoria unificata.</strong> Possibilità di eseguire localmente modelli molto grandi.</p>
@@ -192,7 +192,7 @@
 <p><strong>“Perché dovrei inviare i miei dati a un server esterno se posso far girare una AI abbastanza potente direttamente nella mia azienda?”</strong></p>
 <p>È qui che la tesi di Jonathan smette di sembrare soltanto clickbait.</p>
 <h2>L’AI LOCALE HA UN VANTAGGIO CHE I BENCHMARK NON MISURANO: LA PRIVACY</h2>
-<p><img src="/images/uploads/structured_4_3_05bd41_P1211610.jpg" alt=""></p>
+<p><img src="/images/uploads/structured_4_3_05bd41_P1211610.jpg" width="841" height="630" loading="lazy" decoding="async" alt=""></p>
 <p>Immaginiamo uno studio legale.</p>
 <p>Oppure una società finanziaria, un ospedale, una pubblica amministrazione, un reparto R&amp;D o semplicemente un&#39;azienda con documenti estremamente riservati.</p>
 <p>Utilizzare un modello cloud significa necessariamente creare un rapporto con un&#39;infrastruttura esterna. Anche quando esistono API enterprise, policy di zero retention e sistemi estremamente sicuri, rimane sempre un’infrastruttura intermedia.</p>

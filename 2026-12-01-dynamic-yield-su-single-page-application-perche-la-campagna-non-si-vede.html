@@ -10,7 +10,7 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});</script>
   <!-- GTM si carica solo dopo il consenso: vedi cookie-config.js -->
 
-  <title>Dynamic Yield su single page application: perché la campagna non si vede | Gianmarco Monaco</title>
+  <title>Dynamic Yield su single page application: perché la campagna non si vede</title>
   <meta name="description" content="Le campagne Dynamic Yield funzionano in anteprima ma spariscono in produzione sulle SPA. Le quattro cause più frequenti, come riconoscerle e come risolverle.">
   <meta name="author" content="Gianmarco Monaco">
   <link rel="canonical" href="https://www.gianmarcomonaco.org/2026-12-01-dynamic-yield-su-single-page-application-perche-la-campagna-non-si-vede.html">
@@ -42,12 +42,12 @@
     .article-hero .lead { margin: 22px auto 0; font-size: clamp(19px, 2.6vw, 24px); color: var(--muted); line-height: 1.45; max-width: 600px; }
     .article-meta { margin-top: 20px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
 
-    .post-hero-img { width: 100%; max-height: 460px; object-fit: cover; border-radius: var(--radius); margin: 8px 0 40px; }
+    .post-hero-img { width: 100%; height: auto; max-height: 460px; object-fit: cover; border-radius: var(--radius); margin: 8px 0 40px; }
 
     .post-content h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 700; letter-spacing: -0.02em; margin: 48px 0 16px; line-height: 1.12; }
     .post-content h3 { font-size: clamp(21px, 3vw, 26px); font-weight: 600; letter-spacing: -0.02em; margin: 36px 0 12px; }
     .post-content p { font-size: 20px; line-height: 1.7; color: var(--text); margin-bottom: 24px; }
-    .post-content img { width: 100%; border-radius: var(--radius-sm); margin: 32px 0; }
+    .post-content img { width: 100%; height: auto; border-radius: var(--radius-sm); margin: 32px 0; }
     .post-content ul, .post-content ol { margin: 0 0 24px; padding-left: 26px; font-size: 19px; line-height: 1.7; color: var(--text); }
     .post-content li { margin-bottom: 8px; }
     .post-content strong { font-weight: 600; }
@@ -127,7 +127,7 @@
       </div>
 
       <div class="post-content">
-        <img src="/images/uploads/copertina-dynamic-yield-spa.png" alt="Dynamic Yield su single page application: perché la campagna non si vede" class="post-hero-img">
+        <img src="/images/uploads/copertina-dynamic-yield-spa.png" alt="Dynamic Yield su single page application: perché la campagna non si vede" class="post-hero-img" width="2400" height="1260" fetchpriority="high">
         <p>C&#39;è una situazione che chiunque lavori con Dynamic Yield su un sito moderno ha vissuto almeno una volta. La campagna è attiva, il targeting è corretto, l&#39;anteprima nell&#39;editor funziona perfettamente. Poi vai in produzione, apri la pagina e non succede niente. Oppure succede la prima volta, e poi mai più.</p>
 <p>Nove volte su dieci il colpevole non è Dynamic Yield: è il fatto che il sito è una <strong>single page application</strong>. E le SPA rompono le assunzioni su cui si basa qualsiasi strumento di personalizzazione lato client.</p>
 <p>Questo articolo raccoglie le quattro cause più frequenti, come si riconoscono e come si risolvono. Sono problemi che chiunque lavori con strumenti di personalizzazione lato client prima o poi incontra, e che non ho trovato documentati quasi da nessuna parte: quello che segue mette insieme la documentazione ufficiale e un po&#39; di tentativi ed errori.</p>
@@ -159,7 +159,7 @@
 </code></pre>
 <p><strong>Una raccomandazione:</strong> imposta sempre <code>maximumRetries</code>. Il default infinito significa che su una pagina dove quell&#39;elemento non comparirà mai, lo script continua a interrogare il DOM dieci volte al secondo finché l&#39;utente non se ne va. Esiste anche la variante <code>DYO.waitForElementAsync</code>, che restituisce una promise se preferisci lavorare con <code>async/await</code>.</p>
 <h2>Causa 2 — Dynamic Yield non registra una nuova pagina</h2>
-<p><img src="/images/uploads/image-1.png" alt="image.png"></p>
+<p><img src="/images/uploads/image-1.png" width="2000" height="1240" loading="lazy" decoding="async" alt="image.png"></p>
 <p><strong>Il sintomo:</strong> la campagna parte una volta, poi navighi altrove e torni indietro, e non riparte. Oppure il targeting per tipo di pagina si comporta come se fossi rimasto sulla precedente.</p>
 <p>Qui il problema non è il DOM, è il <strong>contesto</strong>. Se la tua applicazione cambia vista senza modificare il titolo e cambiando solo la query string, nessuno dei segnali che Dynamic Yield osserva scatta davvero.</p>
 <p><a href="https://claude.ai/images/uploads/dy-spa-nuova-pagina.png">Schema: quando il contesto cambia Dynamic Yield registra una nuova pagina e rivaluta le campagne; quando il tipo di contesto e i dati restano identici la campagna non riparte, anche se l&#39;URL è cambiato</a></p>
@@ -170,7 +170,7 @@
 <p>I tipi ammessi vanno scritti in maiuscolo. Per l&#39;e-commerce sono <code>HOMEPAGE</code>, <code>CATEGORY</code>, <code>PRODUCT</code>, <code>CART</code> e <code>OTHER</code>; per i siti editoriali <code>HOMEPAGE</code>, <code>CATEGORY</code>, <code>POST</code> e <code>OTHER</code>. <code>OTHER</code> è il fallback quando nessun altro contesto viene rilevato — e se ti ritrovi tutto classificato come <code>OTHER</code>, hai appena trovato il tuo problema.</p>
 <p>Nei framework con un router — Angular, React, Vue — questo significa agganciare l&#39;aggiornamento agli eventi di navigazione, non metterlo dentro un componente che potrebbe non essere ricreato a ogni cambio vista. È il punto in cui serve parlare con chi sviluppa il frontend: non è una cosa che si risolve dall&#39;interfaccia di Dynamic Yield.</p>
 <h2>Causa 3 — Il framework ridisegna il nodo e cancella la modifica</h2>
-<p><img src="/images/uploads/image.png" alt="image.png"></p>
+<p><img src="/images/uploads/image.png" width="2200" height="1760" loading="lazy" decoding="async" alt="image.png"></p>
 <p><strong>Il sintomo:</strong> la modifica appare per una frazione di secondo e poi sparisce. Oppure sparisce quando l&#39;utente interagisce con un filtro o cambia tab.</p>
 <p>Questo è il più insidioso, perché dal punto di vista dello strumento <strong>ha funzionato</strong>: la modifica è stata applicata davvero. Solo che poi il framework ha rifatto il rendering di quel componente, sostituendo il nodo del DOM con uno nuovo. Il tuo testo personalizzato era attaccato al nodo vecchio, che non esiste più.</p>
 <p><a href="https://claude.ai/images/uploads/dy-spa-rendering.png">Sequenza in quattro passaggi: il DOM originale, la modifica applicata dalla campagna, il re-render del componente, e il nodo sostituito in cui la modifica è andata persa</a></p>

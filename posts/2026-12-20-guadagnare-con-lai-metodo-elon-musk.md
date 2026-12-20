@@ -75,13 +75,13 @@ Ogni settimana esce un modello nuovo, e la sensazione di restare indietro è for
 - **È segnale** tutto ciò che il cliente nota: il suo problema, meno errori, consegne più rapide, un prezzo più basso.
 - **È rumore** tutto ciò che noti solo tu: l'ultimo modello, uno stack con dodici tool, i follower, le previsioni sull'AI.
 
-Vale anche per le previsioni di Musk. Nell'aprile 2024 parlava di un'AI più intelligente di qualsiasi essere umano «probabilmente l'anno prossimo, entro due anni». A Davos, nel gennaio 2026, il traguardo era diventato [la fine del 2026 o al massimo il 2027](https://www.weforum.org/stories/2026/01/elon-musk-technology-abundant-future-davos-2026). Poi, il 22 novembre, [ha scritto su X che la superintelligenza è già arrivata](https://fourweekmba.com/ai-musk-declares-super-intelligence-304-days-after-davos-call/), senza citare alcun test. Interessante da seguire, inutile per decidere cosa fare lunedì mattina.
+Vale anche per le previsioni di Musk. Nell'aprile 2024 parlava di un'AI più intelligente di qualsiasi essere umano «probabilmente l'anno prossimo, entro due anni». A Davos, nel gennaio 2026, il traguardo era diventato [la fine del 2026 o al massimo il 2027](https://www.weforum.org/stories/2026/01/elon-musk-technology-abundant-future-davos-2026). Poi, il 22 novembre, [ha scritto su X che la superintelligenza è già arrivata](https://www.euronews.com/2026/11/23/ai-just-cracked-the-biggest-maths-problem-of-all-time-what-does-it-mean), commentando la dimostrazione dell'ipotesi di Riemann ottenuta con l'AI. Interessante da seguire, inutile per decidere cosa fare lunedì mattina.
 
 ## Regola 5: cerca critiche, non complimenti
 
 I complimenti fanno piacere e non insegnano niente. Una critica precisa ti dice che cosa correggere prima che il cliente se ne vada.
 
-Qui l'AI cambia davvero il ritmo, perché puoi pubblicare una versione, raccogliere le lamentele e correggerla nella stessa settimana. Ho scritto [qui](https://www.gianmarcomonaco.org/2026-04-21-vibe-coding-perche-creare-app-da-soli-e-un-atto-di-resistenza-digitale-e-di-privacy.html) di come il vibe coding permetta di costruire strumenti anche a chi non è sviluppatore. [Svelo](https://www.gianmarcomonaco.org/svelo/), la mia estensione per capire cosa fanno i siti con i tuoi dati, segue la stessa idea: un problema preciso, uno strumento piccolo, tante correzioni.
+Qui l'AI cambia davvero il ritmo, perché puoi pubblicare una versione, raccogliere le lamentele e correggerla nella stessa settimana. Ho già raccontato [come il vibe coding permette di creare app senza essere sviluppatori](https://www.gianmarcomonaco.org/2026-04-21-vibe-coding-perche-creare-app-da-soli-e-un-atto-di-resistenza-digitale-e-di-privacy.html). [Svelo](https://www.gianmarcomonaco.org/svelo/), la mia estensione per capire cosa fanno i siti con i tuoi dati, segue la stessa idea: un problema preciso, uno strumento piccolo, tante correzioni.
 
 A ogni cliente fai una sola domanda: **«Che cosa lo renderebbe molto migliore?»**. E prima ancora chiedi all'AI di smontare il tuo piano: «Elenca i cinque motivi per cui un cliente non comprerebbe».
 

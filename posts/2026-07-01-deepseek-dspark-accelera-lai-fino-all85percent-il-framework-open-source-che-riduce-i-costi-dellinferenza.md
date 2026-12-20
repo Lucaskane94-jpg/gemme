@@ -44,6 +44,8 @@ Quando si parla di intelligenza artificiale l'attenzione si concentra spesso sui
 
 
 
+Costi più bassi significano anche più spazio per chi costruisce servizi: è il [divario di prezzo che permette di guadagnare con l'AI](https://www.gianmarcomonaco.org/2026-12-20-guadagnare-con-lai-metodo-elon-musk.html).
+
 ## Non funziona solo con DeepSeek
 
 Uno degli aspetti più interessanti del progetto riguarda la sua natura aperta. **DeepSeek non ha progettato DSpark esclusivamente per i propri modelli**. I test pubblicati mostrano risultati positivi anche su altre famiglie di modelli open source, tra cui **Qwen di Alibaba e Gemma di Google.** Questo significa che startup, aziende e sviluppatori che utilizzano modelli open weight potrebbero adottare la tecnologia senza dover cambiare completamente il proprio stack AI. In un settore sempre più competitivo, ottenere prestazioni superiori utilizzando la stessa infrastruttura rappresenta un vantaggio enorme.
