@@ -1,6 +1,7 @@
 ---
 title: "Dynamic Yield su single page application: perché la campagna non si vede"
 date: 2026-12-01
+updated: 2026-12-20
 description: >-
   Le campagne Dynamic Yield funzionano in anteprima ma spariscono in produzione
   sulle SPA. Le quattro cause più frequenti, come riconoscerle e come
@@ -62,13 +63,11 @@ DYO.waitForElement('.product-card', function () {
 
 ## Causa 2 — Dynamic Yield non registra una nuova pagina
 
-![image.png](/images/uploads/image-1.png)
+![Schema: Dynamic Yield registra una nuova pagina solo se cambia il contesto, non se cambia soltanto l'URL](/images/uploads/image-1.png)
 
 **Il sintomo:** la campagna parte una volta, poi navighi altrove e torni indietro, e non riparte. Oppure il targeting per tipo di pagina si comporta come se fossi rimasto sulla precedente.
 
 Qui il problema non è il DOM, è il **contesto**. Se la tua applicazione cambia vista senza modificare il titolo e cambiando solo la query string, nessuno dei segnali che Dynamic Yield osserva scatta davvero.
-
-[Schema: quando il contesto cambia Dynamic Yield registra una nuova pagina e rivaluta le campagne; quando il tipo di contesto e i dati restano identici la campagna non riparte, anche se l'URL è cambiato](https://claude.ai/images/uploads/dy-spa-nuova-pagina.png)
 
 La soluzione è smettere di sperare nel rilevamento automatico e dichiarare il contesto esplicitamente. L'oggetto è `DY.recommendationContext` e la [documentazione](https://dy.dev/docs/page-context) è esplicita sul fatto che nelle SPA va aggiornato **a ogni cambio di contesto, agganciandolo agli hook o ai metodi del ciclo di vita** del framework.
 
@@ -83,13 +82,11 @@ Nei framework con un router — Angular, React, Vue — questo significa agganci
 
 ## Causa 3 — Il framework ridisegna il nodo e cancella la modifica
 
-![image.png](/images/uploads/image.png)
+![Schema: in una single page application il framework ridisegna il componente e cancella la modifica di Dynamic Yield](/images/uploads/image.png)
 
 **Il sintomo:** la modifica appare per una frazione di secondo e poi sparisce. Oppure sparisce quando l'utente interagisce con un filtro o cambia tab.
 
 Questo è il più insidioso, perché dal punto di vista dello strumento **ha funzionato**: la modifica è stata applicata davvero. Solo che poi il framework ha rifatto il rendering di quel componente, sostituendo il nodo del DOM con uno nuovo. Il tuo testo personalizzato era attaccato al nodo vecchio, che non esiste più.
-
-[Sequenza in quattro passaggi: il DOM originale, la modifica applicata dalla campagna, il re-render del componente, e il nodo sostituito in cui la modifica è andata persa](https://claude.ai/images/uploads/dy-spa-rendering.png)
 
 Non è un bug del framework: è esattamente il suo mestiere. Il framework considera lo stato dell'applicazione come fonte di verità, e qualsiasi modifica fatta da fuori è, per lui, sporcizia da ripulire.
 
@@ -143,7 +140,7 @@ Resta difficile il **flash of original content**: quell'istante in cui l'utente 
 
 E resta il fatto che ogni redesign del frontend può rompere i selettori di tutte le campagne attive in una volta sola. Non c'è una soluzione tecnica a questo: c'è solo il parlarsi con il team di sviluppo prima del rilascio, invece che dopo.
 
-Se ti occupi di personalizzazione su una SPA e hai incontrato un caso che qui non è coperto, scrivimi: mi interessa raccogliere i casi reali, perché su questo argomento la documentazione pubblica è quasi inesistente. Trovi gli altri articoli [sul blog](https://www.gianmarcomonaco.org/blog.html) e i progetti personali nella [sezione progetti](https://www.gianmarcomonaco.org/#progetti).
+Se ti occupi di personalizzazione su una SPA e hai incontrato un caso che qui non è coperto, scrivimi: mi interessa raccogliere i casi reali, perché su questo argomento la documentazione pubblica è quasi inesistente. Se invece lavori su un ecommerce, ho raccolto [10 snippet Dynamic Yield per la pagina prodotto](https://www.gianmarcomonaco.org/2026-12-20-dynamic-yield-10-snippet-pagina-prodotto-ecommerce.html) pronti da copiare. Trovi gli altri articoli [sul blog](https://www.gianmarcomonaco.org/blog.html) e i progetti personali nella [sezione progetti](https://www.gianmarcomonaco.org/#progetti).
 
 ---
 

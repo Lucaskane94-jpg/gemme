@@ -47,6 +47,18 @@ function imageSize(src) {
 }
 const sizeAttrs = src => { const s = imageSize(src); return s ? ` width="${s[0]}" height="${s[1]}"` : ''; };
 // Dimensioni (niente salti di layout) e caricamento differito per le immagini nel testo
+const slugify = s => s.replace(/<[^>]+>/g, '').replace(/&[^;]+;/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Ancore su h2/h3 e, dove il testo contiene [[indice]], un indice degli argomenti
+function anchorsAndToc(html) {
+  const used = {}, list = [];
+  html = html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, l, inner) => {
+    let id = slugify(inner) || 'sezione'; used[id] = (used[id] || 0) + 1; if (used[id] > 1) id += '-' + used[id];
+    list.push({ l, id, text: inner.replace(/<[^>]+>/g, '') });
+    return `<h${l} id="${id}">${inner}</h${l}>`;
+  });
+  const toc = () => '<details class="toc"><summary>Indice dell\'articolo</summary><ul>' + list.map(h => `<li class="toc-${h.l}"><a href="#${h.id}">${h.text}</a></li>`).join('') + '</ul></details>';
+  return html.replace(/<p>\[\[indice\]\]<\/p>/, toc);
+}
 const enhanceImages = html => html.replace(/<img src="(\/images\/[^"]+)"/g,
   (_, src) => `<img src="${src}"${sizeAttrs(src)} loading="lazy" decoding="async"`);
 
@@ -62,24 +74,33 @@ fs.readdirSync(POSTS_DIR).forEach(file => {
   const { data, content } = matter(raw);
   const slug     = file.replace('.md', '');
   const category = data.category || '';
-  const html    = enhanceImages(marked.parse(content || ''));
+  const html    = anchorsAndToc(enhanceImages(marked.parse(content || '')));
   const date    = data.date ? new Date(data.date).toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' }) : '';
   const dateISO = data.date ? new Date(data.date).toISOString().split('T')[0] : '';
+  const modISO  = data.updated ? new Date(data.updated).toISOString().split('T')[0] : dateISO;
   const image   = data.image || '';
   const desc    = data.description || '';
   const title   = data.title || 'Articolo';
   const words   = String(content || '').split(/\s+/).filter(Boolean).length;
   const readMin = Math.max(1, Math.round(words / 200));
   const imgUrl  = image ? BASE + encodeURI(image) : BASE + DEFAULT_OG;
-  const jsonld  = {
-    '@context': 'https://schema.org', '@type': 'BlogPosting',
-    headline: title, description: desc, image: imgUrl,
-    datePublished: dateISO || undefined, dateModified: dateISO || undefined,
+  const size    = image ? imageSize(image) : null;
+  const person  = { '@type': 'Person', '@id': `${BASE}/#person`, name: 'Gianmarco Monaco', url: `${BASE}/`, sameAs: ['https://www.linkedin.com/in/gianmarco-m-58ba71167/'] };
+  const posting = {
+    '@type': 'BlogPosting', '@id': `${BASE}/${slug}.html#article`,
+    headline: title, description: desc,
+    image: size ? { '@type': 'ImageObject', url: imgUrl, width: size[0], height: size[1] } : imgUrl,
+    datePublished: dateISO || undefined, dateModified: modISO || undefined,
     inLanguage: 'it-IT', wordCount: words, keywords: category || undefined,
     mainEntityOfPage: `${BASE}/${slug}.html`,
-    author: { '@type': 'Person', name: 'Gianmarco Monaco', url: `${BASE}/` },
-    publisher: { '@type': 'Person', name: 'Gianmarco Monaco', url: `${BASE}/` }
+    author: person, publisher: person
   };
+  const jsonld = { '@context': 'https://schema.org', '@graph': [posting, {
+    '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${BASE}/blog.html` },
+      { '@type': 'ListItem', position: 3, name: title }
+    ] }] };
 
   // Generate full HTML page from template
   let page = TEMPLATE
@@ -92,25 +113,27 @@ fs.readdirSync(POSTS_DIR).forEach(file => {
     .replace(/{{IMAGE}}/g,       image)
     .replace(/{{CATEGORY}}/g,    category)
     .replace(/{{CATEGORY_TAG}}/g, category ? `<span class="card-tag" style="margin-right:8px">${category}</span>` : '')
-    .replace(/{{CONTENT}}/g,     html)
+    .replace(/{{CONTENT}}/g,     () => html)
     .replace(/{{CANONICAL}}/g,   `${BASE}/${slug}.html`)
     .replace(/{{READING_TIME}}/g, String(readMin))
     .replace('{{JSONLD}}', `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>`);
 
   // Hero image block
   const imgBlock = image
-    ? `<img src="${image}" alt="${title}" class="post-hero-img"${sizeAttrs(image)} fetchpriority="high">`
+    ? `<img src="${image}" alt="${esc(data.image_alt || title)}" class="post-hero-img"${sizeAttrs(image)} fetchpriority="high">`
     : '';
   page = page.replace('{{IMAGE_BLOCK}}', imgBlock);
 
   // OG image meta
   const ogImg = `<meta property="og:image" content="${esc(imgUrl)}">\n  <meta name="twitter:image" content="${esc(imgUrl)}">`;
-  page = page.replace('{{OG_IMAGE}}', ogImg);
+  const ogExtra = (size ? `\n  <meta property="og:image:width" content="${size[0]}">\n  <meta property="og:image:height" content="${size[1]}">` : '')
+    + (dateISO ? `\n  <meta property="article:published_time" content="${dateISO}">\n  <meta property="article:modified_time" content="${modISO}">` : '');
+  page = page.replace('{{OG_IMAGE}}', () => ogImg + ogExtra);
 
   fs.writeFileSync(path.join(OUTPUT_DIR, `${slug}.html`), page);
   console.log(`✓ Generated ${slug}.html`);
 
-  posts.push({ slug, title, description: desc, date: dateISO, image, category });
+  posts.push({ slug, title, description: desc, date: dateISO, updated: modISO === dateISO ? undefined : modISO, image, category });
 });
 
 // Sort by date descending
@@ -140,7 +163,7 @@ const sitemapUrls = [
   { loc: `${BASE}/blog.html`, priority: '0.8' },
   { loc: `${BASE}/svelo/`, priority: '0.8' },
   { loc: `${BASE}/svelo/privacy.html`, priority: '0.3' },
-  ...posts.map(p => ({ loc: `${BASE}/${p.slug}.html`, priority: '0.7', lastmod: p.date }))
+  ...posts.map(p => ({ loc: `${BASE}/${p.slug}.html`, priority: '0.7', lastmod: p.updated || p.date }))
 ];
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

@@ -22,8 +22,12 @@
   <meta property="og:site_name" content="Gianmarco Monaco">
   <meta property="og:image" content="https://www.gianmarcomonaco.org/images/uploads/Tim-Cook.jpg">
   <meta name="twitter:image" content="https://www.gianmarcomonaco.org/images/uploads/Tim-Cook.jpg">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="1200">
+  <meta property="article:published_time" content="2026-08-12">
+  <meta property="article:modified_time" content="2026-08-12">
   <meta property="og:locale" content="it_IT">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Apple ha già vinto la prossima guerra dell’AI? Il vantaggio su NVIDIA che pochi vedono","description":"Apple potrebbe avere un vantaggio decisivo nella prossima fase dell’AI grazie a memoria unificata, MLX e inferenza locale. NVIDIA deve davvero preoccuparsi?","image":"https://www.gianmarcomonaco.org/images/uploads/Tim-Cook.jpg","datePublished":"2026-08-12","dateModified":"2026-08-12","inLanguage":"it-IT","wordCount":1943,"keywords":"Intelligenza artificiale","mainEntityOfPage":"https://www.gianmarcomonaco.org/2026-08-12-apple-ha-gia-vinto-la-prossima-guerra-dellai-il-vantaggio-su-nvidia-che-pochi-vedono.html","author":{"@type":"Person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/"},"publisher":{"@type":"Person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.gianmarcomonaco.org/2026-08-12-apple-ha-gia-vinto-la-prossima-guerra-dellai-il-vantaggio-su-nvidia-che-pochi-vedono.html#article","headline":"Apple ha già vinto la prossima guerra dell’AI? Il vantaggio su NVIDIA che pochi vedono","description":"Apple potrebbe avere un vantaggio decisivo nella prossima fase dell’AI grazie a memoria unificata, MLX e inferenza locale. NVIDIA deve davvero preoccuparsi?","image":{"@type":"ImageObject","url":"https://www.gianmarcomonaco.org/images/uploads/Tim-Cook.jpg","width":800,"height":1200},"datePublished":"2026-08-12","dateModified":"2026-08-12","inLanguage":"it-IT","wordCount":1943,"keywords":"Intelligenza artificiale","mainEntityOfPage":"https://www.gianmarcomonaco.org/2026-08-12-apple-ha-gia-vinto-la-prossima-guerra-dellai-il-vantaggio-su-nvidia-che-pochi-vedono.html","author":{"@type":"Person","@id":"https://www.gianmarcomonaco.org/#person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/","sameAs":["https://www.linkedin.com/in/gianmarco-m-58ba71167/"]},"publisher":{"@type":"Person","@id":"https://www.gianmarcomonaco.org/#person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/","sameAs":["https://www.linkedin.com/in/gianmarco-m-58ba71167/"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.gianmarcomonaco.org/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.gianmarcomonaco.org/blog.html"},{"@type":"ListItem","position":3,"name":"Apple ha già vinto la prossima guerra dell’AI? Il vantaggio su NVIDIA che pochi vedono"}]}]}</script>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Apple ha già vinto la prossima guerra dell’AI? Il vantaggio su NVIDIA che pochi vedono">
   <meta name="twitter:description" content="Apple potrebbe avere un vantaggio decisivo nella prossima fase dell’AI grazie a memoria unificata, MLX e inferenza locale. NVIDIA deve davvero preoccuparsi?">
@@ -58,6 +62,14 @@
     .post-content code { font-family: var(--font-mono); font-size: 15px; background: var(--card2); padding: 2px 7px; border-radius: 6px; }
     .post-content pre { background: var(--card2); border-radius: var(--radius-sm); padding: 20px; overflow-x: auto; margin-bottom: 24px; }
     .post-content pre code { background: none; padding: 0; font-size: 14px; }
+    .code-box { position: relative; }
+    .code-box .copy { position: absolute; top: 8px; right: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: 600 13px/1 var(--font); padding: 9px 12px; border-radius: 10px; cursor: pointer; }
+    .code-box .copy:hover { border-color: var(--accent); color: var(--accent); }
+    .code-box pre { padding-top: 50px; }
+    .toc { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-sm); padding: 16px 20px; margin: 32px 0; }
+    .toc summary { font-weight: 600; font-size: 18px; cursor: pointer; }
+    .post-content .toc ul { list-style: none; padding: 12px 0 0; margin: 0; font-size: 17px; line-height: 1.4; }
+    .post-content .toc li { margin: 0; } .toc li a { display: block; padding: 7px 0; } .toc .toc-3 { padding-left: 16px; }
     .post-content hr { border: none; border-top: 1px solid var(--line); margin: 48px 0; }
 
     .post-cta {
@@ -142,7 +154,7 @@
 <p>La tesi di Jonathan è ancora più estrema del titolo: Apple sarebbe già il vero vincitore della corsa all’intelligenza artificiale e NVIDIA, nonostante numeri impressionanti e una posizione dominante nel mercato delle GPU, sarebbe una sorta di gigante con una data di scadenza.</p>
 <p>Dire che <strong>NVIDIA sia un “dead man walking” mi sembra francamente eccessivo</strong>. Ma andando oltre la provocazione c’è un ragionamento molto interessante, perché mette in discussione il modo in cui stiamo raccontando la competizione nell’intelligenza artificiale.</p>
 <p>Forse stiamo guardando la classifica sbagliata.</p>
-<h2>LA GUERRA DELL’AI NON È SOLO UNA GARA AL MODELLO PIÙ POTENTE</h2>
+<h2 id="la-guerra-dell-ai-non-e-solo-una-gara-al-modello-piu-potente">LA GUERRA DELL’AI NON È SOLO UNA GARA AL MODELLO PIÙ POTENTE</h2>
 <p><img src="/images/uploads/file_000000003a3881f49d809515186dbb9a.png" width="1672" height="941" loading="lazy" decoding="async" alt=""></p>
 <p>Negli ultimi anni abbiamo misurato quasi tutto attraverso due parametri: chi possiede il modello migliore e chi dispone della maggiore potenza di calcolo.</p>
 <p>OpenAI presenta un nuovo GPT, Anthropic risponde con Claude, Google aggiorna Gemini, le aziende cinesi rilasciano modelli sempre più competitivi e NVIDIA vende le GPU utilizzate per addestrarli e farli funzionare.</p>
@@ -153,7 +165,7 @@
 <p>Ne avevo già parlato affrontando il caso <a href="https://www.gianmarcomonaco.org/2026-07-01-deepseek-dspark-accelera-lai-fino-all85percent-il-framework-open-source-che-riduce-i-costi-dellinferenza.html">DeepSeek DSpark e la riduzione dei costi dell’inferenza</a>. L’aspetto più interessante dell’attuale evoluzione dell’AI non è più soltanto costruire modelli più intelligenti. Sta diventando altrettanto importante riuscire a far funzionare la stessa intelligenza utilizzando meno risorse.</p>
 <p><strong>Il costo dell’inferenza potrebbe diventare una delle vere battaglie dei prossimi anni.</strong></p>
 <p>E proprio qui Apple entra in gioco.</p>
-<h2>IL VANTAGGIO NASCOSTO DI APPLE SI CHIAMA UNIFIED MEMORY</h2>
+<h2 id="il-vantaggio-nascosto-di-apple-si-chiama-unified-memory">IL VANTAGGIO NASCOSTO DI APPLE SI CHIAMA UNIFIED MEMORY</h2>
 <p>Per capire il punto bisogna dimenticare per un momento i benchmark tradizionali.</p>
 <p><img src="/images/uploads/file_0000000023b481f8ba28e78cb679cdc8.png" width="1672" height="941" loading="lazy" decoding="async" alt=""></p>
 <p>Quando dobbiamo eseguire localmente un Large Language Model molto grande, uno dei problemi principali è avere abbastanza memoria veloce per mantenerne i parametri disponibili durante l’inferenza.</p>
@@ -163,7 +175,7 @@
 <p>Non si tratta semplicemente di una diversa maniera di chiamare la RAM.</p>
 <p>Per l’inferenza locale dei grandi modelli questa architettura può diventare un vantaggio enorme, perché permette di destinare una quantità molto elevata della memoria del computer direttamente al modello senza dover continuamente spostare dati tra RAM di sistema e VRAM della GPU. Apple stessa spiega che MLX permette alle operazioni di utilizzare CPU e GPU sfruttando la memoria condivisa senza la necessità di copiare continuamente i dati tra dispositivi.</p>
 <p>Ed è qui che un computer apparentemente normale come un Mac Studio comincia a diventare molto interessante.</p>
-<h2>QUEL MAC STUDIO DA 512 GB ERA MOLTO PIÙ IMPORTANTE DI QUANTO SEMBRASSE</h2>
+<h2 id="quel-mac-studio-da-512-gb-era-molto-piu-importante-di-quanto-sembrasse">QUEL MAC STUDIO DA 512 GB ERA MOLTO PIÙ IMPORTANTE DI QUANTO SEMBRASSE</h2>
 <p>Quando Apple presentò il Mac Studio con M3 Ultra nel 2025, la configurazione massima arrivava a <strong>512 GB di unified memory</strong>, con una bandwidth dichiarata di <strong>819 GB/s</strong>.</p>
 <p>Un numero quasi assurdo per un personal computer.</p>
 <p>Il punto non era soltanto poter aprire contemporaneamente Photoshop, Final Cut e qualche centinaio di tab di Chrome. Una macchina del genere disponeva di una quantità di memoria condivisa che improvvisamente permetteva agli sviluppatori di lavorare localmente con modelli che normalmente associamo a infrastrutture molto più costose.</p>
@@ -173,7 +185,7 @@
 <p>Uno studio pubblicato nel 2026 sull’inferenza LLM su hardware consumer ha evidenziato proprio questo trade-off: NVIDIA mantiene un vantaggio enorme in compute density e nell&#39;ecosistema software, mentre l’architettura Apple aggira molti dei problemi legati al cosiddetto “VRAM wall” quando i modelli diventano molto grandi.</p>
 <p>Non significa che un Mac sia improvvisamente diventato un sostituto di un cluster NVIDIA.</p>
 <p>Significa qualcosa di forse più interessante: <strong>esistono workload AI per i quali Apple Silicon sta diventando una categoria hardware a sé</strong>.</p>
-<h2>IL DETTAGLIO PIÙ DIVERTENTE? NVIDIA HA CREATO DGX SPARK</h2>
+<h2 id="il-dettaglio-piu-divertente-nvidia-ha-creato-dgx-spark">IL DETTAGLIO PIÙ DIVERTENTE? NVIDIA HA CREATO DGX SPARK</h2>
 <p><img src="/images/uploads/file_00000000de6c81f4b0f9f6f782be1029.png" width="1672" height="941" loading="lazy" decoding="async" alt=""></p>
 <p>Qui la storia prende una piega interessante.</p>
 <p>NVIDIA ha realizzato <a href="https://docs.nvidia.com/dgx/dgx-spark/">DGX Spark</a>, un piccolo computer AI da scrivania basato su Grace Blackwell.</p>
@@ -184,7 +196,7 @@
 <p>Dimostra però qualcosa di diverso.</p>
 <p><strong>Anche NVIDIA pensa che una parte importante dell’AI possa uscire dal data center.</strong></p>
 <p>E questa per me è la parte più interessante dell’intera storia.</p>
-<h2>I MODELLI OPEN POSSONO CAMBIARE COMPLETAMENTE IL MERCATO</h2>
+<h2 id="i-modelli-open-possono-cambiare-completamente-il-mercato">I MODELLI OPEN POSSONO CAMBIARE COMPLETAMENTE IL MERCATO</h2>
 <p>C’è poi un secondo elemento.</p>
 <p>I modelli open weight stanno migliorando con una velocità impressionante.</p>
 <p>DeepSeek, Qwen, Kimi e molti altri progetti hanno dimostrato che il divario tra i modelli proprietari americani e quelli che possono essere scaricati, modificati ed eseguiti su infrastrutture private può ridursi molto rapidamente.</p>
@@ -195,7 +207,7 @@
 <p>Potrebbe diventare:</p>
 <p><strong>“Perché dovrei inviare i miei dati a un server esterno se posso far girare una AI abbastanza potente direttamente nella mia azienda?”</strong></p>
 <p>È qui che la tesi di Jonathan smette di sembrare soltanto clickbait.</p>
-<h2>L’AI LOCALE HA UN VANTAGGIO CHE I BENCHMARK NON MISURANO: LA PRIVACY</h2>
+<h2 id="l-ai-locale-ha-un-vantaggio-che-i-benchmark-non-misurano-la-privacy">L’AI LOCALE HA UN VANTAGGIO CHE I BENCHMARK NON MISURANO: LA PRIVACY</h2>
 <p><img src="/images/uploads/structured_4_3_05bd41_P1211610.jpg" width="841" height="630" loading="lazy" decoding="async" alt=""></p>
 <p>Immaginiamo uno studio legale.</p>
 <p>Oppure una società finanziaria, un ospedale, una pubblica amministrazione, un reparto R&amp;D o semplicemente un&#39;azienda con documenti estremamente riservati.</p>
@@ -205,7 +217,7 @@
 <p>Apple stessa ha storicamente investito moltissimo nell&#39;elaborazione on-device, anche per motivi di privacy. Per determinate applicazioni questa potrebbe diventare una caratteristica molto più importante di qualche punto percentuale guadagnato in un benchmark.</p>
 <p>Il tema si incrocia anche con quello della sicurezza dei modelli di cui avevo parlato analizzando il <a href="https://www.gianmarcomonaco.org/2026-04-28-jailbreak-deepseek-il-prompt-che-uccide-letica-dellai.html">jailbreak di DeepSeek e le vulnerabilità dei sistemi AI</a>. Più l’intelligenza artificiale entra nei processi aziendali e accede a documenti, CRM, analytics e sistemi operativi, più diventa fondamentale capire non soltanto <strong>quanto sia intelligente</strong>, ma anche dove vengono elaborati i dati e chi può accedervi.</p>
 <p>L’AI locale non risolve automaticamente i problemi di sicurezza, ma elimina almeno una parte della superficie di esposizione.</p>
-<h2>QUINDI NVIDIA È DAVVERO IN PERICOLO?</h2>
+<h2 id="quindi-nvidia-e-davvero-in-pericolo">QUINDI NVIDIA È DAVVERO IN PERICOLO?</h2>
 <p>Qui mi allontano dalla tesi originale di Limited Edition Jonathan.</p>
 <p>No, <strong>NVIDIA non mi sembra affatto un morto che cammina</strong>.</p>
 <p>Pensare che qualche Mac Studio possa sostituire l’infrastruttura necessaria per addestrare i modelli frontier o servire contemporaneamente milioni di utenti sarebbe semplicemente sbagliato.</p>
@@ -219,7 +231,7 @@
 <p>Esattamente come il cloud computing non ha fatto sparire i computer personali e gli smartphone non hanno fatto sparire i server.</p>
 <p>Potremmo semplicemente arrivare a una nuova divisione del lavoro: <strong>training e workload enormi nel cloud, inferenza personale e aziendale sempre più vicina all’utente.</strong></p>
 <p>E in questo scenario Apple è posizionata molto meglio di quanto suggerisca la narrativa secondo cui sarebbe rimasta indietro nell’intelligenza artificiale.</p>
-<h2>APPLE POTREBBE NON AVER PERSO LA CORSA ALL’AI, POTREBBE AVER SCELTO UN’ALTRA GARA</h2>
+<h2 id="apple-potrebbe-non-aver-perso-la-corsa-all-ai-potrebbe-aver-scelto-un-altra-gara">APPLE POTREBBE NON AVER PERSO LA CORSA ALL’AI, POTREBBE AVER SCELTO UN’ALTRA GARA</h2>
 <p>Questa è la parte che trovo più affascinante.</p>
 <p>Per anni abbiamo criticato Apple perché Siri sembrava preistorica rispetto a ChatGPT, perché Apple Intelligence arrivava lentamente e perché Cupertino non aveva un proprio modello frontier capace di competere apertamente con OpenAI, Google o Anthropic.</p>
 <p>Tutte critiche legittime.</p>
@@ -293,6 +305,21 @@
       if(!t||!n) return;
       t.addEventListener('click', function(){ var o=n.classList.toggle('open'); t.classList.toggle('open',o); t.setAttribute('aria-expanded',o); });
       n.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ n.classList.remove('open'); t.classList.remove('open'); t.setAttribute('aria-expanded','false'); }); });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      if (!navigator.clipboard) return;
+      document.querySelectorAll('.post-content pre').forEach(function(pre){
+        var box = document.createElement('div'), b = document.createElement('button');
+        box.className = 'code-box'; b.className = 'copy'; b.type = 'button'; b.textContent = 'Copia'; b.setAttribute('aria-live', 'polite');
+        pre.parentNode.insertBefore(box, pre); box.appendChild(pre); box.appendChild(b);
+        b.addEventListener('click', function(){
+          navigator.clipboard.writeText(pre.textContent.trim()).then(function(){ b.textContent = 'Copiato'; }, function(){ b.textContent = 'Non riuscito'; })
+            .then(function(){ setTimeout(function(){ b.textContent = 'Copia'; }, 1800); });
+        });
+      });
     })();
   </script>
 

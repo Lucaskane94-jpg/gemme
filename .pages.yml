@@ -14,6 +14,10 @@ content:
       - name: date
         label: Data
         type: date
+      - name: updated
+        label: Aggiornato il (facoltativo)
+        type: date
+        required: false
       - name: description
         label: Descrizione
         type: string
@@ -23,6 +27,10 @@ content:
       - name: image
         label: Immagine copertina
         type: image
+      - name: image_alt
+        label: Descrizione della copertina (facoltativa)
+        type: string
+        required: false
       - name: body
         label: Contenuto
         type: rich-text

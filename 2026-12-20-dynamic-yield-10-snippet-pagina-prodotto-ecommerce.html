@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+
+  <!-- Google Tag Manager -->
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});</script>
+  <!-- GTM si carica solo dopo il consenso: vedi cookie-config.js -->
+
+  <title>Dynamic Yield: 10 snippet per la pagina prodotto</title>
+  <meta name="description" content="10 snippet per Dynamic Yield pronti da copiare sulla pagina prodotto di un ecommerce: contesto, spedizione gratuita, consegna, eventi carrello e debug.">
+  <meta name="author" content="Gianmarco Monaco">
+  <link rel="canonical" href="https://www.gianmarcomonaco.org/2026-12-20-dynamic-yield-10-snippet-pagina-prodotto-ecommerce.html">
+
+  <meta property="og:title" content="Dynamic Yield: 10 snippet per la pagina prodotto">
+  <meta property="og:description" content="10 snippet per Dynamic Yield pronti da copiare sulla pagina prodotto di un ecommerce: contesto, spedizione gratuita, consegna, eventi carrello e debug.">
+  <meta property="og:url" content="https://www.gianmarcomonaco.org/2026-12-20-dynamic-yield-10-snippet-pagina-prodotto-ecommerce.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Gianmarco Monaco">
+  <meta property="og:image" content="https://www.gianmarcomonaco.org/images/uploads/dynamic-yield-snippet-pagina-prodotto.jpg">
+  <meta name="twitter:image" content="https://www.gianmarcomonaco.org/images/uploads/dynamic-yield-snippet-pagina-prodotto.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="article:published_time" content="2026-12-20">
+  <meta property="article:modified_time" content="2026-12-20">
+  <meta property="og:locale" content="it_IT">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.gianmarcomonaco.org/2026-12-20-dynamic-yield-10-snippet-pagina-prodotto-ecommerce.html#article","headline":"Dynamic Yield: 10 snippet per la pagina prodotto","description":"10 snippet per Dynamic Yield pronti da copiare sulla pagina prodotto di un ecommerce: contesto, spedizione gratuita, consegna, eventi carrello e debug.","image":{"@type":"ImageObject","url":"https://www.gianmarcomonaco.org/images/uploads/dynamic-yield-snippet-pagina-prodotto.jpg","width":1600,"height":900},"datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"it-IT","wordCount":1813,"keywords":"digital marketing, Dynamic Yield, ecommerce","mainEntityOfPage":"https://www.gianmarcomonaco.org/2026-12-20-dynamic-yield-10-snippet-pagina-prodotto-ecommerce.html","author":{"@type":"Person","@id":"https://www.gianmarcomonaco.org/#person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/","sameAs":["https://www.linkedin.com/in/gianmarco-m-58ba71167/"]},"publisher":{"@type":"Person","@id":"https://www.gianmarcomonaco.org/#person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/","sameAs":["https://www.linkedin.com/in/gianmarco-m-58ba71167/"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.gianmarcomonaco.org/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.gianmarcomonaco.org/blog.html"},{"@type":"ListItem","position":3,"name":"Dynamic Yield: 10 snippet per la pagina prodotto"}]}]}</script>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dynamic Yield: 10 snippet per la pagina prodotto">
+  <meta name="twitter:description" content="10 snippet per Dynamic Yield pronti da copiare sulla pagina prodotto di un ecommerce: contesto, spedizione gratuita, consegna, eventi carrello e debug.">
+
+  <!-- Cookie Consent -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.0.1/dist/cookieconsent.css">
+  <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.0.1/dist/cookieconsent.umd.js"></script>
+  <script defer src="cookie-config.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .article { max-width: 720px; margin: 0 auto; }
+    .article-hero { padding: clamp(48px, 8vw, 88px) 0 clamp(24px, 4vw, 40px); text-align: center; }
+    .article-hero .card-tag { display: inline-block; margin-bottom: 18px; }
+    .article-hero h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; }
+    .article-hero .lead { margin: 22px auto 0; font-size: clamp(19px, 2.6vw, 24px); color: var(--muted); line-height: 1.45; max-width: 600px; }
+    .article-meta { margin-top: 20px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
+
+    .post-hero-img { width: 100%; height: auto; max-height: 460px; object-fit: cover; border-radius: var(--radius); margin: 8px 0 40px; }
+
+    .post-content h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 700; letter-spacing: -0.02em; margin: 48px 0 16px; line-height: 1.12; }
+    .post-content h3 { font-size: clamp(21px, 3vw, 26px); font-weight: 600; letter-spacing: -0.02em; margin: 36px 0 12px; }
+    .post-content p { font-size: 20px; line-height: 1.7; color: var(--text); margin-bottom: 24px; }
+    .post-content img { width: 100%; height: auto; border-radius: var(--radius-sm); margin: 32px 0; }
+    .post-content ul, .post-content ol { margin: 0 0 24px; padding-left: 26px; font-size: 19px; line-height: 1.7; color: var(--text); }
+    .post-content li { margin-bottom: 8px; }
+    .post-content strong { font-weight: 600; }
+    .post-content em { color: var(--muted); }
+    .post-content blockquote { border-left: 3px solid var(--accent); padding: 6px 0 6px 22px; margin: 32px 0; font-size: 22px; line-height: 1.5; color: var(--muted); }
+    .post-content a { color: var(--accent); text-decoration: none; }
+    .post-content a:hover { text-decoration: underline; }
+    .post-content code { font-family: var(--font-mono); font-size: 15px; background: var(--card2); padding: 2px 7px; border-radius: 6px; }
+    .post-content pre { background: var(--card2); border-radius: var(--radius-sm); padding: 20px; overflow-x: auto; margin-bottom: 24px; }
+    .post-content pre code { background: none; padding: 0; font-size: 14px; }
+    .code-box { position: relative; }
+    .code-box .copy { position: absolute; top: 8px; right: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: 600 13px/1 var(--font); padding: 9px 12px; border-radius: 10px; cursor: pointer; }
+    .code-box .copy:hover { border-color: var(--accent); color: var(--accent); }
+    .code-box pre { padding-top: 50px; }
+    .toc { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-sm); padding: 16px 20px; margin: 32px 0; }
+    .toc summary { font-weight: 600; font-size: 18px; cursor: pointer; }
+    .post-content .toc ul { list-style: none; padding: 12px 0 0; margin: 0; font-size: 17px; line-height: 1.4; }
+    .post-content .toc li { margin: 0; } .toc li a { display: block; padding: 7px 0; } .toc .toc-3 { padding-left: 16px; }
+    .post-content hr { border: none; border-top: 1px solid var(--line); margin: 48px 0; }
+
+    .post-cta {
+      max-width: 720px; margin: 64px auto 0;
+      background: var(--card); border: 1px solid var(--line-soft);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 32px; display: flex; flex-direction: column; gap: 18px;
+      align-items: flex-start;
+    }
+    .post-cta h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 6px 0 4px; }
+    .post-cta p { color: var(--muted); font-size: 16px; margin: 0; }
+    .post-cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    @media(min-width:640px){ .post-cta { flex-direction: row; justify-content: space-between; align-items: center; } }
+
+    /* Barra di lettura */
+    .read-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 200; background: linear-gradient(90deg,#0071e3,#5e3bef,#9b5cff); transition: width .1s linear; }
+
+    /* Chiedi all'AI di questo articolo */
+    .post-ai { max-width: 720px; margin: 56px auto 0; border-radius: var(--radius); padding: 26px; background: linear-gradient(135deg, rgba(94,59,239,.07), rgba(0,113,227,.05)); border: 1px solid rgba(94,59,239,.16); }
+    .post-ai-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .post-ai-tag { flex-shrink: 0; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; background: linear-gradient(135deg,#5e3bef,#9b5cff); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 980px; }
+    .post-ai h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+    .post-ai > p { color: var(--muted); font-size: 15px; margin: 4px 0 16px; }
+    .post-ai-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .post-ai-chips button { border: 1px solid var(--line); background: var(--card); color: var(--text); font: 500 14px/1 var(--font); padding: 9px 14px; border-radius: 980px; cursor: pointer; }
+    .post-ai-chips button:hover { border-color: #5e3bef; color: #5e3bef; }
+    .post-ai-form { display: flex; gap: 8px; }
+    .post-ai-form input { flex: 1; min-width: 0; font: 16px var(--font); padding: 12px 16px; border-radius: 980px; border: 1px solid var(--line); background: var(--card); color: var(--text); outline: none; }
+    .post-ai-form input:focus { border-color: #5e3bef; }
+    .post-ai-form button { border: 0; border-radius: 980px; padding: 0 18px; background: #5e3bef; color: #fff; font: 600 15px var(--font); cursor: pointer; }
+    .post-ai-answers { display: grid; gap: 12px; margin-top: 16px; }
+    .post-ai-q { font-weight: 600; font-size: 15px; }
+    .post-ai-a { background: var(--card); border-radius: 16px; padding: 14px 16px; font-size: 16px; line-height: 1.6; }
+    .post-ai-a p { margin: 0 0 8px; } .post-ai-a p:last-child { margin: 0; } .post-ai-a ul { margin: 4px 0 8px; padding-left: 20px; }
+    .post-ai-a.wait { color: var(--muted); }
+
+  </style>
+  <link rel="icon" type="image/png" sizes="48x48" href="/images/logo/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/logo/favicon-96.png">
+  <link rel="apple-touch-icon" href="/images/logo/apple-touch-icon.png">
+  <script defer src="/logo.js"></script>
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <div class="aurora" aria-hidden="true"><b class="x1"></b><b class="x2"></b><b class="x3"></b></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand" aria-label="Gianmarco Monaco, torna alla home"><span class="gm" data-spin="hover" data-cols="25" data-src="/images/logo/gm-spin-96.v1.webp"><img src="/images/logo/gm-96.v1.webp" width="42" height="42" alt=""></span><span class="gm-name">Gianmarco<br>Monaco</span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Apri il menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+      <nav id="site-nav">
+        <a href="index.html#chisono">Chi sono</a>
+        <a href="index.html#progetti">Progetti</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="blog.html" class="active">Blog</a>
+          <a class="nav-linkedin" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">&#9728;</button>
+      <a class="header-cta" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article">
+      <div class="article-hero">
+        <span class="card-tag" style="margin-right:8px">digital marketing, Dynamic Yield, ecommerce</span>
+        <h1>Dynamic Yield: 10 snippet per la pagina prodotto</h1>
+        <p class="lead">10 snippet per Dynamic Yield pronti da copiare sulla pagina prodotto di un ecommerce: contesto, spedizione gratuita, consegna, eventi carrello e debug.</p>
+        <div class="article-meta">20 dicembre 2026 · 9 min di lettura</div>
+      </div>
+
+      <div class="post-content">
+        <img src="/images/uploads/dynamic-yield-snippet-pagina-prodotto.jpg" alt="Copertina: 10 snippet Dynamic Yield per la pagina prodotto di un ecommerce" class="post-hero-img" width="1600" height="900" fetchpriority="high">
+        <blockquote>
+<p><strong>In breve:</strong> qui trovi 10 snippet JavaScript per Dynamic Yield pensati per la pagina prodotto di un ecommerce. I primi tre mettono le basi, altri tre aiutano chi sta per comprare, tre inviano gli eventi giusti e l&#39;ultimo serve a capire perché qualcosa non si vede. Cambia i selettori con i tuoi, provali in anteprima e poi pubblica.</p>
+</blockquote>
+<p>La pagina prodotto è il punto in cui si decide l&#39;acquisto, ed è anche quello in cui una personalizzazione fatta male fa più danni: un prezzo che sfarfalla, un messaggio doppio, un evento carrello con il valore sbagliato.</p>
+<p>La documentazione ufficiale sul custom code di Dynamic Yield è completa, ma è in inglese e divisa in decine di pagine. Questa è la versione da tenere nei preferiti, tutta su un caso solo: <strong>un negozio online che vende magliette</strong>.</p>
+<p>Negli esempi uso classi inventate come <code>.pdp-price</code> e <code>.pdp-add</code>. Sostituiscile con quelle del tuo tema.</p>
+<p><img src="/images/uploads/pagina-prodotto-snippet-dynamic-yield.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Schema di una pagina prodotto ecommerce con i punti in cui agiscono gli snippet per Dynamic Yield: prezzo, spedizione, varianti, guida taglie, carrello e resi"></p>
+<details class="toc"><summary>Indice dell'articolo</summary><ul><li class="toc-2"><a href="#dove-va-il-custom-code-in-dynamic-yield">Dove va il custom code in Dynamic Yield</a></li><li class="toc-2"><a href="#le-basi-contesto-tempi-e-messaggi">Le basi: contesto, tempi e messaggi</a></li><li class="toc-3"><a href="#1-dire-a-dynamic-yield-quale-prodotto-si-sta-guardando">1. Dire a Dynamic Yield quale prodotto si sta guardando</a></li><li class="toc-3"><a href="#2-aspettare-il-prezzo-prima-di-toccarlo">2. Aspettare il prezzo prima di toccarlo</a></li><li class="toc-3"><a href="#3-inserire-un-messaggio-una-volta-sola">3. Inserire un messaggio una volta sola</a></li><li class="toc-2"><a href="#snippet-per-aiutare-chi-sta-per-comprare">Snippet per aiutare chi sta per comprare</a></li><li class="toc-3"><a href="#4-ti-mancano-12-per-la-spedizione-gratuita">4. «Ti mancano 12 € per la spedizione gratuita»</a></li><li class="toc-3"><a href="#5-ordina-entro-le-14-e-spediamo-oggi">5. «Ordina entro le 14 e spediamo oggi»</a></li><li class="toc-3"><a href="#6-su-telefono-portare-i-resi-vicino-al-pulsante">6. Su telefono, portare i resi vicino al pulsante</a></li><li class="toc-2"><a href="#inviare-gli-eventi-ecommerce-a-dynamic-yield">Inviare gli eventi ecommerce a Dynamic Yield</a></li><li class="toc-3"><a href="#7-quando-il-cliente-cambia-colore-o-taglia">7. Quando il cliente cambia colore o taglia</a></li><li class="toc-3"><a href="#8-l-aggiunta-al-carrello-con-il-valore-corretto">8. L&#39;aggiunta al carrello, con il valore corretto</a></li><li class="toc-3"><a href="#9-chi-apre-la-guida-alle-taglie">9. Chi apre la guida alle taglie</a></li><li class="toc-2"><a href="#debug-capire-perche-la-campagna-non-si-vede">Debug: capire perché la campagna non si vede</a></li><li class="toc-3"><a href="#10-i-controlli-da-fare-in-console">10. I controlli da fare in console</a></li><li class="toc-2"><a href="#da-quale-snippet-cominciare">Da quale snippet cominciare</a></li><li class="toc-2"><a href="#domande-frequenti-su-dynamic-yield-e-pagina-prodotto">Domande frequenti su Dynamic Yield e pagina prodotto</a></li><li class="toc-3"><a href="#posso-usare-questi-snippet-senza-saper-programmare">Posso usare questi snippet senza saper programmare?</a></li><li class="toc-3"><a href="#gli-snippet-rallentano-la-pagina">Gli snippet rallentano la pagina?</a></li><li class="toc-3"><a href="#funzionano-anche-con-shopify-woocommerce-o-magento">Funzionano anche con Shopify, WooCommerce o Magento?</a></li><li class="toc-3"><a href="#serve-il-consenso-ai-cookie">Serve il consenso ai cookie?</a></li></ul></details>
+<h2 id="dove-va-il-custom-code-in-dynamic-yield">Dove va il custom code in Dynamic Yield</h2>
+<ul>
+<li><strong>Nel sito</strong>, nel codice della pagina: lo snippet 1 e gli eventi 7 e 8. Sono dati di base e devono esserci anche quando nessuna campagna è attiva.</li>
+<li><strong>In una campagna Custom Code</strong>, nella scheda JavaScript: tutti gli altri, tranne il 10, che si usa nella console del browser.</li>
+</ul>
+<p>Una cosa da sapere subito: una campagna Custom Code <a href="https://support.dynamicyield.com/hc/en-us/articles/360022065213-Web-Personalization-Custom-Code-Campaigns-script-based">viene eseguita una volta sola</a> quando scatta il trigger, e senza condizioni di targeting parte su <strong>tutte</strong> le pagine del sito. Limita sempre la campagna alle pagine prodotto.</p>
+<h2 id="le-basi-contesto-tempi-e-messaggi">Le basi: contesto, tempi e messaggi</h2>
+<h3 id="1-dire-a-dynamic-yield-quale-prodotto-si-sta-guardando">1. Dire a Dynamic Yield quale prodotto si sta guardando</h3>
+<p>È la riga più importante di tutte. Senza contesto, il targeting per tipo di pagina e i suggerimenti sui prodotti lavorano al buio. Va messa <a href="https://dy.dev/docs/implement-script">prima degli script di Dynamic Yield</a>.</p>
+<pre><code class="language-js">window.DY = window.DY || {};
+DY.recommendationContext = { type: &#39;PRODUCT&#39;, data: [&#39;MAGLIA-BLU-M&#39;] };
+</code></pre>
+<p><strong>L&#39;errore tipico:</strong> passare il codice interno del gestionale invece dello SKU. Il valore <a href="https://dy.dev/docs/page-context">deve corrispondere a uno SKU del feed prodotti</a>, e <code>PRODUCT</code> va scritto in maiuscolo.</p>
+<h3 id="2-aspettare-il-prezzo-prima-di-toccarlo">2. Aspettare il prezzo prima di toccarlo</h3>
+<p>Se il codice parte prima che il prezzo sia in pagina, non succede niente e non vedi nemmeno un errore. La funzione <a href="https://dy.dev/docs/wait-for-element-client-side-apis"><code>DYO.waitForElement</code></a> aspetta al posto tuo.</p>
+<pre><code class="language-js">DYO.waitForElement(&#39;.pdp-price&#39;, function () {
+  var prezzo = document.querySelector(&#39;.pdp-price&#39;);
+  console.log(&#39;Prezzo trovato:&#39;, prezzo.textContent);
+}, 1, 100, 50); // almeno 1 elemento, controllo ogni 100 ms, massimo 50 tentativi
+</code></pre>
+<p>Indica sempre il numero massimo di tentativi: il valore predefinito è infinito. Con 50 controlli da 100 millisecondi ti fermi dopo circa 5 secondi.</p>
+<p>La guida ufficiale consiglia di <a href="https://support.dynamicyield.com/hc/en-us/articles/6260716142877-Troubleshooting-Campaign-Issues">non usarla più di tre volte</a> per evitare sfarfallii. Meglio aspettare un elemento solo e fare lì dentro tutte le modifiche.</p>
+<h3 id="3-inserire-un-messaggio-una-volta-sola">3. Inserire un messaggio una volta sola</h3>
+<p>Se la campagna riparte, ti ritrovi due messaggi identici sotto il prezzo. Questa funzione controlla prima se il messaggio c&#39;è già.</p>
+<pre><code class="language-js">function inserisciUnaVolta(id, vicinoA, testo) {
+  if (!vicinoA || document.getElementById(id)) return;
+  var riga = document.createElement(&#39;p&#39;);
+  riga.id = id;
+  riga.textContent = testo;
+  vicinoA.insertAdjacentElement(&#39;afterend&#39;, riga);
+}
+</code></pre>
+<p>Usa <code>textContent</code> e non <code>innerHTML</code>: se il testo arriva da una variabile o dal feed, non rischi di inserire codice in pagina. Gli snippet 4 e 5 usano questa funzione, quindi copiala sopra di loro.</p>
+<h2 id="snippet-per-aiutare-chi-sta-per-comprare">Snippet per aiutare chi sta per comprare</h2>
+<h3 id="4-ti-mancano-12-per-la-spedizione-gratuita">4. «Ti mancano 12 € per la spedizione gratuita»</h3>
+<p>Le spese di spedizione scoperte alla cassa sono una sorpresa sgradita. Dirlo già sulla pagina prodotto toglie il dubbio, e a volte fa aggiungere un secondo articolo.</p>
+<pre><code class="language-js">var SOGLIA = 50; // spedizione gratuita da 50 euro
+
+function leggiPrezzo(testo) {
+  // &quot;1.299,90 €&quot; diventa 1299.9
+  return parseFloat(testo.replace(/[^\d,]/g, &#39;&#39;).replace(&#39;,&#39;, &#39;.&#39;));
+}
+
+DYO.waitForElement(&#39;.pdp-price&#39;, function () {
+  var prezzo = document.querySelector(&#39;.pdp-price&#39;);
+  var valore = leggiPrezzo(prezzo.textContent);
+  if (isNaN(valore)) return;
+
+  var manca = SOGLIA - valore;
+  var testo = manca &gt; 0
+    ? &#39;Ti mancano &#39; + manca.toFixed(2).replace(&#39;.&#39;, &#39;,&#39;) + &#39; € per la spedizione gratuita&#39;
+    : &#39;Spedizione gratuita inclusa&#39;;
+
+  inserisciUnaVolta(&#39;msg-spedizione&#39;, prezzo, testo);
+}, 1, 100, 50);
+</code></pre>
+<p><strong>Due attenzioni.</strong> Se <code>.pdp-price</code> contiene sia il prezzo pieno sia quello scontato, punta solo a quello finale. E se il cliente ha già qualcosa nel carrello, questo messaggio non ne tiene conto: in quel caso leggi il totale dal tuo sito.</p>
+<h3 id="5-ordina-entro-le-14-e-spediamo-oggi">5. «Ordina entro le 14 e spediamo oggi»</h3>
+<p>Rispondere a «quando mi arriva?» vale più di molti sconti. Il codice usa l&#39;ora italiana, anche se il cliente ha il computer impostato su un altro fuso.</p>
+<pre><code class="language-js">var LIMITE = 14; // ora entro cui spedisci in giornata
+
+function spediamoOggi(adesso) {
+  var parti = {};
+  new Intl.DateTimeFormat(&#39;en-GB&#39;, {
+    timeZone: &#39;Europe/Rome&#39;, weekday: &#39;short&#39;, hour: &#39;numeric&#39;, hourCycle: &#39;h23&#39;
+  }).formatToParts(adesso).forEach(function (p) { parti[p.type] = p.value; });
+
+  var feriale = parti.weekday !== &#39;Sat&#39; &amp;&amp; parti.weekday !== &#39;Sun&#39;;
+  return feriale &amp;&amp; Number(parti.hour) &lt; LIMITE;
+}
+
+DYO.waitForElement(&#39;.pdp-add&#39;, function () {
+  var testo = spediamoOggi(new Date())
+    ? &#39;Ordina entro le &#39; + LIMITE + &#39;: spediamo oggi&#39;
+    : &#39;Spediamo il prossimo giorno lavorativo&#39;;
+  inserisciUnaVolta(&#39;msg-consegna&#39;, document.querySelector(&#39;.pdp-add&#39;), testo);
+}, 1, 100, 50);
+</code></pre>
+<p>Non conosce i giorni festivi: sotto Natale o a Ferragosto metti in pausa la campagna.</p>
+<p><strong>Niente urgenza finta.</strong> Un conto alla rovescia che riparte da capo o un «ultimi 2 pezzi» inventato funzionano una volta, poi bruciano la fiducia. E far credere falsamente che un&#39;offerta stia per scadere rientra tra le pratiche vietate dal Codice del consumo.</p>
+<h3 id="6-su-telefono-portare-i-resi-vicino-al-pulsante">6. Su telefono, portare i resi vicino al pulsante</h3>
+<p>Su computer la politica di reso si vede quasi sempre di lato. Su telefono finisce spesso in fondo, dopo descrizione e recensioni, proprio dove chi è indeciso non arriva.</p>
+<pre><code class="language-js">DYO.waitForElement(&#39;.pdp-returns&#39;, function () {
+  if (!window.matchMedia(&#39;(max-width: 767px)&#39;).matches) return;
+  var resi = document.querySelector(&#39;.pdp-returns&#39;);
+  var pulsante = document.querySelector(&#39;.pdp-add&#39;);
+  if (pulsante) pulsante.insertAdjacentElement(&#39;afterend&#39;, resi);
+}, 1, 100, 50);
+</code></pre>
+<p>Qui non crei niente di nuovo: <strong>sposti</strong> un blocco che esiste già. È più leggero, e il testo resta gestito in un posto solo.</p>
+<h2 id="inviare-gli-eventi-ecommerce-a-dynamic-yield">Inviare gli eventi ecommerce a Dynamic Yield</h2>
+<h3 id="7-quando-il-cliente-cambia-colore-o-taglia">7. Quando il cliente cambia colore o taglia</h3>
+<p>Chi passa dal blu al nero ti sta dicendo cosa preferisce. L&#39;evento si chiama <a href="https://dy.dev/docs/change-attribute">Change Attribute</a>, e il prodotto viene ricavato dal contesto della pagina.</p>
+<pre><code class="language-js">document.addEventListener(&#39;change&#39;, function (e) {
+  if (!e.target.matches(&#39;.pdp-color&#39;)) return;
+  DY.API(&#39;event&#39;, {
+    name: &#39;Change Attribute&#39;,
+    properties: {
+      dyType: &#39;change-attr-v1&#39;,
+      attributeType: &#39;color&#39;,
+      attributeValue: e.target.value
+    }
+  });
+});
+</code></pre>
+<p>Tipo e valore devono corrispondere a quelli del feed. Se nel feed il colore è <code>Blu notte</code>, inviare <code>blu-notte</code> non serve.</p>
+<h3 id="8-l-aggiunta-al-carrello-con-il-valore-corretto">8. L&#39;aggiunta al carrello, con il valore corretto</h3>
+<p>È l&#39;evento su cui si misurano quasi tutti i test, ed è facile sbagliarlo.</p>
+<pre><code class="language-js">function inviaAggiuntaCarrello(sku, prezzo, quantita, carrello) {
+  DY.API(&#39;event&#39;, {
+    name: &#39;Add to Cart&#39;,
+    properties: {
+      dyType: &#39;add-to-cart-v1&#39;,
+      value: Math.round(prezzo * quantita * 100) / 100,
+      currency: &#39;EUR&#39;,
+      productId: sku,
+      quantity: quantita,
+      cart: carrello
+    }
+  });
+}
+
+// chiamala quando il carrello ha risposto &quot;ok&quot;, non al clic
+inviaAggiuntaCarrello(&#39;MAGLIA-BLU-M&#39;, 19.9, 2, [
+  { productId: &#39;CAPPELLO-01&#39;, quantity: 1, itemPrice: 15 },
+  { productId: &#39;MAGLIA-BLU-M&#39;, quantity: 2, itemPrice: 19.9 }
+]);
+</code></pre>
+<p><img src="/images/uploads/evento-add-to-cart-value-dynamic-yield.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Esempio di evento Add to Cart in Dynamic Yield: il campo value è 39,80 euro, cioè solo gli articoli appena aggiunti, e non 54,80 euro che è il totale del carrello"></p>
+<p><strong>L&#39;errore che falsa i report:</strong> <code>value</code> è il valore <a href="https://dy.dev/docs/add-to-cart">dei soli articoli appena aggiunti</a>, non il totale del carrello. Due magliette da 19,90 € fanno 39,80 €, anche se nel carrello c&#39;è già un cappello da 15 €.</p>
+<p>Se il tuo sito invia già questo evento, non aggiungerlo una seconda volta: conteresti tutto due volte.</p>
+<h3 id="9-chi-apre-la-guida-alle-taglie">9. Chi apre la guida alle taglie</h3>
+<p>Non esiste un evento standard per questo, quindi se ne crea uno <a href="https://dy.dev/docs/custom-events">personalizzato</a>. Chi apre la guida è interessato ma indeciso: un gruppo prezioso a cui mostrare, per esempio, il cambio taglia gratuito.</p>
+<pre><code class="language-js">if (!window.guidaTaglieAttiva) {
+  window.guidaTaglieAttiva = true;
+  document.addEventListener(&#39;click&#39;, function (e) {
+    if (!e.target.closest(&#39;.pdp-size-guide&#39;)) return;
+    DY.API(&#39;event&#39;, {
+      name: &#39;Guida taglie aperta&#39;,
+      properties: { categoria: &#39;magliette&#39; }
+    });
+  });
+}
+</code></pre>
+<p>Il controllo iniziale evita di attivare due volte l&#39;ascolto se la campagna riparte. E <strong>non inserire mai email, nomi o telefoni</strong> nelle proprietà di un evento.</p>
+<h2 id="debug-capire-perche-la-campagna-non-si-vede">Debug: capire perché la campagna non si vede</h2>
+<h3 id="10-i-controlli-da-fare-in-console">10. I controlli da fare in console</h3>
+<p>Apri gli strumenti per sviluppatori sulla pagina prodotto e incolla una riga alla volta.</p>
+<pre><code class="language-js">// 1. Il contesto è giusto?
+DY.recommendationContext;
+
+// 2. Quali campagne e varianti ho ricevuto?
+DYO.getUserObjectsAndVariations();
+
+// 3. Quali eventi partono mentre uso la pagina?
+DY.API(&#39;sub&#39;, { on: &#39;dy-event&#39;, callback: function (event, nome, proprieta) {
+  console.log(nome, proprieta);
+} });
+</code></pre>
+<p>Se nella seconda risposta trovi <code>do_nothing_action</code>, sei nel <strong>gruppo di controllo</strong>: la campagna funziona, sei tu che non devi vederla. Per ottenere un&#39;altra assegnazione apri una finestra in incognito.</p>
+<p>In più, puoi aggiungere all&#39;indirizzo della pagina <code>?dy_debugger=</code> seguito dall&#39;ID della campagna per aprire il debugger.</p>
+<p>Se invece la modifica appare solo ricaricando la pagina, il problema è probabilmente un altro: ne parlo in <a href="https://www.gianmarcomonaco.org/2026-12-01-dynamic-yield-su-single-page-application-perche-la-campagna-non-si-vede.html">Dynamic Yield su single page application</a>.</p>
+<h2 id="da-quale-snippet-cominciare">Da quale snippet cominciare</h2>
+<p>Se parti oggi, questo è l&#39;ordine che ha più senso:</p>
+<ol>
+<li><strong>Snippet 1 e 8.</strong> Contesto e carrello: senza dati corretti, ogni test racconta una storia sbagliata.</li>
+<li><strong>Snippet 10.</strong> Controlla che i primi due funzionino davvero.</li>
+<li><strong>Snippet 4 o 5</strong>, uno solo alla volta, come test A/B. Se li attivi insieme non saprai quale ha spostato le vendite.</li>
+</ol>
+<p>Come obiettivo scegli l&#39;<strong>acquisto</strong>, non il clic, e tieni d&#39;occhio anche il valore medio dell&#39;ordine: il messaggio sulla spedizione può farlo salire senza cambiare il tasso di conversione. Prima di leggere i risultati lascia passare almeno due settimane intere, perché chi compra nel weekend si comporta in modo diverso da chi compra il martedì.</p>
+<h2 id="domande-frequenti-su-dynamic-yield-e-pagina-prodotto">Domande frequenti su Dynamic Yield e pagina prodotto</h2>
+<h3 id="posso-usare-questi-snippet-senza-saper-programmare">Posso usare questi snippet senza saper programmare?</h3>
+<p>Per provarli in anteprima sì: devi cambiare selettori, soglie e testi. Per gli eventi 7 e 8, che vanno nel codice del sito, fatti aiutare da chi lo sviluppa.</p>
+<h3 id="gli-snippet-rallentano-la-pagina">Gli snippet rallentano la pagina?</h3>
+<p>Sono poche righe e non caricano librerie. Quello che pesa è il numero di campagne attive insieme e quante volte aspettano un elemento, quindi spegni quelle concluse.</p>
+<h3 id="funzionano-anche-con-shopify-woocommerce-o-magento">Funzionano anche con Shopify, WooCommerce o Magento?</h3>
+<p>La logica sì, perché lavorano sulla pagina e non sulla piattaforma. Cambiano i selettori e il modo in cui il sito ti avvisa che il prodotto è stato aggiunto al carrello.</p>
+<h3 id="serve-il-consenso-ai-cookie">Serve il consenso ai cookie?</h3>
+<p>Dynamic Yield personalizza in base al comportamento, quindi di norma va caricato dopo il consenso. Per questo conviene provare sempre partendo da una finestra in incognito e dal banner.</p>
+<hr>
+<p><em>Articolo scritto a titolo personale. Negozio, prodotti, prezzi e selettori sono inventati. Le funzioni di Dynamic Yield sono descritte sulla base della documentazione pubblica, linkata nel testo: prova sempre il codice in anteprima prima di pubblicarlo.</em></p>
+
+      </div>
+
+      <section class="post-ai" aria-label="Chiedi all'AI di questo articolo">
+        <div class="post-ai-head"><span class="post-ai-tag">&#10022; AI</span><h3>Chiedi all&rsquo;AI di questo articolo</h3></div>
+        <p>Un riassunto veloce o una domanda sul tema: risponde in base all&rsquo;articolo.</p>
+        <div class="post-ai-chips">
+          <button type="button" data-q="Riassumi l'articolo in 3 punti">Riassumilo in 3 punti</button>
+          <button type="button" data-q="Qual è la tesi principale dell'articolo?">Qual è la tesi?</button>
+          <button type="button" data-q="Spiegamelo in parole semplici, come a un amico">Spiegamelo semplice</button>
+        </div>
+        <form class="post-ai-form" autocomplete="off">
+          <input type="text" maxlength="400" placeholder="Fai una domanda sull'articolo..." aria-label="Domanda sull'articolo">
+          <button type="submit">Chiedi</button>
+        </form>
+        <div class="post-ai-answers" aria-live="polite"></div>
+      </section>
+
+      <div class="post-cta">
+        <div>
+          <span class="card-tag">Continue exploring</span>
+          <h3>Altri articoli</h3>
+          <p>Esplora altri contenuti o seguimi su LinkedIn.</p>
+        </div>
+        <div class="post-cta-actions">
+          <a class="btn btn-primary" href="blog.html">Vai al blog</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="container footer">
+    <div class="footer-badge"><span>&#10022;</span>No WordPress. No Webflow. Just code.</div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="cookie-policy.html">Cookie Policy</a>
+    </div>
+    <div>&#169; 2026 Gianmarco Monaco</div>
+  </footer>
+
+  <script>
+    (function(){
+      var root=document.documentElement, btn=document.getElementById('theme-toggle');
+      function cur(){ return root.getAttribute('data-theme') || 'light'; }
+      function icon(){ btn.innerHTML = cur()==='dark' ? '&#9728;' : '&#9790;'; }
+      icon();
+      btn.addEventListener('click', function(){ var n=cur()==='dark'?'light':'dark'; root.setAttribute('data-theme',n); try{localStorage.setItem('theme',n);}catch(e){} icon(); });
+    })();
+
+    (function(){
+      var t=document.getElementById('nav-toggle'), n=document.getElementById('site-nav');
+      if(!t||!n) return;
+      t.addEventListener('click', function(){ var o=n.classList.toggle('open'); t.classList.toggle('open',o); t.setAttribute('aria-expanded',o); });
+      n.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ n.classList.remove('open'); t.classList.remove('open'); t.setAttribute('aria-expanded','false'); }); });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      if (!navigator.clipboard) return;
+      document.querySelectorAll('.post-content pre').forEach(function(pre){
+        var box = document.createElement('div'), b = document.createElement('button');
+        box.className = 'code-box'; b.className = 'copy'; b.type = 'button'; b.textContent = 'Copia'; b.setAttribute('aria-live', 'polite');
+        pre.parentNode.insertBefore(box, pre); box.appendChild(pre); box.appendChild(b);
+        b.addEventListener('click', function(){
+          navigator.clipboard.writeText(pre.textContent.trim()).then(function(){ b.textContent = 'Copiato'; }, function(){ b.textContent = 'Non riuscito'; })
+            .then(function(){ setTimeout(function(){ b.textContent = 'Copia'; }, 1800); });
+        });
+      });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      var bar = document.querySelector('.read-progress'), art = document.querySelector('.post-content');
+      if (!bar || !art) return;
+      function upd(){ var r = art.getBoundingClientRect(), total = art.offsetHeight - innerHeight * 0.6; var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0; bar.style.width = (p * 100) + '%'; }
+      upd(); addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
+    })();
+
+    (function(){
+      var box = document.querySelector('.post-ai'); if (!box) return;
+      var form = box.querySelector('form'), input = form.querySelector('input'), out = box.querySelector('.post-ai-answers');
+      var title = (document.querySelector('.article-hero h1') || {}).textContent || document.title;
+      var text = ((document.querySelector('.post-content') || {}).innerText || '').slice(0, 9000);
+      var busy = false;
+      function esc(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+      function fmt(t){
+        var h = esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>'), lines = h.split('\n'), o = '', ul = false;
+        lines.forEach(function(l){ l = l.trim().replace(/^[*•]\s+/, '- ');
+          if (l.indexOf('- ') === 0){ if(!ul){ o += '<ul>'; ul = true; } o += '<li>' + l.slice(2) + '</li>'; }
+          else { if(ul){ o += '</ul>'; ul = false; } if (l) o += '<p>' + l + '</p>'; } });
+        if (ul) o += '</ul>'; return o;
+      }
+      function ask(q){
+        if (busy || !q) return; busy = true;
+        var qd = document.createElement('div'); qd.className = 'post-ai-q'; qd.textContent = q;
+        var ad = document.createElement('div'); ad.className = 'post-ai-a wait'; ad.textContent = 'Sto leggendo l\u2019articolo…';
+        out.appendChild(qd); out.appendChild(ad);
+        fetch('/api/ask', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ q: q, article: { title: title, text: text } }) })
+          .then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
+          .then(function(d){ ad.classList.remove('wait'); ad.innerHTML = fmt(d.reply || ''); })
+          .catch(function(s){ ad.classList.remove('wait'); ad.textContent = s === 429 ? 'Hai fatto molte domande: riprova tra un po\u2019.' : 'L\u2019AI ora non è disponibile. Riprova più tardi.'; })
+          .finally(function(){ busy = false; });
+      }
+      box.querySelectorAll('.post-ai-chips button').forEach(function(b){ b.addEventListener('click', function(){ ask(b.getAttribute('data-q')); }); });
+      form.addEventListener('submit', function(e){ e.preventDefault(); var q = input.value.trim(); input.value = ''; ask(q); });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      var bar = document.querySelector('.topbar');
+      if (!bar) return;
+      function onScroll(){
+        bar.classList.toggle('shrunk', window.scrollY > 60);
+        document.body.classList.toggle('past-hero', window.scrollY > 240);
+      }
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+</body>
+</html>

@@ -22,8 +22,12 @@
   <meta property="og:site_name" content="Gianmarco Monaco">
   <meta property="og:image" content="https://www.gianmarcomonaco.org/images/uploads/images%20(3).jpeg">
   <meta name="twitter:image" content="https://www.gianmarcomonaco.org/images/uploads/images%20(3).jpeg">
+  <meta property="og:image:width" content="715">
+  <meta property="og:image:height" content="429">
+  <meta property="article:published_time" content="2026-04-11">
+  <meta property="article:modified_time" content="2026-04-11">
   <meta property="og:locale" content="it_IT">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Project Glasswing: l’AI di Anthropic che può cambiare per sempre la cybersecurity","description":"Project Glasswing di Anthropic introduce Claude Mythos, un’AI avanzata capace di scoprire e sfruttare vulnerabilità zero-day. Scopri perché non è stata rilasciata al pubblico e come potrebbe rivoluzionare la cybersecurity globale.","image":"https://www.gianmarcomonaco.org/images/uploads/images%20(3).jpeg","datePublished":"2026-04-11","dateModified":"2026-04-11","inLanguage":"it-IT","wordCount":667,"keywords":"Intelligenza Artificiale","mainEntityOfPage":"https://www.gianmarcomonaco.org/2026-04-11-project-glasswing-lai-di-anthropic-che-puo-cambiare-per-sempre-la-cybersecurity.html","author":{"@type":"Person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/"},"publisher":{"@type":"Person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.gianmarcomonaco.org/2026-04-11-project-glasswing-lai-di-anthropic-che-puo-cambiare-per-sempre-la-cybersecurity.html#article","headline":"Project Glasswing: l’AI di Anthropic che può cambiare per sempre la cybersecurity","description":"Project Glasswing di Anthropic introduce Claude Mythos, un’AI avanzata capace di scoprire e sfruttare vulnerabilità zero-day. Scopri perché non è stata rilasciata al pubblico e come potrebbe rivoluzionare la cybersecurity globale.","image":{"@type":"ImageObject","url":"https://www.gianmarcomonaco.org/images/uploads/images%20(3).jpeg","width":715,"height":429},"datePublished":"2026-04-11","dateModified":"2026-04-11","inLanguage":"it-IT","wordCount":667,"keywords":"Intelligenza Artificiale","mainEntityOfPage":"https://www.gianmarcomonaco.org/2026-04-11-project-glasswing-lai-di-anthropic-che-puo-cambiare-per-sempre-la-cybersecurity.html","author":{"@type":"Person","@id":"https://www.gianmarcomonaco.org/#person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/","sameAs":["https://www.linkedin.com/in/gianmarco-m-58ba71167/"]},"publisher":{"@type":"Person","@id":"https://www.gianmarcomonaco.org/#person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/","sameAs":["https://www.linkedin.com/in/gianmarco-m-58ba71167/"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.gianmarcomonaco.org/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.gianmarcomonaco.org/blog.html"},{"@type":"ListItem","position":3,"name":"Project Glasswing: l’AI di Anthropic che può cambiare per sempre la cybersecurity"}]}]}</script>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Project Glasswing: l’AI di Anthropic che può cambiare per sempre la cybersecurity">
   <meta name="twitter:description" content="Project Glasswing di Anthropic introduce Claude Mythos, un’AI avanzata capace di scoprire e sfruttare vulnerabilità zero-day. Scopri perché non è stata rilasciata al pubblico e come potrebbe rivoluzionare la cybersecurity globale.">
@@ -58,6 +62,14 @@
     .post-content code { font-family: var(--font-mono); font-size: 15px; background: var(--card2); padding: 2px 7px; border-radius: 6px; }
     .post-content pre { background: var(--card2); border-radius: var(--radius-sm); padding: 20px; overflow-x: auto; margin-bottom: 24px; }
     .post-content pre code { background: none; padding: 0; font-size: 14px; }
+    .code-box { position: relative; }
+    .code-box .copy { position: absolute; top: 8px; right: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: 600 13px/1 var(--font); padding: 9px 12px; border-radius: 10px; cursor: pointer; }
+    .code-box .copy:hover { border-color: var(--accent); color: var(--accent); }
+    .code-box pre { padding-top: 50px; }
+    .toc { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-sm); padding: 16px 20px; margin: 32px 0; }
+    .toc summary { font-weight: 600; font-size: 18px; cursor: pointer; }
+    .post-content .toc ul { list-style: none; padding: 12px 0 0; margin: 0; font-size: 17px; line-height: 1.4; }
+    .post-content .toc li { margin: 0; } .toc li a { display: block; padding: 7px 0; } .toc .toc-3 { padding-left: 16px; }
     .post-content hr { border: none; border-top: 1px solid var(--line); margin: 48px 0; }
 
     .post-cta {
@@ -135,11 +147,11 @@
         <p>Anthropic ha appena acceso uno dei dibattiti più importanti del 2026 con il lancio di <strong><a href="https://www.npr.org/2026/04/11/nx-s1-5778508/anthropic-project-glasswing-ai-cybersecurity-mythos-preview">Project Glasswing</a></strong>, un’iniziativa che ruota attorno a Claude Mythos Preview, un modello di intelligenza artificiale così potente da non essere stato rilasciato pubblicamente. Il motivo è semplice: questa AI è in grado non solo di trovare vulnerabilità nei software, ma anche di sfruttarle in modo autonomo.</p>
 <p>Secondo quanto emerso, Mythos è stato testato su larga scala ed è riuscito a <strong>individuare migliaia di falle critiche</strong>, incluse vulnerabilità zero-day presenti nei principali sistemi operativi e browser. In alcuni casi si tratta di bug rimasti nascosti per anni, che nessun team umano aveva mai rilevato.</p>
 <p><img src="blob:https:/app.pagescms.org/c25aa8d6-2d6d-4477-b85b-cd38a04b944e" alt="Project glasswind"></p>
-<h2>COS&#39;È PROJECT GLASSWIND?</h2>
+<h2 id="cos-e-project-glasswind">COS&#39;È PROJECT GLASSWIND?</h2>
 <p>Project Glasswing è un consorzio creato da Anthropic insieme ad alcune delle aziende più influenti al mondo, tra cui Microsoft, Google, Apple, AWS e altre realtà della cybersecurity. <strong>L’obiettivo è usare questa AI in modo controllato per proteggere le infrastrutture digitali più critiche.</strong></p>
 <p>In pratica, invece di rendere pubblico il modello, Anthropic ha scelto di distribuirlo a un gruppo ristretto di organizzazioni che gestiscono software fondamentali per miliardi di persone. Questo permette ai difensori di avere un vantaggio rispetto agli attaccanti.</p>
 <p>L’azienda ha anche messo sul tavolo oltre 100 milioni di dollari in crediti per incentivare l’uso del modello in ambito difensivo, oltre a finanziamenti diretti per progetti open source legati alla sicurezza.</p>
-<h2>Perché Mythos è diverso dalle altre AI</h2>
+<h2 id="perche-mythos-e-diverso-dalle-altre-ai">Perché Mythos è diverso dalle altre AI</h2>
 <p>A differenza dei modelli precedenti, Claude Mythos non si limita a suggerire codice o analizzare problemi. <strong>È in grado di eseguire l’intero ciclo della vulnerabilità:</strong></p>
 <ul>
 <li>identificare bug complessi</li>
@@ -149,19 +161,19 @@
 </ul>
 <p>Questa capacità di gestire catene di attacco complete rappresenta un salto di livello. Alcuni esperti parlano di una vera “soglia superata” nella cybersecurity.</p>
 <p>In altre parole, non è solo uno strumento di supporto: <strong>è un sistema che può agire quasi come un hacker autonomo, ma anche come un difensore.</strong></p>
-<h2>Perché non è stato rilasciato al pubblico</h2>
+<h2 id="perche-non-e-stato-rilasciato-al-pubblico">Perché non è stato rilasciato al pubblico</h2>
 <p><a href="https://www.anthropic.com/glasswing">Anthropic</a> <strong>ha deciso di non rendere disponibile Mythos al pubblico per un motivo molto concreto: il rischio di abuso.</strong></p>
 <p>Se un modello del genere finisse nelle mani sbagliate, potrebbe automatizzare attacchi informatici su scala industriale. Non si parla più di singoli hacker, ma di sistemi capaci di individuare e sfruttare vulnerabilità in pochi minuti.</p>
 <p><img src="/images/uploads/17758990386213434482340091737808.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="Project glasswind nella lotta contro gli hacker"></p>
 <p>Per questo motivo <strong>l’accesso è limitato a circa 40 organizzazioni selezionate</strong>, mentre governi e istituzioni stanno già monitorando da vicino la situazione</p>
-<h2>Le reazioni: rivoluzione o hype?</h2>
+<h2 id="le-reazioni-rivoluzione-o-hype">Le reazioni: rivoluzione o hype?</h2>
 <p>La community è divisa. Da una parte ci sono esperti che vedono Mythos come una svolta epocale, capace di cambiare completamente il modo in cui viene gestita la sicurezza informatica. Dall’altra, alcuni ricercatori ritengono che l’allarme sia esagerato e che si tratti di un’evoluzione naturale delle AI già esistenti.</p>
 <p>Nel frattempo, il tema è diventato così rilevante da arrivare ai livelli più alti della politica e della finanza, con incontri tra governo USA, big tech e istituzioni per discutere i rischi legati a queste tecnologie</p>
-<h2>Il vero punto: AI contro AI</h2>
+<h2 id="il-vero-punto-ai-contro-ai">Il vero punto: AI contro AI</h2>
 <p>La cosa più interessante di Project Glasswing è il cambio di paradigma. <strong>Non si tratta più solo di difendere sistemi, ma di farlo usando la stessa tecnologia che potrebbe attaccarli</strong>.</p>
 <p>L’idea è chiara: se gli attaccanti avranno AI avanzate, anche i difensori devono averle. Questo porta a uno scenario completamente nuovo, in cui la cybersecurity diventa una battaglia tra sistemi autonomi, con velocità e scala mai viste prima.</p>
 <p><img src="/images/uploads/17758990772572436447193797509853.jpg" width="1020" height="680" loading="lazy" decoding="async" alt="17758990772572436447193797509853.jpg"></p>
-<h2>Cosa aspettarsi nei prossimi mesi</h2>
+<h2 id="cosa-aspettarsi-nei-prossimi-mesi">Cosa aspettarsi nei prossimi mesi</h2>
 <p>Anthropic stessa ha dichiarato che <strong>modelli simili potrebbero diffondersi nel giro di pochi mesi, non anni. Questo significa che siamo solo all’inizio.</strong></p>
 <p>Project Glasswing è quindi un primo passo, ma anche un segnale forte: la sicurezza digitale sta entrando in una nuova era, dove l’intelligenza artificiale non è più solo uno strumento, ma un attore centrale.</p>
 <p>E probabilmente, nel giro di poco tempo, sarà impossibile fare cybersecurity senza di lei.</p>
@@ -225,6 +237,21 @@
       if(!t||!n) return;
       t.addEventListener('click', function(){ var o=n.classList.toggle('open'); t.classList.toggle('open',o); t.setAttribute('aria-expanded',o); });
       n.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ n.classList.remove('open'); t.classList.remove('open'); t.setAttribute('aria-expanded','false'); }); });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      if (!navigator.clipboard) return;
+      document.querySelectorAll('.post-content pre').forEach(function(pre){
+        var box = document.createElement('div'), b = document.createElement('button');
+        box.className = 'code-box'; b.className = 'copy'; b.type = 'button'; b.textContent = 'Copia'; b.setAttribute('aria-live', 'polite');
+        pre.parentNode.insertBefore(box, pre); box.appendChild(pre); box.appendChild(b);
+        b.addEventListener('click', function(){
+          navigator.clipboard.writeText(pre.textContent.trim()).then(function(){ b.textContent = 'Copiato'; }, function(){ b.textContent = 'Non riuscito'; })
+            .then(function(){ setTimeout(function(){ b.textContent = 'Copia'; }, 1800); });
+        });
+      });
     })();
   </script>
 

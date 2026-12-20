@@ -22,8 +22,12 @@
   <meta property="og:site_name" content="Gianmarco Monaco">
   <meta property="og:image" content="https://www.gianmarcomonaco.org/images/uploads/Untitled_1.jpg">
   <meta name="twitter:image" content="https://www.gianmarcomonaco.org/images/uploads/Untitled_1.jpg">
+  <meta property="og:image:width" content="1266">
+  <meta property="og:image:height" content="705">
+  <meta property="article:published_time" content="2026-07-01">
+  <meta property="article:modified_time" content="2026-07-01">
   <meta property="og:locale" content="it_IT">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"DeepSeek DSpark accelera l’AI fino all’85%: il framework open source che riduce i costi dell’inferenza","description":"DeepSeek DSpark è un framework open source che accelera fino all’85% l’inferenza dei modelli di intelligenza artificiale senza nuovi modelli, senza retraining e senza hardware aggiuntivo. Una svolta nell’efficienza dei LLM basata su speculative decoding che riduce i costi e aumenta la velocità delle risposte AI.","image":"https://www.gianmarcomonaco.org/images/uploads/Untitled_1.jpg","datePublished":"2026-07-01","dateModified":"2026-07-01","inLanguage":"it-IT","wordCount":909,"keywords":"Deepseek, intelligenza artificiale","mainEntityOfPage":"https://www.gianmarcomonaco.org/2026-07-01-deepseek-dspark-accelera-lai-fino-all85percent-il-framework-open-source-che-riduce-i-costi-dellinferenza.html","author":{"@type":"Person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/"},"publisher":{"@type":"Person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.gianmarcomonaco.org/2026-07-01-deepseek-dspark-accelera-lai-fino-all85percent-il-framework-open-source-che-riduce-i-costi-dellinferenza.html#article","headline":"DeepSeek DSpark accelera l’AI fino all’85%: il framework open source che riduce i costi dell’inferenza","description":"DeepSeek DSpark è un framework open source che accelera fino all’85% l’inferenza dei modelli di intelligenza artificiale senza nuovi modelli, senza retraining e senza hardware aggiuntivo. Una svolta nell’efficienza dei LLM basata su speculative decoding che riduce i costi e aumenta la velocità delle risposte AI.","image":{"@type":"ImageObject","url":"https://www.gianmarcomonaco.org/images/uploads/Untitled_1.jpg","width":1266,"height":705},"datePublished":"2026-07-01","dateModified":"2026-07-01","inLanguage":"it-IT","wordCount":909,"keywords":"Deepseek, intelligenza artificiale","mainEntityOfPage":"https://www.gianmarcomonaco.org/2026-07-01-deepseek-dspark-accelera-lai-fino-all85percent-il-framework-open-source-che-riduce-i-costi-dellinferenza.html","author":{"@type":"Person","@id":"https://www.gianmarcomonaco.org/#person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/","sameAs":["https://www.linkedin.com/in/gianmarco-m-58ba71167/"]},"publisher":{"@type":"Person","@id":"https://www.gianmarcomonaco.org/#person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/","sameAs":["https://www.linkedin.com/in/gianmarco-m-58ba71167/"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.gianmarcomonaco.org/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.gianmarcomonaco.org/blog.html"},{"@type":"ListItem","position":3,"name":"DeepSeek DSpark accelera l’AI fino all’85%: il framework open source che riduce i costi dell’inferenza"}]}]}</script>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DeepSeek DSpark accelera l’AI fino all’85%: il framework open source che riduce i costi dell’inferenza">
   <meta name="twitter:description" content="DeepSeek DSpark è un framework open source che accelera fino all’85% l’inferenza dei modelli di intelligenza artificiale senza nuovi modelli, senza retraining e senza hardware aggiuntivo. Una svolta nell’efficienza dei LLM basata su speculative decoding che riduce i costi e aumenta la velocità delle risposte AI.">
@@ -58,6 +62,14 @@
     .post-content code { font-family: var(--font-mono); font-size: 15px; background: var(--card2); padding: 2px 7px; border-radius: 6px; }
     .post-content pre { background: var(--card2); border-radius: var(--radius-sm); padding: 20px; overflow-x: auto; margin-bottom: 24px; }
     .post-content pre code { background: none; padding: 0; font-size: 14px; }
+    .code-box { position: relative; }
+    .code-box .copy { position: absolute; top: 8px; right: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: 600 13px/1 var(--font); padding: 9px 12px; border-radius: 10px; cursor: pointer; }
+    .code-box .copy:hover { border-color: var(--accent); color: var(--accent); }
+    .code-box pre { padding-top: 50px; }
+    .toc { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-sm); padding: 16px 20px; margin: 32px 0; }
+    .toc summary { font-weight: 600; font-size: 18px; cursor: pointer; }
+    .post-content .toc ul { list-style: none; padding: 12px 0 0; margin: 0; font-size: 17px; line-height: 1.4; }
+    .post-content .toc li { margin: 0; } .toc li a { display: block; padding: 7px 0; } .toc .toc-3 { padding-left: 16px; }
     .post-content hr { border: none; border-top: 1px solid var(--line); margin: 48px 0; }
 
     .post-cta {
@@ -139,18 +151,18 @@
 <p>L&#39;azienda cinese ha rilasciato <a href="https://venturebeat.com/infrastructure/how-deepseeks-radical-architecture-is-shattering-silicon-valleys-token-moat">DSpark</a>, un framework open source che accelera l&#39;inferenza dei modelli linguistici fino all&#39;85% senza modificare il modello originale, senza richiedere nuovo hardware e senza alcun riaddestramento, mica male vero?</p>
 <p>Una novità che potrebbe avere un impatto economico persino superiore a quello di molti nuovi modelli AI presentati negli ultimi mesi, dalle stime sembrerebbe <strong>superiori anche ai recenti modelli rilasciati da OpenAI.</strong> </p>
 <p><img src="/images/uploads/17829365389407616600051021920731.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="17829365389407616600051021920731.jpg"></p>
-<h2>Cos&#39;è DSpark e perché è importante</h2>
+<h2 id="cos-e-dspark-e-perche-e-importante">Cos&#39;è DSpark e perché è importante</h2>
 <p>DSpark non è un nuovo modello linguistico. L&#39;intelligenza artificiale sottostante rimane esattamente la stessa, quei modelli di Deepseek che tanto hanno fatto parlare media e addetti ai lavori negli ultimi mesi. Cambia invece il modo in cui il modello genera le risposte. <strong>Il framework utilizza una tecnica chiamata speculative decoding</strong>. In pratica un modello più leggero anticipa una sequenza di token che il modello principale verifica successivamente in blocco. In questo modo <strong>si riduce il numero di operazioni necessarie per produrre una risposta completa e si sfruttano meglio le risorse hardware disponibili</strong>. Il risultato è semplice da comprendere. L&#39;utente riceve la stessa risposta, con la stessa qualità e lo stesso contenuto, ma molto più velocemente.</p>
-<h2>Fino all&#39;85% di velocità in più senza cambiare hardware</h2>
+<h2 id="fino-all-85-di-velocita-in-piu-senza-cambiare-hardware">Fino all&#39;85% di velocità in più senza cambiare hardware</h2>
 <p><img src="/images/uploads/17829365571326175706927294832261.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="17829365571326175706927294832261.jpg"></p>
 <p>Secondo i dati pubblicati da <a href="https://www.gianmarcomonaco.org/2026-04-28-jailbreak-deepseek-il-prompt-che-uccide-letica-dellai.html">DeepSeek</a>, DSpark permette di aumentare la velocità di generazione <strong>dal 60% all&#39;85% sul modello DeepSeek-V4 Flash e dal 57% al 78% sul modello DeepSeek-V4 Pro.</strong> Tutto questo mantenendo invariati i pesi del modello e senza aggiungere nuove GPU all&#39;infrastruttura. È un dettaglio fondamentale. Negli ultimi anni la crescita dell&#39;intelligenza artificiale è stata legata alla disponibilità di enormi quantità di potenza computazionale. Più GPU significava più capacità. DSpark suggerisce che una parte significativa dei <strong>miglioramenti futuri potrebbe arrivare dall&#39;ottimizzazione del software</strong> anziché dall&#39;acquisto di nuovo hardware. Un vero salto in avanti per Deep seek, nonostante alcune problematiche legate alla sicurezza e al <a href="https://www.gianmarcomonaco.org/2026-04-28-jailbreak-deepseek-il-prompt-che-uccide-letica-dellai.html">recente jailbreak che ne ha minato la credibilità.</a></p>
-<h2>Il vero problema dell&#39;AI oggi non è l&#39;addestramento</h2>
+<h2 id="il-vero-problema-dell-ai-oggi-non-e-l-addestramento">Il vero problema dell&#39;AI oggi non è l&#39;addestramento</h2>
 <p><img src="/images/uploads/1782936589866352725423493323255.jpg" width="972" height="533" loading="lazy" decoding="async" alt="1782936589866352725423493323255.jpg"></p>
 <p>Quando si parla di intelligenza artificiale l&#39;attenzione si concentra spesso sui costi di addestramento.In realtà molte aziende stanno scoprendo che il problema più grande arriva dopo. <strong>Una volta addestrato un modello, bisogna servirlo a milioni di utenti</strong> ogni giorno. Questo processo si chiama inferenza e rappresenta una delle principali voci di costo per qualsiasi piattaforma AI moderna. Ogni domanda inviata a un chatbot consuma risorse. Ogni risposta richiede tempo di calcolo, ridurre questi costi anche solo del 20% o del 30% sarebbe già significativo per una azienda che punta si ad innovare, ma che vede anche nell&#39;efficienza un fulcro fondamentale della propria strategia di mercato. Se i numeri dichiarati da DeepSeek verranno confermati su larga scala, <strong>DSpark potrebbe portare benefici molto più consistenti, migliorando contemporaneamente costi, velocità e capacità di gestire grandi volumi</strong> di utenti.</p>
 <p>Costi più bassi significano anche più spazio per chi costruisce servizi: è il <a href="https://www.gianmarcomonaco.org/2026-12-20-guadagnare-con-lai-metodo-elon-musk.html">divario di prezzo che permette di guadagnare con l&#39;AI</a>.</p>
-<h2>Non funziona solo con DeepSeek</h2>
+<h2 id="non-funziona-solo-con-deepseek">Non funziona solo con DeepSeek</h2>
 <p>Uno degli aspetti più interessanti del progetto riguarda la sua natura aperta. <strong>DeepSeek non ha progettato DSpark esclusivamente per i propri modelli</strong>. I test pubblicati mostrano risultati positivi anche su altre famiglie di modelli open source, tra cui <strong>Qwen di Alibaba e Gemma di Google.</strong> Questo significa che startup, aziende e sviluppatori che utilizzano modelli open weight potrebbero adottare la tecnologia senza dover cambiare completamente il proprio stack AI. In un settore sempre più competitivo, ottenere prestazioni superiori utilizzando la stessa infrastruttura rappresenta un vantaggio enorme.</p>
-<h2>DeepSpec potrebbe essere la vera notizia</h2>
+<h2 id="deepspec-potrebbe-essere-la-vera-notizia">DeepSpec potrebbe essere la vera notizia</h2>
 <p><img src="/images/uploads/17829366060653859871731123838068.jpg" width="1199" height="675" loading="lazy" decoding="async" alt="17829366060653859871731123838068.jpg"></p>
 <p>Insieme a DSpark è stato rilasciato anche <strong>DeepSpec</strong>, un framework open source che consente di addestrare, valutare e ottimizzare modelli draft utilizzati nel processo di speculative decoding. Per gli sviluppatori significa avere accesso non soltanto alla tecnologia finale ma anche agli <strong>strumenti necessari per adattarla alle proprie esigenze.</strong> L&#39;intero ecosistema è stato distribuito con licenza MIT, una delle licenze open source più permissive disponibili. Questo favorisce l&#39;adozione commerciale e accelera la diffusione della tecnologia all&#39;interno della comunità AI. <strong>Una direzione che potrebbe influenzare tutto il settore.</strong> Per anni il progresso dell&#39;intelligenza artificiale è stato associato a modelli sempre più grandi, la cosiddetta AI con gli steroidi, più parametri, più GPU e più potenza. DSpark racconta una storia diversa, un approccio nuovo. La prossima fase della competizione potrebbe essere dominata dall&#39;efficienza. <strong>Chi riuscirà a generare la stessa qualità spendendo meno risorse avrà un vantaggio enorme</strong>. Non soltanto perché offrirà risposte più rapide agli utenti, ma perché potrà sostenere costi inferiori e scalare più facilmente. È anche per questo che il rilascio di DSpark merita attenzione, non introduce una nuova AI rivoluzionaria, ma affronta uno dei problemi più concreti dell&#39;intero settore. Spesso le innovazioni più importanti non sono quelle che cambiano ciò che un modello sa fare. Sono quelle che cambiano quanto costa farlo funzionare.</p>
 
@@ -209,6 +221,21 @@
       if(!t||!n) return;
       t.addEventListener('click', function(){ var o=n.classList.toggle('open'); t.classList.toggle('open',o); t.setAttribute('aria-expanded',o); });
       n.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ n.classList.remove('open'); t.classList.remove('open'); t.setAttribute('aria-expanded','false'); }); });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      if (!navigator.clipboard) return;
+      document.querySelectorAll('.post-content pre').forEach(function(pre){
+        var box = document.createElement('div'), b = document.createElement('button');
+        box.className = 'code-box'; b.className = 'copy'; b.type = 'button'; b.textContent = 'Copia'; b.setAttribute('aria-live', 'polite');
+        pre.parentNode.insertBefore(box, pre); box.appendChild(pre); box.appendChild(b);
+        b.addEventListener('click', function(){
+          navigator.clipboard.writeText(pre.textContent.trim()).then(function(){ b.textContent = 'Copiato'; }, function(){ b.textContent = 'Non riuscito'; })
+            .then(function(){ setTimeout(function(){ b.textContent = 'Copia'; }, 1800); });
+        });
+      });
     })();
   </script>
 

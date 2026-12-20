@@ -1,5 +1,13 @@
 [
   {
+    "slug": "2026-12-20-dynamic-yield-10-snippet-pagina-prodotto-ecommerce",
+    "title": "Dynamic Yield: 10 snippet per la pagina prodotto",
+    "description": "10 snippet per Dynamic Yield pronti da copiare sulla pagina prodotto di un ecommerce: contesto, spedizione gratuita, consegna, eventi carrello e debug.",
+    "date": "2026-12-20",
+    "image": "/images/uploads/dynamic-yield-snippet-pagina-prodotto.jpg",
+    "category": "digital marketing, Dynamic Yield, ecommerce"
+  },
+  {
     "slug": "2026-12-20-guadagnare-con-lai-metodo-elon-musk",
     "title": "Guadagnare con l'AI: 5 regole dal metodo di Elon Musk",
     "description": "Come guadagnare con l'AI partendo dai primi principi: 5 regole dal metodo di Elon Musk, un esempio con i numeri e un piano pratico di 7 giorni.",
@@ -12,6 +20,7 @@
     "title": "Dynamic Yield su single page application: perché la campagna non si vede",
     "description": "Le campagne Dynamic Yield funzionano in anteprima ma spariscono in produzione sulle SPA. Le quattro cause più frequenti, come riconoscerle e come risolverle.",
     "date": "2026-12-01",
+    "updated": "2026-12-20",
     "image": "/images/uploads/copertina-dynamic-yield-spa.png",
     "category": "digital marketing, Dynamic Yield, tool di personalizzazione, single page application"
   },

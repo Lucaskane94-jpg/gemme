@@ -22,8 +22,12 @@
   <meta property="og:site_name" content="Gianmarco Monaco">
   <meta property="og:image" content="https://www.gianmarcomonaco.org/images/uploads/file_0000000082547246a8431d6add751f13.png">
   <meta name="twitter:image" content="https://www.gianmarcomonaco.org/images/uploads/file_0000000082547246a8431d6add751f13.png">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="article:published_time" content="2026-03-26">
+  <meta property="article:modified_time" content="2026-03-26">
   <meta property="og:locale" content="it_IT">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Il no vince sempre. E non è una vittoria","description":"Una riflessione sulla stagnazione del sistema politico italiano e sul significato reale dei referendum.","image":"https://www.gianmarcomonaco.org/images/uploads/file_0000000082547246a8431d6add751f13.png","datePublished":"2026-03-26","dateModified":"2026-03-26","inLanguage":"it-IT","wordCount":391,"mainEntityOfPage":"https://www.gianmarcomonaco.org/referendum-italia.html","author":{"@type":"Person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/"},"publisher":{"@type":"Person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.gianmarcomonaco.org/referendum-italia.html#article","headline":"Il no vince sempre. E non è una vittoria","description":"Una riflessione sulla stagnazione del sistema politico italiano e sul significato reale dei referendum.","image":{"@type":"ImageObject","url":"https://www.gianmarcomonaco.org/images/uploads/file_0000000082547246a8431d6add751f13.png","width":1536,"height":1024},"datePublished":"2026-03-26","dateModified":"2026-03-26","inLanguage":"it-IT","wordCount":391,"mainEntityOfPage":"https://www.gianmarcomonaco.org/referendum-italia.html","author":{"@type":"Person","@id":"https://www.gianmarcomonaco.org/#person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/","sameAs":["https://www.linkedin.com/in/gianmarco-m-58ba71167/"]},"publisher":{"@type":"Person","@id":"https://www.gianmarcomonaco.org/#person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/","sameAs":["https://www.linkedin.com/in/gianmarco-m-58ba71167/"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.gianmarcomonaco.org/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.gianmarcomonaco.org/blog.html"},{"@type":"ListItem","position":3,"name":"Il no vince sempre. E non è una vittoria"}]}]}</script>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Il no vince sempre. E non è una vittoria">
   <meta name="twitter:description" content="Una riflessione sulla stagnazione del sistema politico italiano e sul significato reale dei referendum.">
@@ -58,6 +62,14 @@
     .post-content code { font-family: var(--font-mono); font-size: 15px; background: var(--card2); padding: 2px 7px; border-radius: 6px; }
     .post-content pre { background: var(--card2); border-radius: var(--radius-sm); padding: 20px; overflow-x: auto; margin-bottom: 24px; }
     .post-content pre code { background: none; padding: 0; font-size: 14px; }
+    .code-box { position: relative; }
+    .code-box .copy { position: absolute; top: 8px; right: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: 600 13px/1 var(--font); padding: 9px 12px; border-radius: 10px; cursor: pointer; }
+    .code-box .copy:hover { border-color: var(--accent); color: var(--accent); }
+    .code-box pre { padding-top: 50px; }
+    .toc { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-sm); padding: 16px 20px; margin: 32px 0; }
+    .toc summary { font-weight: 600; font-size: 18px; cursor: pointer; }
+    .post-content .toc ul { list-style: none; padding: 12px 0 0; margin: 0; font-size: 17px; line-height: 1.4; }
+    .post-content .toc li { margin: 0; } .toc li a { display: block; padding: 7px 0; } .toc .toc-3 { padding-left: 16px; }
     .post-content hr { border: none; border-top: 1px solid var(--line); margin: 48px 0; }
 
     .post-cta {
@@ -214,6 +226,21 @@
       if(!t||!n) return;
       t.addEventListener('click', function(){ var o=n.classList.toggle('open'); t.classList.toggle('open',o); t.setAttribute('aria-expanded',o); });
       n.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ n.classList.remove('open'); t.classList.remove('open'); t.setAttribute('aria-expanded','false'); }); });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      if (!navigator.clipboard) return;
+      document.querySelectorAll('.post-content pre').forEach(function(pre){
+        var box = document.createElement('div'), b = document.createElement('button');
+        box.className = 'code-box'; b.className = 'copy'; b.type = 'button'; b.textContent = 'Copia'; b.setAttribute('aria-live', 'polite');
+        pre.parentNode.insertBefore(box, pre); box.appendChild(pre); box.appendChild(b);
+        b.addEventListener('click', function(){
+          navigator.clipboard.writeText(pre.textContent.trim()).then(function(){ b.textContent = 'Copiato'; }, function(){ b.textContent = 'Non riuscito'; })
+            .then(function(){ setTimeout(function(){ b.textContent = 'Copia'; }, 1800); });
+        });
+      });
     })();
   </script>
 
