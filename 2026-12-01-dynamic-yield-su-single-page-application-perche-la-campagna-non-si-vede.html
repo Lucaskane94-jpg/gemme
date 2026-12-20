@@ -27,7 +27,7 @@
   <meta property="article:published_time" content="2026-12-01">
   <meta property="article:modified_time" content="2026-12-20">
   <meta property="og:locale" content="it_IT">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.gianmarcomonaco.org/2026-12-01-dynamic-yield-su-single-page-application-perche-la-campagna-non-si-vede.html#article","headline":"Dynamic Yield su single page application: perché la campagna non si vede","description":"Le campagne Dynamic Yield funzionano in anteprima ma spariscono in produzione sulle SPA. Le quattro cause più frequenti, come riconoscerle e come risolverle.","image":{"@type":"ImageObject","url":"https://www.gianmarcomonaco.org/images/uploads/copertina-dynamic-yield-spa.png","width":2400,"height":1260},"datePublished":"2026-12-01","dateModified":"2026-12-20","inLanguage":"it-IT","wordCount":1735,"keywords":"digital marketing, Dynamic Yield, tool di personalizzazione, single page application","mainEntityOfPage":"https://www.gianmarcomonaco.org/2026-12-01-dynamic-yield-su-single-page-application-perche-la-campagna-non-si-vede.html","author":{"@type":"Person","@id":"https://www.gianmarcomonaco.org/#person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/","sameAs":["https://www.linkedin.com/in/gianmarco-m-58ba71167/"]},"publisher":{"@type":"Person","@id":"https://www.gianmarcomonaco.org/#person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/","sameAs":["https://www.linkedin.com/in/gianmarco-m-58ba71167/"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.gianmarcomonaco.org/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.gianmarcomonaco.org/blog.html"},{"@type":"ListItem","position":3,"name":"Dynamic Yield su single page application: perché la campagna non si vede"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.gianmarcomonaco.org/2026-12-01-dynamic-yield-su-single-page-application-perche-la-campagna-non-si-vede.html#article","headline":"Dynamic Yield su single page application: perché la campagna non si vede","description":"Le campagne Dynamic Yield funzionano in anteprima ma spariscono in produzione sulle SPA. Le quattro cause più frequenti, come riconoscerle e come risolverle.","image":{"@type":"ImageObject","url":"https://www.gianmarcomonaco.org/images/uploads/copertina-dynamic-yield-spa.png","width":2400,"height":1260},"datePublished":"2026-12-01","dateModified":"2026-12-20","inLanguage":"it-IT","wordCount":1676,"keywords":"digital marketing, Dynamic Yield, tool di personalizzazione, single page application","mainEntityOfPage":"https://www.gianmarcomonaco.org/2026-12-01-dynamic-yield-su-single-page-application-perche-la-campagna-non-si-vede.html","author":{"@type":"Person","@id":"https://www.gianmarcomonaco.org/#person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/","sameAs":["https://www.linkedin.com/in/gianmarco-m-58ba71167/"]},"publisher":{"@type":"Person","@id":"https://www.gianmarcomonaco.org/#person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/","sameAs":["https://www.linkedin.com/in/gianmarco-m-58ba71167/"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.gianmarcomonaco.org/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.gianmarcomonaco.org/blog.html"},{"@type":"ListItem","position":3,"name":"Dynamic Yield su single page application: perché la campagna non si vede"}]}]}</script>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dynamic Yield su single page application: perché la campagna non si vede">
   <meta name="twitter:description" content="Le campagne Dynamic Yield funzionano in anteprima ma spariscono in produzione sulle SPA. Le quattro cause più frequenti, come riconoscerle e come risolverle.">
@@ -66,6 +66,8 @@
     .code-box .copy { position: absolute; top: 8px; right: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: 600 13px/1 var(--font); padding: 9px 12px; border-radius: 10px; cursor: pointer; }
     .code-box .copy:hover { border-color: var(--accent); color: var(--accent); }
     .code-box pre { padding-top: 50px; }
+    .code-box.closed pre { max-height: 230px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+    .code-box .more { display: block; margin: -12px 0 24px; border: 0; background: none; color: var(--accent); font: 600 15px/1 var(--font); padding: 12px 0; cursor: pointer; }
     .toc { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-sm); padding: 16px 20px; margin: 32px 0; }
     .toc summary { font-weight: 600; font-size: 18px; cursor: pointer; }
     .post-content .toc ul { list-style: none; padding: 12px 0 0; margin: 0; font-size: 17px; line-height: 1.4; }
@@ -139,7 +141,7 @@
         <span class="card-tag" style="margin-right:8px">digital marketing, Dynamic Yield, tool di personalizzazione, single page application</span>
         <h1>Dynamic Yield su single page application: perché la campagna non si vede</h1>
         <p class="lead">Le campagne Dynamic Yield funzionano in anteprima ma spariscono in produzione sulle SPA. Le quattro cause più frequenti, come riconoscerle e come risolverle.</p>
-        <div class="article-meta">01 dicembre 2026 · 9 min di lettura</div>
+        <div class="article-meta">01 dicembre 2026 · 8 min di lettura</div>
       </div>
 
       <div class="post-content">
@@ -292,6 +294,11 @@ observer.observe(target, { childList: true, subtree: true });
         var box = document.createElement('div'), b = document.createElement('button');
         box.className = 'code-box'; b.className = 'copy'; b.type = 'button'; b.textContent = 'Copia'; b.setAttribute('aria-live', 'polite');
         pre.parentNode.insertBefore(box, pre); box.appendChild(pre); box.appendChild(b);
+        if (pre.scrollHeight > 320) {
+          var m = document.createElement('button'); m.className = 'more'; m.type = 'button'; box.classList.add('closed'); box.appendChild(m);
+          var set = function(){ var c = box.classList.contains('closed'); m.textContent = c ? 'Mostra tutto il codice' : 'Riduci'; m.setAttribute('aria-expanded', String(!c)); };
+          m.addEventListener('click', function(){ box.classList.toggle('closed'); set(); }); set();
+        }
         b.addEventListener('click', function(){
           navigator.clipboard.writeText(pre.textContent.trim()).then(function(){ b.textContent = 'Copiato'; }, function(){ b.textContent = 'Non riuscito'; })
             .then(function(){ setTimeout(function(){ b.textContent = 'Copia'; }, 1800); });

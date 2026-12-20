@@ -1,46 +1,43 @@
 ---
 title: "Dynamic Yield: 10 snippet per la pagina prodotto"
 date: 2026-12-20
-description: "10 snippet per Dynamic Yield pronti da copiare sulla pagina prodotto di un ecommerce: contesto, spedizione gratuita, consegna, eventi carrello e debug."
+description: "Dalla spedizione gratuita all'evento carrello: 10 snippet Dynamic Yield da copiare sulla pagina prodotto del tuo ecommerce, spiegati in parole semplici."
 category: digital marketing, Dynamic Yield, ecommerce
 image: /images/uploads/dynamic-yield-snippet-pagina-prodotto.jpg
 image_alt: "Copertina: 10 snippet Dynamic Yield per la pagina prodotto di un ecommerce"
 ---
-> **In breve:** qui trovi 10 snippet JavaScript per Dynamic Yield pensati per la pagina prodotto di un ecommerce. I primi tre mettono le basi, altri tre aiutano chi sta per comprare, tre inviano gli eventi giusti e l'ultimo serve a capire perché qualcosa non si vede. Cambia i selettori con i tuoi, provali in anteprima e poi pubblica.
+Hai presente quando apri la pagina di una maglietta, ti piace, e poi resti lì a chiederti quanto costa la spedizione, quando arriva e se la taglia è giusta? Ecco, quei dubbi sono vendite che se ne vanno. E quasi sempre basta una riga di testo nel posto giusto per toglierli.
 
-La pagina prodotto è il punto in cui si decide l'acquisto, ed è anche quello in cui una personalizzazione fatta male fa più danni: un prezzo che sfarfalla, un messaggio doppio, un evento carrello con il valore sbagliato.
+Con Dynamic Yield quella riga si aggiunge senza rifare il sito. Il problema è trovare il codice da cui partire, perché la documentazione c'è ma è in inglese e sparsa un po' ovunque. Così ho messo insieme i 10 pezzi di codice che userei su una pagina prodotto, dal più basilare a quello che ti salva quando non funziona niente.
 
-La documentazione ufficiale sul custom code di Dynamic Yield è completa, ma è in inglese e divisa in decine di pagine. Questa è la versione da tenere nei preferiti, tutta su un caso solo: **un negozio online che vende magliette**.
-
-Negli esempi uso classi inventate come `.pdp-price` e `.pdp-add`. Sostituiscile con quelle del tuo tema.
+Per gli esempi ho inventato un negozio che vende magliette. Nel codice trovi nomi come `.pdp-price` (il prezzo) e `.pdp-add` (il pulsante del carrello): al loro posto metti quelli del tuo sito.
 
 ![Schema di una pagina prodotto ecommerce con i punti in cui agiscono gli snippet per Dynamic Yield: prezzo, spedizione, varianti, guida taglie, carrello e resi](/images/uploads/pagina-prodotto-snippet-dynamic-yield.webp)
 
 [[indice]]
 
-## Dove va il custom code in Dynamic Yield
+## Dove si mette il custom code in Dynamic Yield
 
-- **Nel sito**, nel codice della pagina: lo snippet 1 e gli eventi 7 e 8. Sono dati di base e devono esserci anche quando nessuna campagna è attiva.
-- **In una campagna Custom Code**, nella scheda JavaScript: tutti gli altri, tranne il 10, che si usa nella console del browser.
+Quasi tutto finisce in una campagna di tipo **Custom Code**, nella scheda JavaScript. Fanno eccezione tre snippet, l'1, il 7 e l'8, che vanno direttamente nel codice del sito: servono sempre, anche quando non hai nessuna campagna accesa. Il numero 10 invece si usa dal browser, per fare le verifiche.
 
-Una cosa da sapere subito: una campagna Custom Code [viene eseguita una volta sola](https://support.dynamicyield.com/hc/en-us/articles/360022065213-Web-Personalization-Custom-Code-Campaigns-script-based) quando scatta il trigger, e senza condizioni di targeting parte su **tutte** le pagine del sito. Limita sempre la campagna alle pagine prodotto.
+Prima di pubblicare ricordati di limitare la campagna alle pagine prodotto. Se non imposti nessuna condizione, [parte su tutto il sito](https://support.dynamicyield.com/hc/en-us/articles/360022065213-Web-Personalization-Custom-Code-Campaigns-script-based), e il messaggio sulla spedizione nella pagina «Chi siamo» non fa una gran figura.
 
-## Le basi: contesto, tempi e messaggi
+## Prima le basi
 
-### 1. Dire a Dynamic Yield quale prodotto si sta guardando
+### 1. Spiegare a Dynamic Yield che prodotto è
 
-È la riga più importante di tutte. Senza contesto, il targeting per tipo di pagina e i suggerimenti sui prodotti lavorano al buio. Va messa [prima degli script di Dynamic Yield](https://dy.dev/docs/implement-script).
+Per te è ovvio che quella è la pagina della maglietta blu. Per Dynamic Yield no, finché non glielo dici. Questa riga va messa [prima dei suoi script](https://dy.dev/docs/implement-script) e fa proprio quello.
 
 ```js
 window.DY = window.DY || {};
 DY.recommendationContext = { type: 'PRODUCT', data: ['MAGLIA-BLU-M'] };
 ```
 
-**L'errore tipico:** passare il codice interno del gestionale invece dello SKU. Il valore [deve corrispondere a uno SKU del feed prodotti](https://dy.dev/docs/page-context), e `PRODUCT` va scritto in maiuscolo.
+Il codice tra virgolette deve essere [lo stesso SKU che hai nel feed prodotti](https://dy.dev/docs/page-context), scritto identico. Se ci metti quello del gestionale, che magari è diverso, per lo strumento quel prodotto non esiste.
 
-### 2. Aspettare il prezzo prima di toccarlo
+### 2. Aspettare che il prezzo compaia
 
-Se il codice parte prima che il prezzo sia in pagina, non succede niente e non vedi nemmeno un errore. La funzione [`DYO.waitForElement`](https://dy.dev/docs/wait-for-element-client-side-apis) aspetta al posto tuo.
+A volte la campagna è più veloce della pagina: cerca il prezzo, non lo trova e se ne va senza dire niente. Tu intanto ti chiedi perché non si vede. Per fortuna c'è [una funzione fatta apposta](https://dy.dev/docs/wait-for-element-client-side-apis) che aspetta al posto tuo.
 
 ```js
 DYO.waitForElement('.pdp-price', function () {
@@ -49,13 +46,13 @@ DYO.waitForElement('.pdp-price', function () {
 }, 1, 100, 50); // almeno 1 elemento, controllo ogni 100 ms, massimo 50 tentativi
 ```
 
-Indica sempre il numero massimo di tentativi: il valore predefinito è infinito. Con 50 controlli da 100 millisecondi ti fermi dopo circa 5 secondi.
+I numeri in fondo dicono di controllare ogni decimo di secondo, per 50 volte. Dopo circa 5 secondi smette. Mettilo sempre, quel limite, perché di suo continuerebbe a cercare all'infinito.
 
-La guida ufficiale consiglia di [non usarla più di tre volte](https://support.dynamicyield.com/hc/en-us/articles/6260716142877-Troubleshooting-Campaign-Issues) per evitare sfarfallii. Meglio aspettare un elemento solo e fare lì dentro tutte le modifiche.
+E non esagerare: [oltre le tre attese](https://support.dynamicyield.com/hc/en-us/articles/6260716142877-Troubleshooting-Campaign-Issues) la pagina rischia di sfarfallare.
 
-### 3. Inserire un messaggio una volta sola
+### 3. Evitare il messaggio doppio
 
-Se la campagna riparte, ti ritrovi due messaggi identici sotto il prezzo. Questa funzione controlla prima se il messaggio c'è già.
+Succede più spesso di quanto si pensi: la campagna riparte e sotto il prezzo compare due volte la stessa frase. Questa piccola funzione dà un'occhiata prima di scrivere, e se il messaggio c'è già lascia stare.
 
 ```js
 function inserisciUnaVolta(id, vicinoA, testo) {
@@ -67,13 +64,13 @@ function inserisciUnaVolta(id, vicinoA, testo) {
 }
 ```
 
-Usa `textContent` e non `innerHTML`: se il testo arriva da una variabile o dal feed, non rischi di inserire codice in pagina. Gli snippet 4 e 5 usano questa funzione, quindi copiala sopra di loro.
+Da sola non mostra niente. La usano i prossimi due snippet, quindi copiala sopra di loro.
 
-## Snippet per aiutare chi sta per comprare
+## Togliere i dubbi a chi sta per comprare
 
 ### 4. «Ti mancano 12 € per la spedizione gratuita»
 
-Le spese di spedizione scoperte alla cassa sono una sorpresa sgradita. Dirlo già sulla pagina prodotto toglie il dubbio, e a volte fa aggiungere un secondo articolo.
+Scoprire le spese di spedizione alla cassa è una delle sorprese più antipatiche che ci siano. Se lo dici prima, il dubbio sparisce, e qualcuno aggiunge pure un paio di calzini per arrivare alla soglia.
 
 ```js
 var SOGLIA = 50; // spedizione gratuita da 50 euro
@@ -97,11 +94,11 @@ DYO.waitForElement('.pdp-price', function () {
 }, 1, 100, 50);
 ```
 
-**Due attenzioni.** Se `.pdp-price` contiene sia il prezzo pieno sia quello scontato, punta solo a quello finale. E se il cliente ha già qualcosa nel carrello, questo messaggio non ne tiene conto: in quel caso leggi il totale dal tuo sito.
+Cambia il 50 con la tua soglia. Se nella tua pagina il prezzo pieno e quello scontato stanno insieme, indica solo il secondo, altrimenti il conto viene sbagliato. Tieni presente che il messaggio guarda il prezzo della maglietta e non quello che il cliente ha già nel carrello.
 
 ### 5. «Ordina entro le 14 e spediamo oggi»
 
-Rispondere a «quando mi arriva?» vale più di molti sconti. Il codice usa l'ora italiana, anche se il cliente ha il computer impostato su un altro fuso.
+«Quando mi arriva?» è la domanda che ci facciamo tutti, soprattutto se è un regalo. Qui la risposta cambia da sola in base all'ora, e nel weekend avvisa che si parte il giorno lavorativo dopo.
 
 ```js
 var LIMITE = 14; // ora entro cui spedisci in giornata
@@ -124,13 +121,13 @@ DYO.waitForElement('.pdp-add', function () {
 }, 1, 100, 50);
 ```
 
-Non conosce i giorni festivi: sotto Natale o a Ferragosto metti in pausa la campagna.
+Le feste non le conosce, quindi a Natale e a Ferragosto spegnila.
 
-**Niente urgenza finta.** Un conto alla rovescia che riparte da capo o un «ultimi 2 pezzi» inventato funzionano una volta, poi bruciano la fiducia. E far credere falsamente che un'offerta stia per scadere rientra tra le pratiche vietate dal Codice del consumo.
+Già che ci siamo: lascia perdere i conti alla rovescia che ricominciano da capo e gli «ultimi 2 pezzi» inventati. Le persone se ne accorgono, e far credere per finta che un'offerta stia per scadere è una pratica vietata dal Codice del consumo.
 
-### 6. Su telefono, portare i resi vicino al pulsante
+### 6. I resi vicino al pulsante, su telefono
 
-Su computer la politica di reso si vede quasi sempre di lato. Su telefono finisce spesso in fondo, dopo descrizione e recensioni, proprio dove chi è indeciso non arriva.
+Sul computer la scritta «Reso entro 30 giorni» di solito si vede subito. Sul telefono scivola in fondo, dopo la descrizione e le recensioni, e chi è indeciso non ci arriva mai. Questo snippet la prende e la porta sotto il pulsante.
 
 ```js
 DYO.waitForElement('.pdp-returns', function () {
@@ -141,13 +138,15 @@ DYO.waitForElement('.pdp-returns', function () {
 }, 1, 100, 50);
 ```
 
-Qui non crei niente di nuovo: **sposti** un blocco che esiste già. È più leggero, e il testo resta gestito in un posto solo.
+Mi piace perché non aggiunge niente alla pagina. Sposta una cosa che c'era già, e se domani cambi il testo dei resi lo cambi in un posto solo.
 
-## Inviare gli eventi ecommerce a Dynamic Yield
+## Gli eventi ecommerce da inviare a Dynamic Yield
 
-### 7. Quando il cliente cambia colore o taglia
+Fin qui abbiamo parlato con il cliente. Adesso tocca ascoltarlo: gli eventi servono a raccontare a Dynamic Yield che cosa succede sulla pagina.
 
-Chi passa dal blu al nero ti sta dicendo cosa preferisce. L'evento si chiama [Change Attribute](https://dy.dev/docs/change-attribute), e il prodotto viene ricavato dal contesto della pagina.
+### 7. Ha cambiato colore
+
+Se una persona passa dal blu al nero ti sta dicendo una cosa sui suoi gusti, ed è un peccato perderla. L'evento si chiama [Change Attribute](https://dy.dev/docs/change-attribute).
 
 ```js
 document.addEventListener('change', function (e) {
@@ -163,11 +162,11 @@ document.addEventListener('change', function (e) {
 });
 ```
 
-Tipo e valore devono corrispondere a quelli del feed. Se nel feed il colore è `Blu notte`, inviare `blu-notte` non serve.
+Anche qui i nomi devono combaciare con il feed: se lì il colore è `Blu notte`, scrivere `blu-notte` non va bene.
 
-### 8. L'aggiunta al carrello, con il valore corretto
+### 8. Ha aggiunto al carrello
 
-È l'evento su cui si misurano quasi tutti i test, ed è facile sbagliarlo.
+È l'evento più importante di tutti, perché di solito è quello che decide quale versione di un test ha vinto. È anche quello che si sbaglia più facilmente.
 
 ```js
 function inviaAggiuntaCarrello(sku, prezzo, quantita, carrello) {
@@ -191,15 +190,15 @@ inviaAggiuntaCarrello('MAGLIA-BLU-M', 19.9, 2, [
 ]);
 ```
 
+Il pasticcio nasce quasi sempre dal campo `value`. Viene spontaneo metterci il totale del carrello, invece [va messo solo quello che è stato appena aggiunto](https://dy.dev/docs/add-to-cart). Se nel carrello c'è un cappello da 15 € e aggiungo due magliette da 19,90 €, il numero giusto è 39,80.
+
 ![Esempio di evento Add to Cart in Dynamic Yield: il campo value è 39,80 euro, cioè solo gli articoli appena aggiunti, e non 54,80 euro che è il totale del carrello](/images/uploads/evento-add-to-cart-value-dynamic-yield.webp)
 
-**L'errore che falsa i report:** `value` è il valore [dei soli articoli appena aggiunti](https://dy.dev/docs/add-to-cart), non il totale del carrello. Due magliette da 19,90 € fanno 39,80 €, anche se nel carrello c'è già un cappello da 15 €.
+Prima di aggiungerlo controlla che il sito non lo invii già, o ti ritrovi con tutto contato due volte. Come si controlla lo vediamo tra poco, al punto 10.
 
-Se il tuo sito invia già questo evento, non aggiungerlo una seconda volta: conteresti tutto due volte.
+### 9. Ha aperto la guida alle taglie
 
-### 9. Chi apre la guida alle taglie
-
-Non esiste un evento standard per questo, quindi se ne crea uno [personalizzato](https://dy.dev/docs/custom-events). Chi apre la guida è interessato ma indeciso: un gruppo prezioso a cui mostrare, per esempio, il cambio taglia gratuito.
+Chi apre la guida alle taglie quella maglietta la vuole, ha solo paura di sbagliare. È la persona perfetta a cui dire che il cambio taglia è gratuito. Un evento già pronto per questo non c'è, quindi [ce ne facciamo uno](https://dy.dev/docs/custom-events).
 
 ```js
 if (!window.guidaTaglieAttiva) {
@@ -214,13 +213,13 @@ if (!window.guidaTaglieAttiva) {
 }
 ```
 
-Il controllo iniziale evita di attivare due volte l'ascolto se la campagna riparte. E **non inserire mai email, nomi o telefoni** nelle proprietà di un evento.
+Una sola raccomandazione: dentro gli eventi non mettere mai email, nomi o numeri di telefono.
 
-## Debug: capire perché la campagna non si vede
+## Perché la campagna non si vede
 
-### 10. I controlli da fare in console
+### 10. Le tre cose da controllare
 
-Apri gli strumenti per sviluppatori sulla pagina prodotto e incolla una riga alla volta.
+Prima o poi capita a tutti. La campagna è accesa, tu guardi la pagina e non c'è niente. Apri gli strumenti per sviluppatori del browser, vai su «Console» e incolla queste righe una alla volta.
 
 ```js
 // 1. Il contesto è giusto?
@@ -235,40 +234,38 @@ DY.API('sub', { on: 'dy-event', callback: function (event, nome, proprieta) {
 } });
 ```
 
-Se nella seconda risposta trovi `do_nothing_action`, sei nel **gruppo di controllo**: la campagna funziona, sei tu che non devi vederla. Per ottenere un'altra assegnazione apri una finestra in incognito.
+La prima ti dice se Dynamic Yield ha capito che prodotto stai guardando. La seconda ti mostra quali campagne hai ricevuto. La terza scrive ogni evento nel momento in cui parte, così aggiungi una maglietta al carrello e vedi subito se il valore è corretto.
 
-In più, puoi aggiungere all'indirizzo della pagina `?dy_debugger=` seguito dall'ID della campagna per aprire il debugger.
+Se nella seconda trovi la scritta `do_nothing_action`, tranquillo: non è rotto niente. Sei finito nel gruppo di controllo, cioè tra quelli che la novità non devono vederla. Apri una finestra in incognito e riprova.
 
-Se invece la modifica appare solo ricaricando la pagina, il problema è probabilmente un altro: ne parlo in [Dynamic Yield su single page application](https://www.gianmarcomonaco.org/2026-12-01-dynamic-yield-su-single-page-application-perche-la-campagna-non-si-vede.html).
+Se invece la modifica compare solo quando ricarichi la pagina, la storia è diversa e l'ho raccontata qui: [Dynamic Yield su single page application](https://www.gianmarcomonaco.org/2026-12-01-dynamic-yield-su-single-page-application-perche-la-campagna-non-si-vede.html).
 
-## Da quale snippet cominciare
+## Da dove partire
 
-Se parti oggi, questo è l'ordine che ha più senso:
+Non metterli tutti e dieci domani mattina. Io comincerei dall'1 e dall'8, che sono noiosi ma reggono tutto il resto, e li controllerei con il 10. Poi sceglierei **un solo messaggio**, la spedizione gratuita o la consegna, e lo proverei con un test A/B. Se li accendi insieme e le vendite salgono, non saprai mai quale dei due ringraziare.
 
-1. **Snippet 1 e 8.** Contesto e carrello: senza dati corretti, ogni test racconta una storia sbagliata.
-2. **Snippet 10.** Controlla che i primi due funzionino davvero.
-3. **Snippet 4 o 5**, uno solo alla volta, come test A/B. Se li attivi insieme non saprai quale ha spostato le vendite.
-
-Come obiettivo scegli l'**acquisto**, non il clic, e tieni d'occhio anche il valore medio dell'ordine: il messaggio sulla spedizione può farlo salire senza cambiare il tasso di conversione. Prima di leggere i risultati lascia passare almeno due settimane intere, perché chi compra nel weekend si comporta in modo diverso da chi compra il martedì.
+Dagli almeno due settimane piene prima di tirare le somme, perché chi compra la domenica sera dal divano non si comporta come chi compra il martedì in pausa pranzo. E guarda gli acquisti, non i clic.
 
 ## Domande frequenti su Dynamic Yield e pagina prodotto
 
-### Posso usare questi snippet senza saper programmare?
+### Posso usarli se non so programmare?
 
-Per provarli in anteprima sì: devi cambiare selettori, soglie e testi. Per gli eventi 7 e 8, che vanno nel codice del sito, fatti aiutare da chi lo sviluppa.
+In gran parte sì. Cambi i nomi, le cifre e i testi, poi guardi il risultato in anteprima. Per l'1, il 7 e l'8 fatti dare una mano da chi segue il sito, perché vanno messi nel suo codice.
 
-### Gli snippet rallentano la pagina?
+### Rallentano la pagina?
 
-Sono poche righe e non caricano librerie. Quello che pesa è il numero di campagne attive insieme e quante volte aspettano un elemento, quindi spegni quelle concluse.
+Questi no, sono poche righe. A pesare sono le tante campagne lasciate accese e dimenticate, quindi ogni tanto fai pulizia.
 
-### Funzionano anche con Shopify, WooCommerce o Magento?
+### Vanno bene per Shopify o WooCommerce?
 
-La logica sì, perché lavorano sulla pagina e non sulla piattaforma. Cambiano i selettori e il modo in cui il sito ti avvisa che il prodotto è stato aggiunto al carrello.
+Sì, cambiano solo i nomi degli elementi e il modo in cui il sito ti avvisa che un prodotto è finito nel carrello.
 
 ### Serve il consenso ai cookie?
 
-Dynamic Yield personalizza in base al comportamento, quindi di norma va caricato dopo il consenso. Per questo conviene provare sempre partendo da una finestra in incognito e dal banner.
+Di norma sì, perché Dynamic Yield personalizza in base a quello che fanno le persone. Quando provi una campagna parti sempre da una finestra in incognito e dal banner, come farebbe un cliente nuovo.
+
+Se ne usi uno che qui manca, o se qualcosa non ti torna, scrivimi su [LinkedIn](https://www.linkedin.com/in/gianmarco-m-58ba71167/).
 
 ---
 
-*Articolo scritto a titolo personale. Negozio, prodotti, prezzi e selettori sono inventati. Le funzioni di Dynamic Yield sono descritte sulla base della documentazione pubblica, linkata nel testo: prova sempre il codice in anteprima prima di pubblicarlo.*
+*Articolo scritto a titolo personale. Il negozio, i prodotti e i prezzi sono inventati, mentre le funzioni di Dynamic Yield sono quelle della documentazione pubblica linkata nel testo. Prova sempre il codice in anteprima prima di pubblicarlo.*

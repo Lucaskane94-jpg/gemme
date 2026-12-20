@@ -81,7 +81,8 @@ fs.readdirSync(POSTS_DIR).forEach(file => {
   const image   = data.image || '';
   const desc    = data.description || '';
   const title   = data.title || 'Articolo';
-  const words   = String(content || '').split(/\s+/).filter(Boolean).length;
+  // il codice non conta nel tempo di lettura
+  const words   = String(content || '').replace(/```[\s\S]*?```/g, '').split(/\s+/).filter(Boolean).length;
   const readMin = Math.max(1, Math.round(words / 200));
   const imgUrl  = image ? BASE + encodeURI(image) : BASE + DEFAULT_OG;
   const size    = image ? imageSize(image) : null;
