@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+
+  <!-- Google Tag Manager -->
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});</script>
+  <!-- GTM si carica solo dopo il consenso: vedi cookie-config.js -->
+
+  <title>Claude Code ed Even Realities G2: come creare le tue app</title>
+  <meta name="description" content="Ho provato gli Even Realities G2: il vero potenziale è nello store e nell'SDK. Come funzionano le app, esempi reali e guida con Claude Code.">
+  <meta name="author" content="Gianmarco Monaco">
+  <link rel="canonical" href="https://www.gianmarcomonaco.org/2026-12-27-claude-code-even-realities-g2-app-occhiali-smart.html">
+
+  <meta property="og:title" content="Claude Code ed Even Realities G2: come creare le tue app">
+  <meta property="og:description" content="Ho provato gli Even Realities G2: il vero potenziale è nello store e nell'SDK. Come funzionano le app, esempi reali e guida con Claude Code.">
+  <meta property="og:url" content="https://www.gianmarcomonaco.org/2026-12-27-claude-code-even-realities-g2-app-occhiali-smart.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Gianmarco Monaco">
+  <meta property="og:image" content="https://www.gianmarcomonaco.org/images/uploads/claude-code-even-g2-copertina.webp">
+  <meta name="twitter:image" content="https://www.gianmarcomonaco.org/images/uploads/claude-code-even-g2-copertina.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-27">
+  <meta property="article:modified_time" content="2026-12-27">
+  <meta property="og:locale" content="it_IT">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.gianmarcomonaco.org/2026-12-27-claude-code-even-realities-g2-app-occhiali-smart.html#article","headline":"Claude Code ed Even Realities G2: come creare le tue app","description":"Ho provato gli Even Realities G2: il vero potenziale è nello store e nell'SDK. Come funzionano le app, esempi reali e guida con Claude Code.","image":{"@type":"ImageObject","url":"https://www.gianmarcomonaco.org/images/uploads/claude-code-even-g2-copertina.webp","width":1200,"height":630},"datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"it-IT","wordCount":1712,"keywords":"Intelligenza artificiale, vibe coding","mainEntityOfPage":"https://www.gianmarcomonaco.org/2026-12-27-claude-code-even-realities-g2-app-occhiali-smart.html","author":{"@type":"Person","@id":"https://www.gianmarcomonaco.org/#person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/","sameAs":["https://www.linkedin.com/in/gianmarco-m-58ba71167/"]},"publisher":{"@type":"Person","@id":"https://www.gianmarcomonaco.org/#person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/","sameAs":["https://www.linkedin.com/in/gianmarco-m-58ba71167/"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.gianmarcomonaco.org/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.gianmarcomonaco.org/blog.html"},{"@type":"ListItem","position":3,"name":"Claude Code ed Even Realities G2: come creare le tue app"}]}]}</script>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Code ed Even Realities G2: come creare le tue app">
+  <meta name="twitter:description" content="Ho provato gli Even Realities G2: il vero potenziale è nello store e nell'SDK. Come funzionano le app, esempi reali e guida con Claude Code.">
+
+  <!-- Cookie Consent -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.0.1/dist/cookieconsent.css">
+  <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.0.1/dist/cookieconsent.umd.js"></script>
+  <script defer src="cookie-config.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .article { max-width: 720px; margin: 0 auto; }
+    .article-hero { padding: clamp(48px, 8vw, 88px) 0 clamp(24px, 4vw, 40px); text-align: center; }
+    .article-hero .card-tag { display: inline-block; margin-bottom: 18px; }
+    .article-hero h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; }
+    .article-hero .lead { margin: 22px auto 0; font-size: clamp(19px, 2.6vw, 24px); color: var(--muted); line-height: 1.45; max-width: 600px; }
+    .article-meta { margin-top: 20px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
+
+    .post-hero-img { width: 100%; height: auto; max-height: 460px; object-fit: cover; border-radius: var(--radius); margin: 8px 0 40px; }
+
+    .post-content h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 700; letter-spacing: -0.02em; margin: 48px 0 16px; line-height: 1.12; }
+    .post-content h3 { font-size: clamp(21px, 3vw, 26px); font-weight: 600; letter-spacing: -0.02em; margin: 36px 0 12px; }
+    .post-content p { font-size: 20px; line-height: 1.7; color: var(--text); margin-bottom: 24px; }
+    .post-content img { width: 100%; height: auto; border-radius: var(--radius-sm); margin: 32px 0; }
+    .post-content ul, .post-content ol { margin: 0 0 24px; padding-left: 26px; font-size: 19px; line-height: 1.7; color: var(--text); }
+    .post-content li { margin-bottom: 8px; }
+    .post-content strong { font-weight: 600; }
+    .post-content em { color: var(--muted); }
+    .post-content blockquote { border-left: 3px solid var(--accent); padding: 6px 0 6px 22px; margin: 32px 0; font-size: 22px; line-height: 1.5; color: var(--muted); }
+    .post-content a { color: var(--accent); text-decoration: none; }
+    .post-content a:hover { text-decoration: underline; }
+    .post-content code { font-family: var(--font-mono); font-size: 15px; background: var(--card2); padding: 2px 7px; border-radius: 6px; }
+    .post-content pre { background: var(--card2); border-radius: var(--radius-sm); padding: 20px; overflow-x: auto; margin-bottom: 24px; }
+    .post-content pre code { background: none; padding: 0; font-size: 14px; }
+    .code-box { position: relative; }
+    .code-box .copy { position: absolute; top: 8px; right: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: 600 13px/1 var(--font); padding: 9px 12px; border-radius: 10px; cursor: pointer; }
+    .code-box .copy:hover { border-color: var(--accent); color: var(--accent); }
+    .code-box pre { padding-top: 50px; }
+    .code-box.closed pre { max-height: 230px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+    .code-box .more { display: block; margin: -12px 0 24px; border: 0; background: none; color: var(--accent); font: 600 15px/1 var(--font); padding: 12px 0; cursor: pointer; }
+    .toc { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-sm); padding: 16px 20px; margin: 32px 0; }
+    .toc summary { font-weight: 600; font-size: 18px; cursor: pointer; }
+    .post-content .toc ul { list-style: none; padding: 12px 0 0; margin: 0; font-size: 17px; line-height: 1.4; }
+    .post-content .toc li { margin: 0; } .toc li a { display: block; padding: 7px 0; } .toc .toc-3 { padding-left: 16px; }
+    .post-content hr { border: none; border-top: 1px solid var(--line); margin: 48px 0; }
+
+    .post-cta {
+      max-width: 720px; margin: 64px auto 0;
+      background: var(--card); border: 1px solid var(--line-soft);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 32px; display: flex; flex-direction: column; gap: 18px;
+      align-items: flex-start;
+    }
+    .post-cta h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 6px 0 4px; }
+    .post-cta p { color: var(--muted); font-size: 16px; margin: 0; }
+    .post-cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    @media(min-width:640px){ .post-cta { flex-direction: row; justify-content: space-between; align-items: center; } }
+
+    /* Barra di lettura */
+    .read-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 200; background: linear-gradient(90deg,#0071e3,#5e3bef,#9b5cff); transition: width .1s linear; }
+
+    /* Chiedi all'AI di questo articolo */
+    .post-ai { max-width: 720px; margin: 56px auto 0; border-radius: var(--radius); padding: 26px; background: linear-gradient(135deg, rgba(94,59,239,.07), rgba(0,113,227,.05)); border: 1px solid rgba(94,59,239,.16); }
+    .post-ai-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .post-ai-tag { flex-shrink: 0; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; background: linear-gradient(135deg,#5e3bef,#9b5cff); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 980px; }
+    .post-ai h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+    .post-ai > p { color: var(--muted); font-size: 15px; margin: 4px 0 16px; }
+    .post-ai-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .post-ai-chips button { border: 1px solid var(--line); background: var(--card); color: var(--text); font: 500 14px/1 var(--font); padding: 9px 14px; border-radius: 980px; cursor: pointer; }
+    .post-ai-chips button:hover { border-color: #5e3bef; color: #5e3bef; }
+    .post-ai-form { display: flex; gap: 8px; }
+    .post-ai-form input { flex: 1; min-width: 0; font: 16px var(--font); padding: 12px 16px; border-radius: 980px; border: 1px solid var(--line); background: var(--card); color: var(--text); outline: none; }
+    .post-ai-form input:focus { border-color: #5e3bef; }
+    .post-ai-form button { border: 0; border-radius: 980px; padding: 0 18px; background: #5e3bef; color: #fff; font: 600 15px var(--font); cursor: pointer; }
+    .post-ai-answers { display: grid; gap: 12px; margin-top: 16px; }
+    .post-ai-q { font-weight: 600; font-size: 15px; }
+    .post-ai-a { background: var(--card); border-radius: 16px; padding: 14px 16px; font-size: 16px; line-height: 1.6; }
+    .post-ai-a p { margin: 0 0 8px; } .post-ai-a p:last-child { margin: 0; } .post-ai-a ul { margin: 4px 0 8px; padding-left: 20px; }
+    .post-ai-a.wait { color: var(--muted); }
+
+  </style>
+  <link rel="icon" type="image/png" sizes="48x48" href="/images/logo/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/logo/favicon-96.png">
+  <link rel="apple-touch-icon" href="/images/logo/apple-touch-icon.png">
+  <script defer src="/logo.js"></script>
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <div class="aurora" aria-hidden="true"><b class="x1"></b><b class="x2"></b><b class="x3"></b></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand" aria-label="Gianmarco Monaco, torna alla home"><span class="gm" data-spin="hover" data-cols="25" data-src="/images/logo/gm-spin-96.v1.webp"><img src="/images/logo/gm-96.v1.webp" width="42" height="42" alt=""></span><span class="gm-name">Gianmarco<br>Monaco</span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Apri il menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+      <nav id="site-nav">
+        <a href="index.html#chisono">Chi sono</a>
+        <a href="index.html#progetti">Progetti</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="blog.html" class="active">Blog</a>
+          <a class="nav-linkedin" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">&#9728;</button>
+      <a class="header-cta" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article">
+      <div class="article-hero">
+        <span class="card-tag" style="margin-right:8px">Intelligenza artificiale, vibe coding</span>
+        <h1>Claude Code ed Even Realities G2: come creare le tue app</h1>
+        <p class="lead">Ho provato gli Even Realities G2: il vero potenziale è nello store e nell'SDK. Come funzionano le app, esempi reali e guida con Claude Code.</p>
+        <div class="article-meta">27 dicembre 2026 · 9 min di lettura</div>
+      </div>
+
+      <div class="post-content">
+        <img src="/images/uploads/claude-code-even-g2-copertina.webp" alt="Illustrazione: un terminale crea un'app che appare nelle lenti di un paio di occhiali smart" class="post-hero-img" width="1200" height="630" fetchpriority="high">
+        <blockquote>
+<p><strong>In breve:</strong> ho provato gli Even Realities G2 e il vero potenziale, per me, sta nello store di app e nell&#39;SDK pubblico. Un&#39;app è una pagina web che gira sul telefono e usa le lenti come schermo. Con Claude Code e il plugin ufficiale puoi descriverla a parole e provarla in un simulatore, anche senza occhiali.</p>
+</blockquote>
+<p>Le funzioni di serie dei G2 le conosci già da qualsiasi recensione: notifiche, traduzione, navigazione, testo da leggere mentre parli. Li ho provati, e la cosa che mi è rimasta in testa è un&#39;altra. <strong>Sono uno schermo su cui chiunque può pubblicare qualcosa.</strong></p>
+<p>C&#39;è uno store di app, Even Hub, aperto agli sviluppatori esterni. C&#39;è un SDK pubblico. E c&#39;è un plugin ufficiale che insegna a Claude Code come si costruisce un&#39;app per gli occhiali. Messe insieme, queste tre cose vogliono dire che l&#39;app che ti manca puoi fartela.</p>
+<p>Se non conosci l&#39;azienda, parti dalla <a href="https://www.gianmarcomonaco.org/2026-12-27-even-realities-storia-occhiali-smart-senza-fotocamera.html">storia di Even Realities</a>. Qui andiamo sul pratico.</p>
+<h2 id="come-funziona-un-app-sugli-occhiali">Come funziona un&#39;app sugli occhiali</h2>
+<p>I G2 sono uno schermo. Secondo la <a href="https://hub.evenrealities.com/docs/get-started/overview">documentazione ufficiale</a>, un&#39;app è una normale applicazione web che gira <strong>sul telefono</strong>, dentro l&#39;app Even Realities. Gli occhiali mostrano il risultato e raccolgono i gesti.</p>
+<p><img src="/images/uploads/app-even-g2-come-funziona.webp" width="800" height="890" loading="lazy" decoding="async" alt="Come funziona un&#39;app per Even G2: gira sul telefono, l&#39;SDK fa da ponte, gli occhiali mostrano il testo e i gesti tornano all&#39;app"></p>
+<p>Hai a disposizione:</p>
+<ul>
+<li>576×288 pixel per occhio, in 16 tonalità di verde;</li>
+<li>tocco, doppio tocco e scorrimento sulle aste o sull&#39;anello R1;</li>
+<li>quattro microfoni, ma nessuna fotocamera e nessun altoparlante sugli occhiali.</li>
+</ul>
+<p>Sembra poco, ed è il motivo per cui le app migliori fanno una cosa sola.</p>
+<h2 id="quanto-e-aperto-davvero-lo-store">Quanto è aperto davvero lo store</h2>
+<p>Abbastanza da cambiare le cose, ma non senza regole. Ecco che cosa puoi fare e dove c&#39;è un controllo:</p>
+<table>
+<thead>
+<tr>
+<th>Che cosa vuoi fare</th>
+<th>Che cosa serve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Creare un&#39;app e provarla nel simulatore</td>
+<td>Un computer con Node.js</td>
+</tr>
+<tr>
+<td>Provarla sui tuoi occhiali</td>
+<td>I G2 e un account sviluppatore</td>
+</tr>
+<tr>
+<td>Farla usare a persone scelte da te</td>
+<td>Un gruppo beta</td>
+</tr>
+<tr>
+<td>Pubblicarla per tutti</td>
+<td>Una revisione da parte di Even</td>
+</tr>
+</tbody></table>
+<p>Secondo le <a href="https://hub.evenrealities.com/docs/reference/faq">FAQ ufficiali</a> ogni versione passa dalla revisione, dopo la pubblicazione non si torna a una versione precedente, e le app a pagamento non sono ancora previste: chi vende un abbonamento lo fa fuori dallo store.</p>
+<p>Il punto, per me, è la seconda riga. <strong>Per un&#39;app che serve solo a te non devi convincere nessuno.</strong> Niente mercato, niente approvazione, niente funzioni in più per accontentare tutti.</p>
+<h2 id="esempi-di-app-che-esistono-gia">Esempi di app che esistono già</h2>
+<p>A novembre 2026 <a href="https://www.hinty.eu/blog/even-hub-apps">Hinty</a>, che sviluppa a sua volta per i G2, contava più di 200 app nel catalogo. Queste mostrano bene che cosa si può fare e come:</p>
+<table>
+<thead>
+<tr>
+<th>App</th>
+<th>Che cosa fa</th>
+<th>Come funziona</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/nickustinov/weather-even-g2">Weather</a></td>
+<td>Previsioni</td>
+<td>Prende i dati da Open-Meteo e li divide in schermate da scorrere</td>
+</tr>
+<tr>
+<td>Books</td>
+<td>Lettura</td>
+<td>Oltre 70.000 classici gratuiti o i tuoi ePub, ricorda la pagina</td>
+</tr>
+<tr>
+<td>DisplayPlus Music</td>
+<td>Musica</td>
+<td>Mostra brano e testi; per i comandi serve Spotify Premium</td>
+</tr>
+<tr>
+<td>Messages</td>
+<td>WhatsApp, Signal, Telegram</td>
+<td>Passa da Beeper Desktop, acceso su un computer</td>
+</tr>
+<tr>
+<td>Shopping List</td>
+<td>Lista della spesa</td>
+<td>La scrivi sul telefono, spunti dalla lente</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dmyster145/EvenChess">EvenChess</a></td>
+<td>Scacchi</td>
+<td>Partita giocata con i gesti</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nickustinov/tesla-even-g2">tesla-even-g2</a></td>
+<td>Auto</td>
+<td>Stato e comandi della Tesla</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ArmasF31/Homekit-Integration-Even-Hub">HomeKit</a></td>
+<td>Casa</td>
+<td>Comanda i dispositivi Apple Home tramite un Mac</td>
+</tr>
+</tbody></table>
+<p>Quelle con il link hanno il codice pubblico: puoi leggerlo, imparare e partire da lì. È il modo più veloce per capire come è fatta un&#39;app per occhiali.</p>
+<p>Prima di installarne una controlla chi l&#39;ha fatta e che permessi chiede, soprattutto se usa il microfono o legge i tuoi messaggi.</p>
+<h2 id="creare-la-tua-app-con-claude-code">Creare la tua app con Claude Code</h2>
+<p>Qui la soglia d&#39;ingresso si abbassa parecchio. Even pubblica <a href="https://github.com/even-realities/everything-evenhub">everything-evenhub</a>, un plugin gratuito e aperto che insegna a Claude Code come funziona la piattaforma: schermo, gesti, simulatore, pubblicazione.</p>
+<h3 id="passo-1-installa-il-plugin">Passo 1: installa il plugin</h3>
+<p>Dentro Claude Code:</p>
+<pre><code class="language-text">/plugin marketplace add even-realities/everything-evenhub
+/plugin install everything-evenhub@everything-evenhub
+</code></pre>
+<h3 id="passo-2-descrivi-un-app-piccola">Passo 2: descrivi un&#39;app piccola</h3>
+<p>L&#39;esempio di questo articolo si chiama <strong>Scaletta</strong>: mostra un punto alla volta del tuo intervento, mentre parli. Una richiesta efficace dice che cosa succede a ogni gesto e che cosa resta fuori:</p>
+<pre><code class="language-text">/quickstart scaletta
+
+Crea un&#39;app per Even G2 che mostra un punto alla volta di una scaletta.
+Scorri giù: punto successivo. Scorri su: punto precedente.
+Doppio tocco: finestra di uscita.
+In alto mostra &quot;2/4&quot;. Nessuna rete, nessun permesso, nessun microfono.
+Alla fine esegui la build e provala nel simulatore.
+</code></pre>
+<h3 id="passo-3-il-codice">Passo 3: il codice</h3>
+<p>Il cuore dell&#39;app sta in un file, <code>src/main.ts</code>:</p>
+<pre><code class="language-ts">import {
+  waitForEvenAppBridge, TextContainerProperty,
+  TextContainerUpgrade, CreateStartUpPageContainer,
+} from &#39;@evenrealities/even_hub_sdk&#39;
+
+// I punti del tuo intervento: cambia solo queste righe
+const punti = [
+  &#39;Il problema: il cliente non trova il preventivo&#39;,
+  &#39;La prova: tre registrazioni, stesso errore&#39;,
+  &#39;La proposta: un solo pulsante, sempre visibile&#39;,
+  &#39;La richiesta: due settimane di test&#39;,
+]
+let i = 0
+const testo = () =&gt; `${i + 1}/${punti.length}\n\n${punti[i]}`
+
+const bridge = await waitForEvenAppBridge()
+
+await bridge.createStartUpPageContainer(new CreateStartUpPageContainer({
+  containerTotalNum: 1,
+  textObject: [new TextContainerProperty({
+    containerID: 1, containerName: &#39;main&#39;,
+    xPosition: 0, yPosition: 0, width: 576, height: 288,
+    borderWidth: 0, borderColor: 5, paddingLength: 12,
+    content: testo(), isEventCapture: 1,
+  })],
+}))
+
+bridge.onEvenHubEvent(async evento =&gt; {
+  const gesto = evento.textEvent?.eventType ?? evento.sysEvent?.eventType
+  if (gesto === 3) return void bridge.shutDownPageContainer(1) // doppio tocco: esci
+  if (gesto === 2 &amp;&amp; i &lt; punti.length - 1) i++                 // scorri giù: avanti
+  else if (gesto === 1 &amp;&amp; i &gt; 0) i--                           // scorri su: indietro
+  else return
+  await bridge.textContainerUpgrade(new TextContainerUpgrade({
+    containerID: 1, containerName: &#39;main&#39;, content: testo(),
+  }))
+})
+</code></pre>
+<p>Una nota utile su come si lavora con un agente. Nella prima versione di questo esempio l&#39;aggiornamento del testo era scritto in modo plausibile ma sbagliato, e la build si è fermata indicando la riga. Corretto quel punto, tutto ha funzionato. <strong>Ecco perché nella richiesta va chiesto di eseguire la build:</strong> è il controllo che trasforma «sembra giusto» in «funziona».</p>
+<h3 id="passo-4-provala-senza-occhiali">Passo 4: provala senza occhiali</h3>
+<pre><code class="language-bash">npm run dev
+npx evenhub-simulator http://localhost:5173
+</code></pre>
+<p><img src="/images/uploads/scaletta-even-g2-simulatore.webp" width="880" height="980" loading="lazy" decoding="async" alt="Quattro schermate dell&#39;app Scaletta nel simulatore Even G2: testo verde su fondo nero, un punto alla volta da 1/4 a 4/4"></p>
+<p>Queste schermate vengono dal simulatore, con SDK 0.0.16, ritagliate sulla parte con il testo. Questa app di esempio è stata provata lì, non sugli occhiali: leggibilità alla luce, gesti e batteria si giudicano solo sul dispositivo vero.</p>
+<p>Se hai i G2, il passo dopo è un codice QR da inquadrare con l&#39;app Even Realities:</p>
+<pre><code class="language-bash">npx evenhub qr --url http://IP-DEL-TUO-COMPUTER:5173
+</code></pre>
+<h3 id="passo-5-dalla-prova-allo-store">Passo 5: dalla prova allo store</h3>
+<p>Il comando <code>evenhub pack</code> crea il pacchetto da caricare. Prima passi dai tester, poi dalla revisione. La pubblicazione finale si fa dal portale per sviluppatori, non da riga di comando.</p>
+<p>Le regole da conoscere in anticipo, sempre secondo Hinty:</p>
+<ul>
+<li>l&#39;app deve funzionare anche con il telefono bloccato;</li>
+<li>il doppio tocco nella schermata principale deve proporre l&#39;uscita;</li>
+<li>il nome non supera i 20 caratteri e non contiene «Even»;</li>
+<li>nessuna chiave API dentro il pacchetto: chiunque potrebbe estrarla.</li>
+</ul>
+<h2 id="l-altra-strada-controllare-claude-code-dagli-occhiali">L&#39;altra strada: controllare Claude Code dagli occhiali</h2>
+<p>Claude Code può anche finire <em>dentro</em> le lenti. Un agente che scrive codice lavora a lungo da solo e poi si ferma a chiederti: «Posso eseguire questo comando?». Gli occhiali servono a quei pochi secondi.</p>
+<h3 id="la-terminal-mode-ufficiale">La Terminal Mode ufficiale</h3>
+<p>Even ha un programma chiamato Even Terminal. Lo installi sul computer dove lavora Claude Code, e gli occhiali ti mostrano che cosa sta facendo l&#39;agente. Le <a href="https://www.evenrealities.com/it-IT/terminal">istruzioni ufficiali</a> si riassumono così:</p>
+<pre><code class="language-bash">npm install -g @evenrealities/even-terminal@latest
+even-terminal
+</code></pre>
+<p>Poi attivi Terminal Mode nelle impostazioni dell&#39;app Even Realities e inquadri il codice QR. Tre dettagli che è facile perdersi, dalla guida della versione 0.20.2:</p>
+<ul>
+<li>Serve Node.js 22.19 o successivo.</li>
+<li>L&#39;agente predefinito è Codex. Per passare a Claude esegui <code>even-terminal config provider claude</code> e riavvia.</li>
+<li>Telefono e computer devono stare sulla stessa rete. Altrimenti si usa <code>even-terminal --cloud</code>.</li>
+</ul>
+<p>Even mostra l&#39;approvazione delle azioni semplici con un tocco dell&#39;anello, e la dettatura tenendo premuto. L&#39;R1 costa 269 euro a parte: prima di comprare gli occhiali per questo uso, verifica che cosa puoi fare senza.</p>
+<h3 id="le-alternative-della-comunita">Le alternative della comunità</h3>
+<table>
+<thead>
+<tr>
+<th>Progetto</th>
+<th>Che cosa fa</th>
+<th>Da sapere</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/sousyllc/glancecode">GlanceCode</a></td>
+<td>Segue sessioni di Claude Code, Codex e Gemini CLI</td>
+<td>Richiede tmux e Tailscale; voce trascritta in locale</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sam-siavoshian/claude-code-g2">claude-code-g2</a></td>
+<td>Comanda Claude Code a voce</td>
+<td>Solo macOS; salta le richieste di permesso</td>
+</tr>
+<tr>
+<td><a href="https://github.com/pawaca/even-better">even-better</a></td>
+<td>Replica sugli occhiali una sessione già aperta</td>
+<td>Richiede un terminale compatibile (herdr o cmux)</td>
+</tr>
+</tbody></table>
+<p>Sono progetti indipendenti e in evoluzione: leggi il codice e le istruzioni prima di installarli.</p>
+<h3 id="il-rischio-di-cui-si-parla-poco">Il rischio di cui si parla poco</h3>
+<p><strong>Approvare un comando da una lente è comodo proprio perché è facile. Ed è questo il problema.</strong> Su dieci righe di testo un comando lungo arriva riassunto, e al ventesimo tocco smetti di leggere.</p>
+<p>Il caso più delicato è claude-code-g2. Il suo stesso autore avverte che Claude lavora con le richieste di permesso disattivate, e che chi ottiene il codice di accesso può eseguire comandi sul tuo Mac.</p>
+<p>Regole di buon senso:</p>
+<ol>
+<li>Dagli occhiali approva solo letture, test e azioni reversibili.</li>
+<li>Pubblicazioni, cancellazioni e invii aspettano lo schermo grande.</li>
+<li>Lavora su una copia o su un ramo separato del progetto.</li>
+<li>Non esporre il computer su internet se non sai esattamente come è protetto.</li>
+</ol>
+<h2 id="ne-vale-la-pena">Ne vale la pena?</h2>
+<p><strong>Per creare app, sì.</strong> Per iniziare costa solo tempo e un piano Claude, perché SDK e simulatore si scaricano gratis. E un display minuscolo è un&#39;ottima scuola di progettazione: quando hai dieci righe, devi decidere che cosa conta davvero.</p>
+<p><strong>Per comprare gli occhiali solo per controllare Claude Code, quasi mai.</strong> Ha senso se lo usi ogni giorno e lasci lavorare gli agenti a lungo. Altrimenti il telefono basta.</p>
+<p>È lo stesso spirito di cui scrivevo a proposito di <a href="https://www.gianmarcomonaco.org/2026-04-21-vibe-coding-perche-creare-app-da-soli-e-un-atto-di-resistenza-digitale-e-di-privacy.html">vibe coding</a>: lo strumento giusto, a volte, è quello che ti costruisci da solo.</p>
+<h2 id="domande-frequenti">Domande frequenti</h2>
+<h3 id="si-puo-usare-claude-code-sugli-even-realities-g2">Si può usare Claude Code sugli Even Realities G2?</h3>
+<p>Sì, ma Claude Code continua a girare su un computer. Gli occhiali mostrano lo stato della sessione e inviano approvazioni e istruzioni vocali.</p>
+<h3 id="serve-saper-programmare-per-creare-un-app-per-i-g2">Serve saper programmare per creare un&#39;app per i G2?</h3>
+<p>Per un&#39;app semplice puoi descriverla a Claude Code con il plugin ufficiale. Conoscere le basi delle app web aiuta a capire gli errori e a correggerli.</p>
+<h3 id="servono-gli-occhiali-per-sviluppare">Servono gli occhiali per sviluppare?</h3>
+<p>No, per iniziare basta il simulatore. Per pubblicare qualcosa di affidabile una prova sul dispositivo vero è indispensabile.</p>
+<h3 id="le-app-di-even-hub-sono-gratis">Le app di Even Hub sono gratis?</h3>
+<p>Molte sì. Alcune richiedono un abbonamento esterno o un altro servizio già attivo.</p>
+<h3 id="funziona-anche-con-i-vecchi-even-g1">Funziona anche con i vecchi Even G1?</h3>
+<p>Questa guida riguarda solo i G2: strumenti e documentazione citati sono pensati per quel modello.</p>
+<h2 id="in-conclusione">In conclusione</h2>
+<p>Un paio di occhiali con le funzioni decise dal produttore è un gadget. Un paio di occhiali per cui chiunque può scrivere un&#39;app è una piattaforma. La differenza la faranno le idee piccole e personali, quelle che nessuna azienda metterebbe mai in un listino.</p>
+<p>Tu quale app vorresti vedere nella lente? Scrivimelo su <a href="https://www.linkedin.com/in/gianmarco-m-58ba71167/">LinkedIn</a>, oppure continua con gli altri articoli <a href="https://www.gianmarcomonaco.org/blog.html">sul blog</a>.</p>
+<hr>
+<p><em>Articolo scritto a titolo personale, senza link di affiliazione. Copertina e schema sono illustrazioni originali; le schermate dell&#39;app vengono dal simulatore ufficiale. Comandi, versioni e prezzi sono verificati al 27 dicembre 2026 e possono cambiare in fretta.</em></p>
+
+      </div>
+
+      <section class="post-ai" aria-label="Chiedi all'AI di questo articolo">
+        <div class="post-ai-head"><span class="post-ai-tag">&#10022; AI</span><h3>Chiedi all&rsquo;AI di questo articolo</h3></div>
+        <p>Un riassunto veloce o una domanda sul tema: risponde in base all&rsquo;articolo.</p>
+        <div class="post-ai-chips">
+          <button type="button" data-q="Riassumi l'articolo in 3 punti">Riassumilo in 3 punti</button>
+          <button type="button" data-q="Qual è la tesi principale dell'articolo?">Qual è la tesi?</button>
+          <button type="button" data-q="Spiegamelo in parole semplici, come a un amico">Spiegamelo semplice</button>
+        </div>
+        <form class="post-ai-form" autocomplete="off">
+          <input type="text" maxlength="400" placeholder="Fai una domanda sull'articolo..." aria-label="Domanda sull'articolo">
+          <button type="submit">Chiedi</button>
+        </form>
+        <div class="post-ai-answers" aria-live="polite"></div>
+      </section>
+
+      <div class="post-cta">
+        <div>
+          <span class="card-tag">Continue exploring</span>
+          <h3>Altri articoli</h3>
+          <p>Esplora altri contenuti o seguimi su LinkedIn.</p>
+        </div>
+        <div class="post-cta-actions">
+          <a class="btn btn-primary" href="blog.html">Vai al blog</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="container footer">
+    <div class="footer-badge"><span>&#10022;</span>No WordPress. No Webflow. Just code.</div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="cookie-policy.html">Cookie Policy</a>
+    </div>
+    <div>&#169; 2026 Gianmarco Monaco</div>
+  </footer>
+
+  <script>
+    (function(){
+      var root=document.documentElement, btn=document.getElementById('theme-toggle');
+      function cur(){ return root.getAttribute('data-theme') || 'light'; }
+      function icon(){ btn.innerHTML = cur()==='dark' ? '&#9728;' : '&#9790;'; }
+      icon();
+      btn.addEventListener('click', function(){ var n=cur()==='dark'?'light':'dark'; root.setAttribute('data-theme',n); try{localStorage.setItem('theme',n);}catch(e){} icon(); });
+    })();
+
+    (function(){
+      var t=document.getElementById('nav-toggle'), n=document.getElementById('site-nav');
+      if(!t||!n) return;
+      t.addEventListener('click', function(){ var o=n.classList.toggle('open'); t.classList.toggle('open',o); t.setAttribute('aria-expanded',o); });
+      n.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ n.classList.remove('open'); t.classList.remove('open'); t.setAttribute('aria-expanded','false'); }); });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      if (!navigator.clipboard) return;
+      document.querySelectorAll('.post-content pre').forEach(function(pre){
+        var box = document.createElement('div'), b = document.createElement('button');
+        box.className = 'code-box'; b.className = 'copy'; b.type = 'button'; b.textContent = 'Copia'; b.setAttribute('aria-live', 'polite');
+        pre.parentNode.insertBefore(box, pre); box.appendChild(pre); box.appendChild(b);
+        if (pre.scrollHeight > 320) {
+          var m = document.createElement('button'); m.className = 'more'; m.type = 'button'; box.classList.add('closed'); box.appendChild(m);
+          var set = function(){ var c = box.classList.contains('closed'); m.textContent = c ? 'Mostra tutto il codice' : 'Riduci'; m.setAttribute('aria-expanded', String(!c)); };
+          m.addEventListener('click', function(){ box.classList.toggle('closed'); set(); }); set();
+        }
+        b.addEventListener('click', function(){
+          navigator.clipboard.writeText(pre.textContent.trim()).then(function(){ b.textContent = 'Copiato'; }, function(){ b.textContent = 'Non riuscito'; })
+            .then(function(){ setTimeout(function(){ b.textContent = 'Copia'; }, 1800); });
+        });
+      });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      var bar = document.querySelector('.read-progress'), art = document.querySelector('.post-content');
+      if (!bar || !art) return;
+      function upd(){ var r = art.getBoundingClientRect(), total = art.offsetHeight - innerHeight * 0.6; var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0; bar.style.width = (p * 100) + '%'; }
+      upd(); addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
+    })();
+
+    (function(){
+      var box = document.querySelector('.post-ai'); if (!box) return;
+      var form = box.querySelector('form'), input = form.querySelector('input'), out = box.querySelector('.post-ai-answers');
+      var title = (document.querySelector('.article-hero h1') || {}).textContent || document.title;
+      var text = ((document.querySelector('.post-content') || {}).innerText || '').slice(0, 9000);
+      var busy = false;
+      function esc(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+      function fmt(t){
+        var h = esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>'), lines = h.split('\n'), o = '', ul = false;
+        lines.forEach(function(l){ l = l.trim().replace(/^[*•]\s+/, '- ');
+          if (l.indexOf('- ') === 0){ if(!ul){ o += '<ul>'; ul = true; } o += '<li>' + l.slice(2) + '</li>'; }
+          else { if(ul){ o += '</ul>'; ul = false; } if (l) o += '<p>' + l + '</p>'; } });
+        if (ul) o += '</ul>'; return o;
+      }
+      function ask(q){
+        if (busy || !q) return; busy = true;
+        var qd = document.createElement('div'); qd.className = 'post-ai-q'; qd.textContent = q;
+        var ad = document.createElement('div'); ad.className = 'post-ai-a wait'; ad.textContent = 'Sto leggendo l\u2019articolo…';
+        out.appendChild(qd); out.appendChild(ad);
+        fetch('/api/ask', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ q: q, article: { title: title, text: text } }) })
+          .then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
+          .then(function(d){ ad.classList.remove('wait'); ad.innerHTML = fmt(d.reply || ''); })
+          .catch(function(s){ ad.classList.remove('wait'); ad.textContent = s === 429 ? 'Hai fatto molte domande: riprova tra un po\u2019.' : 'L\u2019AI ora non è disponibile. Riprova più tardi.'; })
+          .finally(function(){ busy = false; });
+      }
+      box.querySelectorAll('.post-ai-chips button').forEach(function(b){ b.addEventListener('click', function(){ ask(b.getAttribute('data-q')); }); });
+      form.addEventListener('submit', function(e){ e.preventDefault(); var q = input.value.trim(); input.value = ''; ask(q); });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      var bar = document.querySelector('.topbar');
+      if (!bar) return;
+      function onScroll(){
+        bar.classList.toggle('shrunk', window.scrollY > 60);
+        document.body.classList.toggle('past-hero', window.scrollY > 240);
+      }
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+</body>
+</html>
