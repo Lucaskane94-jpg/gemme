@@ -655,7 +655,6 @@ section { padding: clamp(72px, 10vw, 112px) 0 0; }
   transition: filter .15s;
 }
 .footer-msg a:hover { filter: brightness(1.1); text-decoration: underline; }
-.footer-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); }
 .footer-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; justify-content: center; }
 
 /* ── POST (blog) ── */
