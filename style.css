@@ -603,6 +603,28 @@ section { padding: clamp(72px, 10vw, 112px) 0 0; }
 .ph-msg.u { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
 .ph-msg.a { align-self: flex-start; background: light-dark(#e9e9eb, #2c2c2e); color: var(--text); border-bottom-left-radius: 4px; }
 
+/* ── NEWSLETTER ── */
+.nl-box { max-width: 720px; margin: clamp(72px, 10vw, 112px) auto 0; padding: clamp(28px, 5vw, 48px) clamp(20px, 5vw, 48px); text-align: center; background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius); box-shadow: var(--shadow); }
+.article .nl-box { margin-top: 56px; }
+.nl-box .eyebrow { margin-bottom: 12px; }
+.nl-box h2 { font-size: clamp(26px, 4vw, 36px); line-height: 1.12; }
+.nl-box p { margin: 12px auto 0; max-width: 480px; color: var(--muted); font-size: 17px; }
+.nl-form { display: flex; flex-wrap: wrap; gap: 10px; max-width: 480px; margin: 24px auto 0; }
+.nl-form[hidden] { display: none; }
+.nl-form input[type="email"] { flex: 1; font: 16px var(--font); padding: 13px 20px; border-radius: 980px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+.nl-form input[type="email"]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.nl-form button:disabled { opacity: 0.6; cursor: default; }
+.nl-ok { flex-basis: 100%; display: flex; gap: 10px; align-items: flex-start; justify-content: center; text-align: left; margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--muted); cursor: pointer; }
+.nl-ok input { flex: none; width: 18px; height: 18px; margin-top: 1px; accent-color: var(--accent); }
+.nl-ok a { color: var(--accent); }
+.nl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.nl-box .nl-msg { font-size: 16px; font-weight: 500; }
+.nl-box .nl-msg:empty { display: none; }
+.nl-box .nl-msg.ok { color: var(--green); }
+.nl-box .nl-msg.err { color: var(--orange); }
+.nl-box .nl-note { font-size: 13px; margin-top: 16px; }
+@media (max-width: 520px) { .nl-form { flex-direction: column; } }
+
 /* ── FOOTER ── */
 .footer {
   margin-top: clamp(64px, 10vw, 120px);
