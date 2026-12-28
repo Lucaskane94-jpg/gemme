@@ -22,6 +22,11 @@
             say('Quasi fatto: apri l’email che ti ho mandato e conferma l’iscrizione. Se non la vedi, guarda nello spam.', true);
             window.dataLayer = window.dataLayer || [];
             window.dataLayer.push({ event: 'newsletter_signup', newsletter_page: location.pathname });
+            // Evento GA4: parte solo se l'utente ha accettato i cookie analitici (GTM caricato).
+            // Non creare un tag GA4 in GTM per lo stesso evento, altrimenti si conta due volte.
+            if (window.__gtmLoaded && typeof window.gtag === 'function') {
+              window.gtag('event', 'newsletter_signup', { newsletter_page: location.pathname, send_to: 'G-7X5JFNT27Q' });
+            }
           } else {
             say(r && r.errors && r.errors.EMAIL ? 'Controlla l’indirizzo email e riprova.' : 'Iscrizione non riuscita. Riprova tra poco.', false);
           }
