@@ -4,6 +4,9 @@ date: 2026-04-08
 description: Cosa succede se riduci le app di Google su un telefono Android?
 category: Smartphone, tecnologia, privacy
 image: /images/uploads/AdobeStock_506074545-GOOGLE-002-960x640.jpg
+tags:
+  - privacy
+  - dispositivi
 ---
 **Vivere senza Google su Android è possibile?** Togliere Google da uno smartphone Android sembra una di quelle cose che fanno solo gli estremisti della privacy o gli sviluppatori con troppo tempo libero. Poi inizi a disattivare un’app, poi due, poi ti accorgi che metà del sistema gira intorno a servizi che non hai mai scelto davvero. Ho fatto una prova semplice: **eliminare tutto ciò che è legato a Google dal mio telefono e usarlo normalmente per una settimana.** Niente Chrome, niente Maps, niente Play Store. Solo alternative. Dopo 7 giorni il risultato è meno scontato di quanto immagini.
 

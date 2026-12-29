@@ -7,6 +7,8 @@ description: Apple potrebbe avere un vantaggio decisivo nella prossima fase
   davvero preoccuparsi?
 category: Intelligenza artificiale
 image: /images/uploads/Tim-Cook.jpg
+tags:
+  - intelligenza-artificiale
 ---
 > **Riassunto**: La tesi è semplice: mentre il mercato guarda alla potenza dei modelli e ai data center pieni di GPU NVIDIA, Apple potrebbe avere costruito un vantaggio molto più importante per la prossima fase dell’AI. Memoria unificata, MLX, consumi ridotti e possibilità di eseguire modelli enormi in locale rendono i Mac una piattaforma sorprendentemente competitiva per l’inferenza privata.
 >

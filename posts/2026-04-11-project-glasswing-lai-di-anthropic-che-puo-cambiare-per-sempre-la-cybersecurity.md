@@ -8,6 +8,8 @@ description: Project Glasswing di Anthropic introduce Claude Mythos, un’AI
   cybersecurity globale.
 category: Intelligenza Artificiale
 image: /images/uploads/images (3).jpeg
+tags:
+  - intelligenza-artificiale
 ---
 Anthropic ha appena acceso uno dei dibattiti più importanti del 2026 con il lancio di **[Project Glasswing](https://www.npr.org/2026/04/11/nx-s1-5778508/anthropic-project-glasswing-ai-cybersecurity-mythos-preview)**, un’iniziativa che ruota attorno a Claude Mythos Preview, un modello di intelligenza artificiale così potente da non essere stato rilasciato pubblicamente. Il motivo è semplice: questa AI è in grado non solo di trovare vulnerabilità nei software, ma anche di sfruttarle in modo autonomo.
 

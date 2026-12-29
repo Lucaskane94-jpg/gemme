@@ -5,6 +5,10 @@ description: "Ho provato gli Even Realities G2. La storia dell'azienda, dall'ex 
 category: Tecnologia e dispositivi
 image: /images/uploads/even-realities-storia-copertina.webp
 image_alt: "Illustrazione di occhiali smart con testo verde nelle lenti"
+tags:
+  - even-realities
+  - dispositivi
+  - privacy
 ---
 > **In breve:** Even Realities è un'azienda di Shenzhen fondata nel 2023 da Will Wang, ex ingegnere Apple. Fa occhiali con un piccolo display nelle lenti e senza fotocamera. In tre anni è passata dal primo modello, il G1, a una valutazione di un miliardo di dollari. In Italia il G2 parte da 699 euro. Li ho provati, e per me il vero potenziale non è negli occhiali: è nello store di app e nell'SDK aperto a chiunque.
 
@@ -82,6 +86,8 @@ Qualche esempio di quello che esiste già:
 - **[even-transit](https://github.com/langerhans/even-transit)**: informazioni sui mezzi pubblici.
 
 Nessuna di queste è firmata da Even. Sono persone che avevano un'esigenza e se la sono risolta.
+
+Le mie preferite le ho raccolte nella guida alle [migliori app per i G2](https://www.gianmarcomonaco.org/2026-12-29-even-realities-g2-migliori-app-even-hub.html). Se li hai appena comprati, parti dalla [configurazione](https://www.gianmarcomonaco.org/2026-12-29-even-realities-g2-configurazione-guida.html).
 
 «Aperto» non vuol dire senza regole: per pubblicare nello store serve un account sviluppatore e ogni versione [passa da una revisione](https://hub.evenrealities.com/docs/reference/faq). Ma per farti un'app tua e provarla non devi chiedere il permesso a nessuno. Come si fa, passo per passo, l'ho scritto nella guida a [Claude Code sugli Even G2](https://www.gianmarcomonaco.org/2026-12-27-claude-code-even-realities-g2-app-occhiali-smart.html).
 

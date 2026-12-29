@@ -5,6 +5,9 @@ description: Da Pechino a Shanghai passando per Pingyao, viaggio in una Cina che
   unisce tradizione, intelligenza artificiale e ambizione tecnologica.
 category: Cina, Viaggi, Tecnologia
 image: /images/uploads/Screenshot_2026-06-29-17-37-24-29_965bbf4d18d205f782c6b8409c5773a4-1.jpg
+tags:
+  - cina
+  - cultura
 ---
 Quando sono arrivato in Cina, la prima impressione che ho avuto è stata quella di non trovarmi in un **Paese del pianeta Terra.** Forse perché la percezione che avevo, sia delle cose che delle persone, era infinitamente diversa rispetto a qualsiasi posto io abbia mai visitato in passato. La prima cosa che noti, da occidentale, è il **dimenticarsi completamente dello spazio in cui ti trovi**, questo perché il sistema di sicurezza messo in piedi riesce a farti sentire sicuro ovunque, a qualsiasi ora del giorno.
 

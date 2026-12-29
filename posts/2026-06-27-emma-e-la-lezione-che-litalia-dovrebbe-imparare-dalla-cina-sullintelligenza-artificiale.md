@@ -9,6 +9,9 @@ description: Emma è stata presentata come la risposta italiana all'intelligenza
   giganti del settore.
 category: Intelligenza Artificiale, Cina, Emma5
 image: /images/uploads/EMMA_Ok5-2-1.jpg
+tags:
+  - intelligenza-artificiale
+  - cina
 ---
 Negli ultimi giorni si è parlato molto di **Emma, il nuovo modello di intelligenza artificiale presentato come una risposta italiana alla supremazia americana nel settore.** Titoli entusiastici, celebrazioni patriottiche, interviste e rilanci sui social hanno dipinto l'arrivo di Emma come un momento storico per l'innovazione nazionale. Peccato che, al di là della narrativa, poi alla prova dei fatti emergano alcuni **limiti che rendono difficile considerarlo un vero concorrente dei principali modelli internazionali.** Un modello a tratti quasi comico, capace di consigliare di bere vodka per stare in salute e altre cose totalmente senza senso. Più che **Emma5 il modello avrebbe dovuto chiamarsi Boldi5, molto più vicino a qualcosa di comico e fantozziano** piuttosto che ad un progetto innovativo. Il problema non è che Emma sia italiana. Anzi, avere iniziative europee nel campo dell'intelligenza artificiale è fondamentale. **Il problema è la tendenza tutta europea, e in particolare italiana, a confondere la comunicazione e l'hype con il progresso tecnologico.** 
 

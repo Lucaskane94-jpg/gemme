@@ -9,6 +9,10 @@ description: DeepSeek DSpark è un framework open source che accelera fino
   aumenta la velocità delle risposte AI.
 category: Deepseek, intelligenza artificiale
 image: /images/uploads/Untitled_1.jpg
+tags:
+  - intelligenza-artificiale
+  - open-source
+  - cina
 ---
 > **RIASSUNTO:** DeepSeek DSpark è un framework open source progettato per rendere più veloce ed economica l’inferenza dei modelli di intelligenza artificiale. Grazie allo speculative decoding, promette incrementi di velocità fino all’85% senza modificare i modelli, effettuare un nuovo addestramento o acquistare hardware aggiuntivo. Un approccio che potrebbe spostare la competizione nel settore AI dalla potenza bruta all’efficienza del software. 
 

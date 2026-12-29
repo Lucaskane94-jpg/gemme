@@ -4,6 +4,8 @@ date: 2026-12-20
 description: "Come guadagnare con l'AI partendo dai primi principi: 5 regole dal metodo di Elon Musk, un esempio con i numeri e un piano pratico di 7 giorni."
 category: Intelligenza artificiale
 image: /images/uploads/guadagnare-con-ai-metodo-elon-musk.jpg
+tags:
+  - intelligenza-artificiale
 ---
 > **In breve:** per guadagnare con l'AI non serve l'ultimo modello. Serve trovare un lavoro che costa ancora come quando si faceva a mano, togliere i passaggi inutili, automatizzare quello che resta e far pagare il risultato. Elon Musk non ha mai pubblicato un piano per fare soldi con l'AI, ma il suo modo di ragionare porta a cinque regole che si possono usare subito.
 

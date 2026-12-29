@@ -24,6 +24,31 @@ content:
       - name: category
         label: Categoria
         type: string
+      - name: tags
+        label: Argomenti (da 1 a 3)
+        type: select
+        required: false
+        options:
+          multiple: true
+          values:
+            - value: even-realities
+              label: Even Realities
+            - value: intelligenza-artificiale
+              label: Intelligenza artificiale
+            - value: vibe-coding
+              label: Vibe coding
+            - value: dispositivi
+              label: Dispositivi
+            - value: marketing
+              label: Marketing ed ecommerce
+            - value: privacy
+              label: Privacy
+            - value: cina
+              label: Cina
+            - value: open-source
+              label: Open source
+            - value: cultura
+              label: Società e cultura
       - name: image
         label: Immagine copertina
         type: image

@@ -10,6 +10,8 @@ description: Il Nothing Phone 4a Pro segna un ritorno a una tecnologia più
   reale in un mercato sempre più uniforme
 category: Smartphone, Tecnologia, Innovazione
 image: /images/uploads/nothing-phone-4a-pro-22.jpg
+tags:
+  - dispositivi
 ---
 ## La fine della noia nel mondo smartphone
 

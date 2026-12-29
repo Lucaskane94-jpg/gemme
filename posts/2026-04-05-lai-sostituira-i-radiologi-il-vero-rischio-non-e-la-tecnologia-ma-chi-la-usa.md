@@ -5,6 +5,9 @@ description: Un’analisi diretta sull’ingresso dell’intelligenza artificial
   nella radiologia e nei sistemi sanitari.
 category: Ai, futuro
 image: /images/uploads/file_000000002c80720aacf4579ce4fa085b.png
+tags:
+  - intelligenza-artificiale
+  - cultura
 ---
 C’è una linea sottile tra visione e semplificazione,e quando si parla di intelligenza artificiale in sanità quella linea viene superata molto velocemente.**L’idea che un ospedale possa sostituire i radiologi con l’AI non è più fantascienza,è già una possibilità discussa apertamente ai livelli più alti**.  
 E questo,più che rassicurare,dovrebbe far scattare qualche allarme.

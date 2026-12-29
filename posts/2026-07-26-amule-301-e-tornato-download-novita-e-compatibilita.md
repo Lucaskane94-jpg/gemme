@@ -5,6 +5,8 @@ description: aMule 3.0.1 riporta in vita lo storico client P2P. Scopri novità,
   prestazioni, compatibilità e dove scaricarlo per Windows, macOS e Linux.
 category: Amule, peer to peer
 image: /images/uploads/file_000000009b80820a9afadfa399e8d651.png
+tags:
+  - open-source
 ---
 > RIASSUNTO: aMule 3.0.1 può essere scaricato dal nuovo sito ufficiale del progetto. Sono disponibili installer e versioni portatili per Windows 10 e Windows 11, un pacchetto universale per Mac Intel e Apple Silicon e pacchetti AppImage e Flatpak per Linux.
 >

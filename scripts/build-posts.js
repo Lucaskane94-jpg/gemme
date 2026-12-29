@@ -65,7 +65,33 @@ const enhanceImages = html => html.replace(/<img src="(\/images\/[^"]+)"/g,
 // Configure marked for clean HTML
 marked.setOptions({ breaks: true, gfm: true });
 
+// Argomenti del blog: pochi e curati. Ognuno genera una pagina argomento-<slug>.html
+const TOPICS = {
+  'even-realities': ['Even Realities', 'Guide, app e storia degli occhiali smart Even Realities G2.', 'Tutto quello che scrivo sugli occhiali smart Even Realities G2: come configurarli, quali app installare, come crearne una e chi è l\'azienda che li produce.'],
+  'intelligenza-artificiale': ['Intelligenza artificiale', 'Articoli su intelligenza artificiale: modelli, sicurezza, lavoro e usi concreti.', 'Modelli, sicurezza, lavoro, infrastrutture: che cosa cambia davvero con l\'intelligenza artificiale, raccontato senza entusiasmi automatici e senza catastrofi.'],
+  'vibe-coding': ['Vibe coding', 'Creare app con l\'aiuto dell\'AI: esempi, strumenti e limiti del vibe coding.', 'Creare app descrivendole a parole. Esempi reali, strumenti come Claude Code e i limiti da conoscere prima di fidarsi del risultato.'],
+  'dispositivi': ['Dispositivi', 'Smartphone, occhiali smart e altri dispositivi: guide e opinioni.', 'Smartphone, occhiali smart e oggetti che usiamo ogni giorno: guide pratiche e opinioni su chi li progetta.'],
+  'marketing': ['Marketing ed ecommerce', 'Personalizzazione, Dynamic Yield e CRO per siti ed ecommerce.', 'Personalizzazione, Dynamic Yield e ottimizzazione delle conversioni: soluzioni pratiche per siti ed ecommerce, con codice da adattare.'],
+  'privacy': ['Privacy', 'Privacy digitale: dati, identità e scelte pratiche per proteggersi.', 'Dati, volto, voce, abitudini: chi li raccoglie, che cosa ci guadagna e quali scelte pratiche restano a noi.'],
+  'cina': ['Cina', 'La Cina tra tecnologia, intelligenza artificiale e società.', 'Tecnologia, intelligenza artificiale e società in Cina, tra viaggi, idee e notizie che in Italia arrivano poco.'],
+  'open-source': ['Open source', 'Software open source: novità, download e perché conta.', 'Software dal codice aperto, dai grandi modelli di AI ai programmi storici che tornano.'],
+  'cultura': ['Società e cultura', 'Libri, serie TV, politica e idee per capire il presente.', 'Idee, serie TV, politica e filosofia: quello che la tecnologia da sola non spiega.'],
+};
+const topicUrl = t => `argomento-${t}.html`;
+const topicLinks = (list, cur) => list.map(t => `<a href="${topicUrl(t)}"${t === cur ? ' aria-current="page"' : ''}>${esc(TOPICS[t][0])}</a>`).join('');
+const readTags = d => (Array.isArray(d.tags) ? d.tags : d.tags ? [d.tags] : []).filter(t => TOPICS[t]);
+
 const posts = [];
+// Primo giro: serve a conoscere tutti gli articoli per i collegamenti "Leggi anche"
+const META = fs.readdirSync(POSTS_DIR).filter(f => f.endsWith('.md')).map(f => {
+  const { data } = matter(fs.readFileSync(path.join(POSTS_DIR, f), 'utf8'));
+  return { slug: f.replace('.md', ''), title: data.title || 'Articolo', image: data.image || '', time: data.date ? +new Date(data.date) : 0, tags: readTags(data) };
+});
+// Un argomento raro (Even Realities) pesa più di uno comune (AI)
+const freq = t => META.filter(m => m.tags.includes(t)).length;
+const related = (slug, tags) => META.filter(m => m.slug !== slug)
+  .map(m => ({ m, s: m.tags.filter(t => tags.includes(t)).reduce((a, t) => a + 1 / freq(t), 0) }))
+  .filter(x => x.s > 0).sort((a, b) => b.s - a.s || b.m.time - a.m.time).slice(0, 3).map(x => x.m);
 
 fs.readdirSync(POSTS_DIR).forEach(file => {
   if (!file.endsWith('.md')) return;
@@ -74,6 +100,7 @@ fs.readdirSync(POSTS_DIR).forEach(file => {
   const { data, content } = matter(raw);
   const slug     = file.replace('.md', '');
   const category = data.category || '';
+  const tags     = readTags(data);
   const html    = anchorsAndToc(enhanceImages(marked.parse(content || '')));
   const date    = data.date ? new Date(data.date).toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' }) : '';
   const dateISO = data.date ? new Date(data.date).toISOString().split('T')[0] : '';
@@ -92,7 +119,7 @@ fs.readdirSync(POSTS_DIR).forEach(file => {
     headline: title, description: desc,
     image: size ? { '@type': 'ImageObject', url: imgUrl, width: size[0], height: size[1] } : imgUrl,
     datePublished: dateISO || undefined, dateModified: modISO || undefined,
-    inLanguage: 'it-IT', wordCount: words, keywords: category || undefined,
+    inLanguage: 'it-IT', wordCount: words, keywords: tags.length ? tags.map(t => TOPICS[t][0]).join(', ') : category || undefined,
     mainEntityOfPage: `${BASE}/${slug}.html`,
     author: person, publisher: person
   };
@@ -119,6 +146,13 @@ fs.readdirSync(POSTS_DIR).forEach(file => {
     .replace(/{{READING_TIME}}/g, String(readMin))
     .replace('{{JSONLD}}', `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>`);
 
+  page = page
+    .replace('{{TAGS}}', () => tags.length ? `<div class="post-tags topics" role="navigation" aria-label="Argomenti">${topicLinks(tags)}</div>` : '')
+    .replace('{{RELATED}}', () => {
+      const r = related(slug, tags);
+      return r.length ? `<section class="related"><h2>Leggi anche</h2>${r.map(m => `<a href="${encodeURI(m.slug)}.html">${m.image ? `<img src="${esc(encodeURI(m.image))}" alt="" width="96" height="64" loading="lazy" decoding="async">` : ''}<span>${esc(m.title)}</span></a>`).join('')}</section>` : '';
+    });
+
   // Hero image block
   const imgBlock = image
     ? `<img src="${image}" alt="${esc(data.image_alt || title)}" class="post-hero-img"${sizeAttrs(image)} fetchpriority="high">`
@@ -134,7 +168,7 @@ fs.readdirSync(POSTS_DIR).forEach(file => {
   fs.writeFileSync(path.join(OUTPUT_DIR, `${slug}.html`), page);
   console.log(`✓ Generated ${slug}.html`);
 
-  posts.push({ slug, title, description: desc, date: dateISO, updated: modISO === dateISO ? undefined : modISO, image, category });
+  posts.push({ slug, title, description: desc, date: dateISO, updated: modISO === dateISO ? undefined : modISO, image, category, tags });
 });
 
 // Sort by date descending
@@ -147,15 +181,39 @@ console.log(`✓ Generated posts-index.json (${posts.length} posts)`);
 // Elenco articoli scritto direttamente in blog.html: subito visibile e leggibile da Google
 const BLOG = path.join(OUTPUT_DIR, 'blog.html');
 const fmt = d => d ? new Date(d).toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' }) : '';
-const cards = posts.map((p, i) => `        <a class="post-card" href="${encodeURI(p.slug)}.html">` +
+const cardsFor = list => list.map((p, i) => `        <a class="post-card" href="${encodeURI(p.slug)}.html">` +
   (p.image ? `<img class="post-card-img" src="${esc(encodeURI(p.image))}" alt=""${sizeAttrs(p.image)} ${i === 0 ? 'fetchpriority="high" ' : i < 3 ? '' : 'loading="lazy" '}decoding="async">` : '<div class="post-card-img-placeholder">&#10022;</div>') +
   `<div class="post-card-body"><span class="post-card-date">${fmt(p.date)}</span><h2 class="post-card-title">${esc(p.title)}</h2>` +
   (p.description ? `<div class="post-card-desc">${esc(p.description)}</div>` : '') +
   '<span class="post-card-read">Leggi &#8594;</span></div></a>').join('\n');
+const cards = cardsFor(posts);
 const blogHtml = fs.readFileSync(BLOG, 'utf8');
 const blogNew = blogHtml.replace(/(<!-- POSTS:START[^>]*-->)[\s\S]*?(\s*<!-- POSTS:END -->)/, (_, s, e) => `${s}\n      <div id="posts" class="blog-grid">\n${cards}\n      </div>${e}`);
+const used = Object.keys(TOPICS).filter(t => posts.some(p => p.tags.includes(t)));
+const withTopics = (h, cur) => h.replace(/(<!-- TOPICS:START[^>]*-->)[\s\S]*?(\s*<!-- TOPICS:END -->)/, (_, s, e) => `${s}\n      <div class="topics blog-topics" role="navigation" aria-label="Argomenti">${cur ? '<a href="blog.html">Tutti</a>' : ''}${topicLinks(used, cur)}</div>${e}`);
 if (blogNew === blogHtml && !blogHtml.includes('POSTS:START')) throw new Error('blog.html: segnaposto POSTS mancanti');
-fs.writeFileSync(BLOG, blogNew);
+fs.writeFileSync(BLOG, withTopics(blogNew));
+
+// Pagine argomento, ricavate da blog.html
+used.forEach(t => {
+  const [label, desc, intro] = TOPICS[t], list = posts.filter(p => p.tags.includes(t)), url = `${BASE}/${topicUrl(t)}`;
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'CollectionPage', name: label, description: desc, url, inLanguage: 'it-IT', mainEntity: { '@type': 'ItemList', itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${BASE}/${encodeURI(p.slug)}.html`, name: p.title })) } },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE}/` }, { '@type': 'ListItem', position: 2, name: 'Blog', item: `${BASE}/blog.html` }, { '@type': 'ListItem', position: 3, name: label }] }] };
+  const must = (h, re, v) => { if (!re.test(h)) throw new Error('blog.html: manca ' + re); return h.replace(re, () => v); };
+  let h = withTopics(blogNew, t);
+  h = must(h, /<title>[^<]*<\/title>/, `<title>${esc(seoTitle(label + ': articoli e guide'))}</title>`);
+  h = must(h, /<meta name="description"[^>]*>/, `<meta name="description" content="${esc(desc)}">`);
+  h = must(h, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}">`);
+  h = must(h, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(label)}">`);
+  h = must(h, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${esc(desc)}">`);
+  h = must(h, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}">`);
+  h = must(h, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`);
+  h = must(h, /<span class="eyebrow">[\s\S]*?<\/p>/, `<span class="eyebrow">Argomento</span>\n      <h1 style="font-size:clamp(38px,7vw,68px)">${esc(label)}</h1>\n      <p>${esc(intro)}</p>`);
+  h = must(h, /<div id="posts" class="blog-grid">[\s\S]*?(?=\s*<!-- POSTS:END -->)/, `<div id="posts" class="blog-grid">\n${cardsFor(list)}\n      </div>`);
+  fs.writeFileSync(path.join(OUTPUT_DIR, topicUrl(t)), h);
+  console.log(`✓ Generated ${topicUrl(t)} (${list.length})`);
+});
 console.log(`✓ Updated blog.html (${posts.length} cards)`);
 
 // Generate sitemap.xml automatically
@@ -164,6 +222,7 @@ const sitemapUrls = [
   { loc: `${BASE}/blog.html`, priority: '0.8' },
   { loc: `${BASE}/svelo/`, priority: '0.8' },
   { loc: `${BASE}/svelo/privacy.html`, priority: '0.3' },
+  ...used.map(t => ({ loc: `${BASE}/${topicUrl(t)}`, priority: '0.6', lastmod: posts.find(p => p.tags.includes(t)).date || undefined })),
   ...posts.map(p => ({ loc: `${BASE}/${p.slug}.html`, priority: '0.7', lastmod: p.updated || p.date }))
 ];
 

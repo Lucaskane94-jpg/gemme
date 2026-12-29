@@ -9,6 +9,10 @@ description: "Vibe coding, no-code e AI app builder: scopri perché creare app d
   riprendere il controllo dei propri dati nel web moderno."
 category: vibe coding, intelligenza artificiale, privacy
 image: /images/uploads/ChatGPT Image 21 apr 2026, 11_05_44.png
+tags:
+  - vibe-coding
+  - intelligenza-artificiale
+  - privacy
 ---
 ## Cos’è il vibe coding e perché sta esplodendo
 

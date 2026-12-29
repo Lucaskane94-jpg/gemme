@@ -5,6 +5,9 @@ description: La Cina di oggi è il sogno proibito di Nick Land, il filosofo più
   cyberpunk di sempre
 category: Nick land, accelerazionismo, Cina
 image: /images/uploads/VF_NickLand.webp
+tags:
+  - cina
+  - cultura
 ---
 C’è qualcosa di paradossale nel vedere [Nick Land](https://www.wired.it/article/nick-land-filosofo-cyberpunk/) vivere in Cina.Non tanto per la geografia,ma per quello che rappresenta.Perché se **negli anni ’90 era il teorico di un capitalismo che accelera fino al collasso**,oggi si trova immerso in un sistema che quella accelerazione la sta praticando davvero,senza più teoria,senza più metafora. La Cina,più che un paese,inizia a sembrare un prototipo.
 

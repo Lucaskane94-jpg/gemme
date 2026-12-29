@@ -7,6 +7,8 @@ description: "Una riflessione su Dark Matter, la serie Apple TV che usa il
   nella vita reale. "
 category: Serie TV. Fantascienza
 image: /images/uploads/17789713057078768442615658150429.jpg
+tags:
+  - cultura
 ---
 > **RIASSUNTO:** Dark Matter è una serie TV di fantascienza che utilizza il multiverso per esplorare rimpianti, ambizione, scelte mancate e vite alternative. Dietro la sua struttura da thriller sci-fi, la serie Apple TV racconta soprattutto il valore della famiglia, degli affetti e della normalità quotidiana, ricordandoci quanto sia facile desiderare un’altra esistenza senza accorgerci della vita che stiamo già vivendo.
 

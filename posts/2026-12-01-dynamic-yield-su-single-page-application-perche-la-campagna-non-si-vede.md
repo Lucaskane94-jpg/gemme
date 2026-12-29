@@ -10,6 +10,8 @@ category: >-
   digital marketing, Dynamic Yield, tool di personalizzazione, single page
   application
 image: /images/uploads/copertina-dynamic-yield-spa.png
+tags:
+  - marketing
 ---
 C'è una situazione che chiunque lavori con Dynamic Yield su un sito moderno ha vissuto almeno una volta. La campagna è attiva, il targeting è corretto, l'anteprima nell'editor funziona perfettamente. Poi vai in produzione, apri la pagina e non succede niente. Oppure succede la prima volta, e poi mai più.
 

@@ -7,6 +7,10 @@ description: "In Cina nasce il mercato delle facce in affitto: persone comuni
   digitali."
 category: "Intelligenza artificiale, Cina "
 image: /images/uploads/images (9)-1.jpeg
+tags:
+  - intelligenza-artificiale
+  - cina
+  - privacy
 ---
 C’è stato un tempo in cui, per apparire in una serie televisiva, bisognava presentarsi a un provino, imparare una parte, trascorrere ore sul set e, possibilmente, saper recitare.
 

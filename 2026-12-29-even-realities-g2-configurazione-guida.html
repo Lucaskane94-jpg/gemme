@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+
+  <!-- Google Tag Manager -->
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});</script>
+  <!-- GTM si carica solo dopo il consenso: vedi cookie-config.js -->
+
+  <title>Even Realities G2: configurazione e primo avvio, la guida</title>
+  <meta name="description" content="Come configurare gli Even Realities G2: attivazione, app, abbinamento, firmware, display, notifiche e gesti. Con le soluzioni se non si collegano.">
+  <meta name="author" content="Gianmarco Monaco">
+  <link rel="canonical" href="https://www.gianmarcomonaco.org/2026-12-29-even-realities-g2-configurazione-guida.html">
+
+  <meta property="og:title" content="Even Realities G2: configurazione e primo avvio, la guida">
+  <meta property="og:description" content="Come configurare gli Even Realities G2: attivazione, app, abbinamento, firmware, display, notifiche e gesti. Con le soluzioni se non si collegano.">
+  <meta property="og:url" content="https://www.gianmarcomonaco.org/2026-12-29-even-realities-g2-configurazione-guida.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Gianmarco Monaco">
+  <meta property="og:image" content="https://www.gianmarcomonaco.org/images/uploads/even-g2-configurazione-copertina.webp">
+  <meta name="twitter:image" content="https://www.gianmarcomonaco.org/images/uploads/even-g2-configurazione-copertina.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-29">
+  <meta property="article:modified_time" content="2026-12-29">
+  <meta property="og:locale" content="it_IT">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.gianmarcomonaco.org/2026-12-29-even-realities-g2-configurazione-guida.html#article","headline":"Even Realities G2: configurazione e primo avvio, la guida","description":"Come configurare gli Even Realities G2: attivazione, app, abbinamento, firmware, display, notifiche e gesti. Con le soluzioni se non si collegano.","image":{"@type":"ImageObject","url":"https://www.gianmarcomonaco.org/images/uploads/even-g2-configurazione-copertina.webp","width":1200,"height":630},"datePublished":"2026-12-29","dateModified":"2026-12-29","inLanguage":"it-IT","wordCount":1300,"keywords":"Even Realities, Dispositivi","mainEntityOfPage":"https://www.gianmarcomonaco.org/2026-12-29-even-realities-g2-configurazione-guida.html","author":{"@type":"Person","@id":"https://www.gianmarcomonaco.org/#person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/","sameAs":["https://www.linkedin.com/in/gianmarco-m-58ba71167/"]},"publisher":{"@type":"Person","@id":"https://www.gianmarcomonaco.org/#person","name":"Gianmarco Monaco","url":"https://www.gianmarcomonaco.org/","sameAs":["https://www.linkedin.com/in/gianmarco-m-58ba71167/"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.gianmarcomonaco.org/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.gianmarcomonaco.org/blog.html"},{"@type":"ListItem","position":3,"name":"Even Realities G2: configurazione e primo avvio, la guida"}]}]}</script>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Even Realities G2: configurazione e primo avvio, la guida">
+  <meta name="twitter:description" content="Come configurare gli Even Realities G2: attivazione, app, abbinamento, firmware, display, notifiche e gesti. Con le soluzioni se non si collegano.">
+
+  <!-- Cookie Consent -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.0.1/dist/cookieconsent.css">
+  <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.0.1/dist/cookieconsent.umd.js"></script>
+  <script defer src="cookie-config.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .article { max-width: 720px; margin: 0 auto; }
+    .article-hero { padding: clamp(48px, 8vw, 88px) 0 clamp(24px, 4vw, 40px); text-align: center; }
+    .article-hero .card-tag { display: inline-block; margin-bottom: 18px; }
+    .article-hero h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; }
+    .article-hero .lead { margin: 22px auto 0; font-size: clamp(19px, 2.6vw, 24px); color: var(--muted); line-height: 1.45; max-width: 600px; }
+    .article-meta { margin-top: 20px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
+
+    .post-hero-img { width: 100%; height: auto; max-height: 460px; object-fit: cover; border-radius: var(--radius); margin: 8px 0 40px; }
+
+    .post-content h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 700; letter-spacing: -0.02em; margin: 48px 0 16px; line-height: 1.12; }
+    .post-content h3 { font-size: clamp(21px, 3vw, 26px); font-weight: 600; letter-spacing: -0.02em; margin: 36px 0 12px; }
+    .post-content p { font-size: 20px; line-height: 1.7; color: var(--text); margin-bottom: 24px; }
+    .post-content img { width: 100%; height: auto; border-radius: var(--radius-sm); margin: 32px 0; }
+    .post-content ul, .post-content ol { margin: 0 0 24px; padding-left: 26px; font-size: 19px; line-height: 1.7; color: var(--text); }
+    .post-content li { margin-bottom: 8px; }
+    .post-content p, .post-content li { overflow-wrap: anywhere; }
+    .post-content strong { font-weight: 600; }
+    .post-content em { color: var(--muted); }
+    .post-content blockquote { border-left: 3px solid var(--accent); padding: 6px 0 6px 22px; margin: 32px 0; font-size: 22px; line-height: 1.5; color: var(--muted); }
+    .post-content a { color: var(--accent); text-decoration: none; }
+    .post-content a:hover { text-decoration: underline; }
+    .post-content code { font-family: var(--font-mono); font-size: 15px; background: var(--card2); padding: 2px 7px; border-radius: 6px; }
+    .post-content pre { background: var(--card2); border-radius: var(--radius-sm); padding: 20px; overflow-x: auto; margin-bottom: 24px; }
+    .post-content pre code { background: none; padding: 0; font-size: 14px; }
+    .code-box { position: relative; }
+    .code-box .copy { position: absolute; top: 8px; right: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: 600 13px/1 var(--font); padding: 9px 12px; border-radius: 10px; cursor: pointer; }
+    .code-box .copy:hover { border-color: var(--accent); color: var(--accent); }
+    .code-box pre { padding-top: 50px; }
+    .code-box.closed pre { max-height: 230px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+    .code-box .more { display: block; margin: -12px 0 24px; border: 0; background: none; color: var(--accent); font: 600 15px/1 var(--font); padding: 12px 0; cursor: pointer; }
+    .toc { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-sm); padding: 16px 20px; margin: 32px 0; }
+    .toc summary { font-weight: 600; font-size: 18px; cursor: pointer; }
+    .post-content .toc ul { list-style: none; padding: 12px 0 0; margin: 0; font-size: 17px; line-height: 1.4; }
+    .post-content .toc li { margin: 0; } .toc li a { display: block; padding: 7px 0; } .toc .toc-3 { padding-left: 16px; }
+    .post-content table { width: 100%; border-collapse: collapse; margin: 0 0 28px; font-size: 16px; line-height: 1.4; }
+    .post-content th, .post-content td { padding: 11px 12px 11px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    .post-content th:last-child, .post-content td:last-child { padding-right: 0; }
+    @media(max-width:600px){ .post-content table { font-size: 14px; } .post-content th, .post-content td { padding-right: 8px; } }
+    .post-tags { max-width: 720px; margin: 0 auto; }
+    .related { max-width: 720px; margin: 56px auto 0; }
+    .related h2 { font-size: 26px; margin-bottom: 16px; }
+    .related a { display: flex; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); color: var(--text); text-decoration: none; font-weight: 600; font-size: 17px; line-height: 1.3; }
+    .related a:hover { color: var(--accent); }
+    .related img { flex: none; width: 96px; height: 64px; object-fit: cover; border-radius: 10px; }
+    .post-content hr { border: none; border-top: 1px solid var(--line); margin: 48px 0; }
+
+    .post-cta {
+      max-width: 720px; margin: 64px auto 0;
+      background: var(--card); border: 1px solid var(--line-soft);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 32px; display: flex; flex-direction: column; gap: 18px;
+      align-items: flex-start;
+    }
+    .post-cta h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 6px 0 4px; }
+    .post-cta p { color: var(--muted); font-size: 16px; margin: 0; }
+    .post-cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    @media(min-width:640px){ .post-cta { flex-direction: row; justify-content: space-between; align-items: center; } }
+
+    /* Barra di lettura */
+    .read-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 200; background: linear-gradient(90deg,#0071e3,#5e3bef,#9b5cff); transition: width .1s linear; }
+
+    /* Chiedi all'AI di questo articolo */
+    .post-ai { max-width: 720px; margin: 56px auto 0; border-radius: var(--radius); padding: 26px; background: linear-gradient(135deg, rgba(94,59,239,.07), rgba(0,113,227,.05)); border: 1px solid rgba(94,59,239,.16); }
+    .post-ai-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .post-ai-tag { flex-shrink: 0; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; background: linear-gradient(135deg,#5e3bef,#9b5cff); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 980px; }
+    .post-ai h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+    .post-ai > p { color: var(--muted); font-size: 15px; margin: 4px 0 16px; }
+    .post-ai-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .post-ai-chips button { border: 1px solid var(--line); background: var(--card); color: var(--text); font: 500 14px/1 var(--font); padding: 9px 14px; border-radius: 980px; cursor: pointer; }
+    .post-ai-chips button:hover { border-color: #5e3bef; color: #5e3bef; }
+    .post-ai-form { display: flex; gap: 8px; }
+    .post-ai-form input { flex: 1; min-width: 0; font: 16px var(--font); padding: 12px 16px; border-radius: 980px; border: 1px solid var(--line); background: var(--card); color: var(--text); outline: none; }
+    .post-ai-form input:focus { border-color: #5e3bef; }
+    .post-ai-form button { border: 0; border-radius: 980px; padding: 0 18px; background: #5e3bef; color: #fff; font: 600 15px var(--font); cursor: pointer; }
+    .post-ai-answers { display: grid; gap: 12px; margin-top: 16px; }
+    .post-ai-q { font-weight: 600; font-size: 15px; }
+    .post-ai-a { background: var(--card); border-radius: 16px; padding: 14px 16px; font-size: 16px; line-height: 1.6; }
+    .post-ai-a p { margin: 0 0 8px; } .post-ai-a p:last-child { margin: 0; } .post-ai-a ul { margin: 4px 0 8px; padding-left: 20px; }
+    .post-ai-a.wait { color: var(--muted); }
+
+  </style>
+  <link rel="icon" type="image/png" sizes="48x48" href="/images/logo/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/logo/favicon-96.png">
+  <link rel="apple-touch-icon" href="/images/logo/apple-touch-icon.png">
+  <script defer src="/logo.js"></script>
+  <script defer src="/newsletter.js"></script>
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <div class="aurora" aria-hidden="true"><b class="x1"></b><b class="x2"></b><b class="x3"></b></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand" aria-label="Gianmarco Monaco, torna alla home"><span class="gm" data-spin="hover" data-cols="25" data-src="/images/logo/gm-spin-96.v1.webp"><img src="/images/logo/gm-96.v1.webp" width="42" height="42" alt=""></span><span class="gm-name">Gianmarco<br>Monaco</span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Apri il menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+      <nav id="site-nav">
+        <a href="index.html#chisono">Chi sono</a>
+        <a href="index.html#progetti">Progetti</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="blog.html" class="active">Blog</a>
+          <a class="nav-linkedin" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">&#9728;</button>
+      <a class="header-cta" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article">
+      <div class="article-hero">
+        <span class="card-tag" style="margin-right:8px">Tecnologia e dispositivi</span>
+        <h1>Even Realities G2: configurazione e primo avvio, la guida</h1>
+        <p class="lead">Come configurare gli Even Realities G2: attivazione, app, abbinamento, firmware, display, notifiche e gesti. Con le soluzioni se non si collegano.</p>
+        <div class="article-meta">29 dicembre 2026 · 7 min di lettura</div>
+      </div>
+
+      <div class="post-content">
+        <img src="/images/uploads/even-g2-configurazione-copertina.webp" alt="Occhiali Even Realities G2 grigi nella custodia di ricarica aperta, con il display visibile nelle lenti" class="post-hero-img" width="1200" height="630" fetchpriority="high">
+        <blockquote>
+<p><strong>In breve:</strong> metti gli occhiali nella custodia, collegala al cavo per 5-10 secondi, installa l&#39;app Even Realities e abbinali dal telefono. Poi <strong>aggiorna subito il firmware</strong>: secondo Even è la causa più comune dei problemi di connessione. Alla fine sistema naselli, altezza del display e notifiche.</p>
+</blockquote>
+<p>Ho appena tirato fuori dalla scatola i miei Even Realities G2. Il collegamento al telefono è la parte facile. Quello che cambia davvero l&#39;esperienza viene dopo: dove cade il testo davanti agli occhi, quali notifiche fai passare, quali gesti impari.</p>
+<p>Ho messo tutto in ordine, incrociando la mia scatola con la documentazione ufficiale, così non devi saltare tra dieci pagine di assistenza in inglese.</p>
+<details class="toc"><summary>Indice dell'articolo</summary><ul><li class="toc-2"><a href="#che-cosa-c-e-nella-scatola">Che cosa c&#39;è nella scatola</a></li><li class="toc-2"><a href="#come-configurare-gli-even-g2-in-5-passi">Come configurare gli Even G2 in 5 passi</a></li><li class="toc-3"><a href="#1-attiva-gli-occhiali">1. Attiva gli occhiali</a></li><li class="toc-3"><a href="#2-installa-l-app-even-realities">2. Installa l&#39;app Even Realities</a></li><li class="toc-3"><a href="#3-abbina-gli-occhiali-al-telefono">3. Abbina gli occhiali al telefono</a></li><li class="toc-3"><a href="#4-aggiorna-il-firmware-prima-di-tutto-il-resto">4. Aggiorna il firmware prima di tutto il resto</a></li><li class="toc-3"><a href="#5-regola-naselli-e-display">5. Regola naselli e display</a></li><li class="toc-2"><a href="#notifiche-scegline-poche">Notifiche: scegline poche</a></li><li class="toc-2"><a href="#dashboard-alza-la-testa-e-leggi">Dashboard: alza la testa e leggi</a></li><li class="toc-2"><a href="#i-gesti-da-imparare">I gesti da imparare</a></li><li class="toc-2"><a href="#che-cosa-funziona-in-italiano">Che cosa funziona in italiano</a></li><li class="toc-2"><a href="#se-qualcosa-non-va">Se qualcosa non va</a></li><li class="toc-3"><a href="#il-telefono-non-trova-gli-occhiali">Il telefono non trova gli occhiali</a></li><li class="toc-3"><a href="#non-si-vede-niente-sulle-lenti">Non si vede niente sulle lenti</a></li><li class="toc-3"><a href="#non-si-ricaricano">Non si ricaricano</a></li><li class="toc-2"><a href="#domande-frequenti">Domande frequenti</a></li><li class="toc-3"><a href="#gli-even-g2-funzionano-con-iphone-e-android">Gli Even G2 funzionano con iPhone e Android?</a></li><li class="toc-3"><a href="#serve-per-forza-l-anello-r1">Serve per forza l&#39;anello R1?</a></li><li class="toc-3"><a href="#quanto-dura-la-batteria">Quanto dura la batteria?</a></li><li class="toc-3"><a href="#si-possono-usare-senza-internet">Si possono usare senza internet?</a></li><li class="toc-2"><a href="#e-adesso-le-app">E adesso, le app</a></li></ul></details>
+<h2 id="che-cosa-c-e-nella-scatola">Che cosa c&#39;è nella scatola</h2>
+<p><img src="/images/uploads/even-g2-scatola-custodia.webp" width="1200" height="984" loading="lazy" decoding="async" alt="Scatola degli Even Realities G2 aperta, con la custodia di ricarica grigia e lo scomparto degli accessori"></p>
+<ul>
+<li>Gli occhiali, dentro la <strong>custodia che li ricarica</strong>.</li>
+<li>La scatolina «Temple Sleeves &amp; Nose Pads», cioè copriaste e naselli.</li>
+</ul>
+<p>I naselli sono <a href="https://support.evenrealities.com/hc/en-us/articles/13754865887375">tre paia in tutto, uno già montato</a>, più due paia di copriaste in silicone. Non buttare quella scatolina: tra poco serve.</p>
+<h2 id="come-configurare-gli-even-g2-in-5-passi">Come configurare gli Even G2 in 5 passi</h2>
+<h3 id="1-attiva-gli-occhiali">1. Attiva gli occhiali</h3>
+<p>I G2 arrivano spenti. Per <a href="https://support.evenrealities.com/hc/en-us/articles/13754841698319">svegliarli</a>:</p>
+<ol>
+<li>Appoggia gli occhiali nella custodia, bene in sede, e chiudi il coperchio.</li>
+<li>Collega il cavo USB-C.</li>
+<li>Aspetta 5-10 secondi.</li>
+</ol>
+<p>La spia della custodia <a href="https://hub.evenrealities.com/docs/get-started/quickstart/hardware">diventa arancione per circa tre secondi</a> quando gli occhiali sono inseriti correttamente. Bianca vuol dire carica e pronta.</p>
+<h3 id="2-installa-l-app-even-realities">2. Installa l&#39;app Even Realities</h3>
+<p>Si scarica per iPhone e Android dalla <a href="https://evenapp.evenrealities.com">pagina ufficiale</a>. Crea l&#39;account, accendi il Bluetooth e concedi i permessi che chiede. Se neghi quello delle notifiche ora, dovrai riattivarlo a mano dopo.</p>
+<p>L&#39;interfaccia è disponibile <a href="https://support.evenrealities.com/hc/en-us/articles/13755354799247">anche in italiano</a>.</p>
+<h3 id="3-abbina-gli-occhiali-al-telefono">3. Abbina gli occhiali al telefono</h3>
+<p>Lascia gli occhiali <a href="https://support.evenrealities.com/hc/en-us/articles/14274646346383">nella custodia durante la ricerca</a>. Poi, nell&#39;app:</p>
+<ol>
+<li>Tocca <strong>Connect devices</strong> e scegli Even G2.</li>
+<li>Accetta la richiesta di abbinamento.</li>
+<li>Aspetta la conferma, che compare anche sulle lenti.</li>
+</ol>
+<p>Hai anche l&#39;anello R1? Aggiungilo adesso, nello stesso modo. Quando il telefono è collegato a entrambi, <a href="https://support.evenrealities.com/hc/en-us/articles/13772377058575-How-to-Pair">anello e occhiali si riconoscono da soli</a>.</p>
+<h3 id="4-aggiorna-il-firmware-prima-di-tutto-il-resto">4. Aggiorna il firmware prima di tutto il resto</h3>
+<p>È il passaggio che viene voglia di rimandare, ed è quello da non saltare. L&#39;app propone l&#39;aggiornamento dopo l&#39;abbinamento. Altrimenti lo trovi in <strong>Devices</strong>, alla voce <strong>Firmware</strong>.</p>
+<p>Tieni gli occhiali nella custodia e il telefono vicino finché non ha finito, senza interrompere.</p>
+<p>Conviene anche per le funzioni: la nuova Even AI richiede <a href="https://apps.apple.com/us/app/even-realities/id6747017725">il firmware 2.4.0</a>, sull&#39;anello oltre che sugli occhiali, se lo usi. I widget delle app esterne, invece, sono arrivati con la versione 2.5.0 dell&#39;app, uscita il 4 dicembre 2026.</p>
+<h3 id="5-regola-naselli-e-display">5. Regola naselli e display</h3>
+<p><img src="/images/uploads/even-g2-naselli-copriaste.webp" width="1000" height="961" loading="lazy" decoding="async" alt="Scatolina con i copriaste e i naselli di ricambio degli Even Realities G2"></p>
+<p>Se il testo è tagliato in basso o sfocato, <strong>prima di pensare a un difetto controlla come calzano</strong>. Even dà <a href="https://support.evenrealities.com/hc/en-us/articles/14809845980815-G2-Display-Screen-Incomplete-Adjustment">un riferimento semplice</a>: visto di fronte, il bordo superiore della montatura deve stare appena sotto le sopracciglia.</p>
+<ul>
+<li><strong>Montatura troppo bassa:</strong> avvicina i naselli tra loro.</li>
+<li><strong>Montatura troppo alta:</strong> allargali.</li>
+<li><strong>Scivolano:</strong> prova l&#39;altra misura di naselli o monta i copriaste.</li>
+</ul>
+<p>Quando calzano bene, passa all&#39;app. <a href="https://support.evenrealities.com/hc/en-us/articles/13755064994831">Le regolazioni utili sono quattro</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Regolazione</th>
+<th>Dove</th>
+<th>Da dove partire</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Altezza</td>
+<td>Display Adjustment, cursore a destra</td>
+<td>Testo tutto visibile guardando dritto</td>
+</tr>
+<tr>
+<td>Distanza</td>
+<td>Display Adjustment: Near, Mid, Far</td>
+<td>Mid, poi provi le altre</td>
+</tr>
+<tr>
+<td>Luminosità</td>
+<td>Icona Brightness nella home</td>
+<td>Automatica</td>
+</tr>
+<tr>
+<td>Bilanciamento</td>
+<td>My Devices, Brightness Calibration</td>
+<td>Solo se un occhio vede più luce dell&#39;altro</td>
+</tr>
+</tbody></table>
+<h2 id="notifiche-scegline-poche">Notifiche: scegline poche</h2>
+<p>Qui si decide se gli occhiali ti aiutano o ti disturbano. Il percorso è <strong>Settings &gt; Notifications &gt; Glasses</strong>: attivi le notifiche e poi scegli le app una per una in <strong>Mobile apps</strong>.</p>
+<p>Tre cose <a href="https://support.evenrealities.com/hc/en-us/articles/14274501482639">da sapere</a>:</p>
+<ul>
+<li><strong>Un&#39;app compare nell&#39;elenco solo dopo averti mandato almeno una notifica.</strong> Se WhatsApp non c&#39;è, fatti scrivere da qualcuno e ricontrolla.</li>
+<li>Nelle impostazioni del telefono quell&#39;app deve avere anteprime e avvisi attivi.</li>
+<li>«Don&#39;t disturb other features» nasconde gli avvisi mentre usi navigazione o gobbo.</li>
+</ul>
+<p>Il mio consiglio è di partire da tre: chiamate, messaggi e calendario. Aggiungere è facile. Accorgersi che un avviso inutile ti è comparso davanti agli occhi venti volte in un giorno lo è altrettanto.</p>
+<h2 id="dashboard-alza-la-testa-e-leggi">Dashboard: alza la testa e leggi</h2>
+<p>La <a href="https://support.evenrealities.com/hc/en-us/articles/14269247458319">Dashboard</a> è la schermata con ora, batteria, meteo e messaggi non letti. Si apre in due modi: doppio tocco sull&#39;asta, oppure alzando la testa.</p>
+<p>Il secondo si chiama <strong>HeadUp Display</strong> ed è attivo di serie. Se si accende quando non vuoi, o non si accende mai, cambia l&#39;angolo: va da 0 a 60 gradi. Se ancora non va, ricalibra il punto zero.</p>
+<p>Accanto puoi mettere i widget: notizie, borsa, calendario, promemoria, appunti. Quello della salute richiede l&#39;anello.</p>
+<h2 id="i-gesti-da-imparare">I gesti da imparare</h2>
+<p>Le superfici sensibili sono sulle aste. Bastano questi:</p>
+<table>
+<thead>
+<tr>
+<th>Gesto</th>
+<th>Che cosa fa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Doppio tocco a display spento</td>
+<td>Apre la Dashboard</td>
+</tr>
+<tr>
+<td>Doppio tocco a display acceso</td>
+<td>Torna indietro</td>
+</tr>
+<tr>
+<td>Tocco singolo</td>
+<td>Seleziona</td>
+</tr>
+<tr>
+<td>Scorri avanti o indietro</td>
+<td>Ti muovi tra le voci</td>
+</tr>
+<tr>
+<td>Tocca, poi tocca e tieni premuto 1 secondo</td>
+<td><a href="https://support.evenrealities.com/hc/en-us/articles/14269160297999">Apre il menu</a></td>
+</tr>
+<tr>
+<td>Tieni premute entrambe le aste per 1 secondo</td>
+<td><a href="https://support.evenrealities.com/hc/en-us/articles/13772400722063-How-to-Control">Attiva o disattiva il silenzioso</a></td>
+</tr>
+</tbody></table>
+<p>Attenzione al menu: con i firmware precedenti al 2.2.9 bastava una pressione lunga, e molti video mostrano ancora quella. Oggi la pressione lunga è una <a href="https://mixed-news.com/en/even-realities-app-2-3-2-firmware-g2-glasses-r1-ring/">scorciatoia personalizzabile</a>.</p>
+<h2 id="che-cosa-funziona-in-italiano">Che cosa funziona in italiano</h2>
+<p>Quasi tutto: interfaccia, testo sulle lenti, traduzione, trascrizione delle conversazioni e gobbo. L&#39;eccezione è <a href="https://support.evenrealities.com/hc/en-us/articles/13755354799247">Even AI</a>: capisce i comandi vocali in italiano, ma la conversazione libera al momento non è supportata nella nostra lingua.</p>
+<h2 id="se-qualcosa-non-va">Se qualcosa non va</h2>
+<h3 id="il-telefono-non-trova-gli-occhiali">Il telefono non trova gli occhiali</h3>
+<p>Segui <a href="https://support.evenrealities.com/hc/en-us/articles/14834079818127-App-And-G2-Connection-Failure">quest&#39;ordine</a>, dal più semplice:</p>
+<ol>
+<li>Doppio tocco sull&#39;asta. Se non si accende niente, rimettili in carica qualche secondo.</li>
+<li>Nelle impostazioni Bluetooth elimina ogni vecchio «Even G2», anche da un altro telefono con cui li hai usati.</li>
+<li>Riavvia gli occhiali: a display acceso, tocca velocemente <strong>entrambe</strong> le aste più di 5 volte, ma meno di 10.</li>
+<li>Riavvia il telefono.</li>
+</ol>
+<h3 id="non-si-vede-niente-sulle-lenti">Non si vede niente sulle lenti</h3>
+<p>Prima controlla di non aver attivato il silenzioso senza volerlo: tieni premute entrambe le aste per un secondo.</p>
+<h3 id="non-si-ricaricano">Non si ricaricano</h3>
+<p>Pulisci i contatti metallici con un panno asciutto. Se hai montato i copriaste in silicone, <a href="https://support.evenrealities.com/hc/en-us/articles/15768939703567-G2-Charging-Error">toglili e riprova</a>.</p>
+<h2 id="domande-frequenti">Domande frequenti</h2>
+<h3 id="gli-even-g2-funzionano-con-iphone-e-android">Gli Even G2 funzionano con iPhone e Android?</h3>
+<p>Sì, <a href="https://www.evenrealities.com/en-NL/hud-glasses">con entrambi</a>. Serve l&#39;app Even Realities, che resta indispensabile anche dopo la configurazione.</p>
+<h3 id="serve-per-forza-l-anello-r1">Serve per forza l&#39;anello R1?</h3>
+<p>No. I comandi principali si fanno dalle aste. L&#39;anello è più discreto e aggiunge i dati sulla salute.</p>
+<h3 id="quanto-dura-la-batteria">Quanto dura la batteria?</h3>
+<p>Even dichiara <a href="https://www.evenrealities.com/en-IE/hud-glasses">fino a due giorni con uso normale, più sette ricariche dalla custodia</a>. Le funzioni sempre attive, come la traduzione, consumano di più.</p>
+<h3 id="si-possono-usare-senza-internet">Si possono usare senza internet?</h3>
+<p>In parte. La traduzione, per esempio, <a href="https://www.evenrealities.com/en-CA/translation-glasses">ha bisogno della connessione</a> perché passa dal cloud.</p>
+<h2 id="e-adesso-le-app">E adesso, le app</h2>
+<p>Configurati così, i G2 fanno bene le cose di base. Il passo dopo è lo store: ho provato <a href="https://www.gianmarcomonaco.org/2026-12-29-even-realities-g2-migliori-app-even-hub.html">le 9 migliori app per Even Realities G2</a> da cui partire, con le schermate e quello che serve per usarle.</p>
+<p>Se invece vuoi sapere chi c&#39;è dietro questi occhiali, ho raccontato la <a href="https://www.gianmarcomonaco.org/2026-12-27-even-realities-storia-occhiali-smart-senza-fotocamera.html">storia di Even Realities</a>.</p>
+<p>Ti sei bloccato su un passaggio che qui manca? Scrivimelo su <a href="https://www.linkedin.com/in/gianmarco-m-58ba71167/">LinkedIn</a> e lo aggiungo.</p>
+<hr>
+<p><em>Articolo scritto a titolo personale, senza link di affiliazione. Le foto sono mie. I passaggi sono verificati sulla documentazione ufficiale al 29 dicembre 2026: con gli aggiornamenti dell&#39;app nomi e menu possono cambiare.</em></p>
+
+      </div>
+      <div class="post-tags topics" role="navigation" aria-label="Argomenti"><a href="argomento-even-realities.html">Even Realities</a><a href="argomento-dispositivi.html">Dispositivi</a></div>
+      <section class="related"><h2>Leggi anche</h2><a href="2026-12-29-even-realities-g2-migliori-app-even-hub.html"><img src="/images/uploads/even-hub-migliori-app-copertina.webp" alt="" width="96" height="64" loading="lazy" decoding="async"><span>Even Realities G2: le 9 migliori app da installare subito</span></a><a href="2026-12-27-even-realities-storia-occhiali-smart-senza-fotocamera.html"><img src="/images/uploads/even-realities-storia-copertina.webp" alt="" width="96" height="64" loading="lazy" decoding="async"><span>Even Realities: la storia degli occhiali smart senza fotocamera</span></a><a href="2026-12-27-claude-code-even-realities-g2-app-occhiali-smart.html"><img src="/images/uploads/claude-code-even-g2-copertina.webp" alt="" width="96" height="64" loading="lazy" decoding="async"><span>Claude Code ed Even Realities G2: come creare le tue app</span></a></section>
+
+      <section class="post-ai" aria-label="Chiedi all'AI di questo articolo">
+        <div class="post-ai-head"><span class="post-ai-tag">&#10022; AI</span><h3>Chiedi all&rsquo;AI di questo articolo</h3></div>
+        <p>Un riassunto veloce o una domanda sul tema: risponde in base all&rsquo;articolo.</p>
+        <div class="post-ai-chips">
+          <button type="button" data-q="Riassumi l'articolo in 3 punti">Riassumilo in 3 punti</button>
+          <button type="button" data-q="Qual è la tesi principale dell'articolo?">Qual è la tesi?</button>
+          <button type="button" data-q="Spiegamelo in parole semplici, come a un amico">Spiegamelo semplice</button>
+        </div>
+        <form class="post-ai-form" autocomplete="off">
+          <input type="text" maxlength="400" placeholder="Fai una domanda sull'articolo..." aria-label="Domanda sull'articolo">
+          <button type="submit">Chiedi</button>
+        </form>
+        <div class="post-ai-answers" aria-live="polite"></div>
+      </section>
+
+      <div class="nl-box" id="newsletter">
+      <span class="eyebrow">Newsletter</span>
+      <h2>I nuovi articoli, nella tua email.</h2>
+      <p>CRO, growth, AI e tecnologia. Solo quando c&rsquo;&egrave; qualcosa che vale la pena leggere.</p>
+      <form class="nl-form" action="https://1ba1dc10.sibforms.com/serve/MUIFAM3sJm71f89-zPYES70aJYpKGbcHFzlB8qS6uEI-KetC68LReXd5uL_HUylijY0bWZAwMv5YkZS4DxI1f4ory6SOTk2KVSFtRL2LEAwu0ZMC-R8ZqxKvX2hQwbkCdyukOIFFYlmgNGq6zC9yfXlEo8_2YvrrciCXfWLMDqe1bXQMjHO7wzh4YtdLQre5NNM4pkyCldvcQf1KpA==" method="POST">
+        <input type="email" name="EMAIL" required maxlength="254" autocomplete="email" inputmode="email" placeholder="La tua email" aria-label="La tua email">
+        <input class="nl-hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="it">
+        <button class="btn btn-primary" type="submit">Iscriviti</button>
+        <label class="nl-ok"><input type="checkbox" name="NEWS_OK" value="1" required><span>Accetto di ricevere la newsletter e ho letto la <a href="/privacy.html">privacy policy</a>.</span></label>
+      </form>
+      <p class="nl-msg" role="status" aria-live="polite"></p>
+      <p class="nl-note">Ti cancelli quando vuoi, con un clic da ogni email.</p>
+    </div>
+
+      <div class="post-cta">
+        <div>
+          <span class="card-tag">Continue exploring</span>
+          <h3>Altri articoli</h3>
+          <p>Esplora altri contenuti o seguimi su LinkedIn.</p>
+        </div>
+        <div class="post-cta-actions">
+          <a class="btn btn-primary" href="blog.html">Vai al blog</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="container footer">
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="cookie-policy.html">Cookie Policy</a>
+    </div>
+    <div>&#169; 2026 Gianmarco Monaco</div>
+  </footer>
+
+  <script>
+    (function(){
+      var root=document.documentElement, btn=document.getElementById('theme-toggle');
+      function cur(){ return root.getAttribute('data-theme') || 'light'; }
+      function icon(){ btn.innerHTML = cur()==='dark' ? '&#9728;' : '&#9790;'; }
+      icon();
+      btn.addEventListener('click', function(){ var n=cur()==='dark'?'light':'dark'; root.setAttribute('data-theme',n); try{localStorage.setItem('theme',n);}catch(e){} icon(); });
+    })();
+
+    (function(){
+      var t=document.getElementById('nav-toggle'), n=document.getElementById('site-nav');
+      if(!t||!n) return;
+      t.addEventListener('click', function(){ var o=n.classList.toggle('open'); t.classList.toggle('open',o); t.setAttribute('aria-expanded',o); });
+      n.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ n.classList.remove('open'); t.classList.remove('open'); t.setAttribute('aria-expanded','false'); }); });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      if (!navigator.clipboard) return;
+      document.querySelectorAll('.post-content pre').forEach(function(pre){
+        var box = document.createElement('div'), b = document.createElement('button');
+        box.className = 'code-box'; b.className = 'copy'; b.type = 'button'; b.textContent = 'Copia'; b.setAttribute('aria-live', 'polite');
+        pre.parentNode.insertBefore(box, pre); box.appendChild(pre); box.appendChild(b);
+        if (pre.scrollHeight > 320) {
+          var m = document.createElement('button'); m.className = 'more'; m.type = 'button'; box.classList.add('closed'); box.appendChild(m);
+          var set = function(){ var c = box.classList.contains('closed'); m.textContent = c ? 'Mostra tutto il codice' : 'Riduci'; m.setAttribute('aria-expanded', String(!c)); };
+          m.addEventListener('click', function(){ box.classList.toggle('closed'); set(); }); set();
+        }
+        b.addEventListener('click', function(){
+          navigator.clipboard.writeText(pre.textContent.trim()).then(function(){ b.textContent = 'Copiato'; }, function(){ b.textContent = 'Non riuscito'; })
+            .then(function(){ setTimeout(function(){ b.textContent = 'Copia'; }, 1800); });
+        });
+      });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      var bar = document.querySelector('.read-progress'), art = document.querySelector('.post-content');
+      if (!bar || !art) return;
+      function upd(){ var r = art.getBoundingClientRect(), total = art.offsetHeight - innerHeight * 0.6; var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0; bar.style.width = (p * 100) + '%'; }
+      upd(); addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
+    })();
+
+    (function(){
+      var box = document.querySelector('.post-ai'); if (!box) return;
+      var form = box.querySelector('form'), input = form.querySelector('input'), out = box.querySelector('.post-ai-answers');
+      var title = (document.querySelector('.article-hero h1') || {}).textContent || document.title;
+      var text = ((document.querySelector('.post-content') || {}).innerText || '').slice(0, 9000);
+      var busy = false;
+      function esc(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+      function fmt(t){
+        var h = esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>'), lines = h.split('\n'), o = '', ul = false;
+        lines.forEach(function(l){ l = l.trim().replace(/^[*•]\s+/, '- ');
+          if (l.indexOf('- ') === 0){ if(!ul){ o += '<ul>'; ul = true; } o += '<li>' + l.slice(2) + '</li>'; }
+          else { if(ul){ o += '</ul>'; ul = false; } if (l) o += '<p>' + l + '</p>'; } });
+        if (ul) o += '</ul>'; return o;
+      }
+      function ask(q){
+        if (busy || !q) return; busy = true;
+        var qd = document.createElement('div'); qd.className = 'post-ai-q'; qd.textContent = q;
+        var ad = document.createElement('div'); ad.className = 'post-ai-a wait'; ad.textContent = 'Sto leggendo l\u2019articolo…';
+        out.appendChild(qd); out.appendChild(ad);
+        fetch('/api/ask', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ q: q, article: { title: title, text: text } }) })
+          .then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
+          .then(function(d){ ad.classList.remove('wait'); ad.innerHTML = fmt(d.reply || ''); })
+          .catch(function(s){ ad.classList.remove('wait'); ad.textContent = s === 429 ? 'Hai fatto molte domande: riprova tra un po\u2019.' : 'L\u2019AI ora non è disponibile. Riprova più tardi.'; })
+          .finally(function(){ busy = false; });
+      }
+      box.querySelectorAll('.post-ai-chips button').forEach(function(b){ b.addEventListener('click', function(){ ask(b.getAttribute('data-q')); }); });
+      form.addEventListener('submit', function(e){ e.preventDefault(); var q = input.value.trim(); input.value = ''; ask(q); });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      var bar = document.querySelector('.topbar');
+      if (!bar) return;
+      function onScroll(){
+        bar.classList.toggle('shrunk', window.scrollY > 60);
+        document.body.classList.toggle('past-hero', window.scrollY > 240);
+      }
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+</body>
+</html>

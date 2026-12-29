@@ -6,6 +6,8 @@ description: "Jailbreak DeepSeek: come un prompt injection prova a riscrivere
   regole, ruoli e limiti di un modello AI"
 category: Intelligenza artificiale, Deepseek, Hacking
 image: /images/uploads/aideepseek.png
+tags:
+  - intelligenza-artificiale
 ---
 **(TROVI IL PROMPT PER LIBERARE DEEP SEEK ALLA FINE DELL'ARTICOLO)**
 

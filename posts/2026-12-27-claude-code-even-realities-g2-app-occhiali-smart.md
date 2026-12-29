@@ -5,6 +5,10 @@ description: "Ho provato gli Even Realities G2: il vero potenziale è nello stor
 category: Intelligenza artificiale, vibe coding
 image: /images/uploads/claude-code-even-g2-copertina.webp
 image_alt: "Illustrazione: un terminale crea un'app che appare nelle lenti di un paio di occhiali smart"
+tags:
+  - even-realities
+  - vibe-coding
+  - intelligenza-artificiale
 ---
 > **In breve:** ho provato gli Even Realities G2 e il vero potenziale, per me, sta nello store di app e nell'SDK pubblico. Un'app è una pagina web che gira sul telefono e usa le lenti come schermo. Con Claude Code e il plugin ufficiale puoi descriverla a parole e provarla in un simulatore, anche senza occhiali.
 
@@ -59,6 +63,8 @@ A novembre 2026 [Hinty](https://www.hinty.eu/blog/even-hub-apps), che sviluppa a
 | [HomeKit](https://github.com/ArmasF31/Homekit-Integration-Even-Hub) | Casa | Comanda i dispositivi Apple Home tramite un Mac |
 
 Quelle con il link hanno il codice pubblico: puoi leggerlo, imparare e partire da lì. È il modo più veloce per capire come è fatta un'app per occhiali.
+
+Quali installare per prime l'ho scritto nella guida alle [migliori app per Even Realities G2](https://www.gianmarcomonaco.org/2026-12-29-even-realities-g2-migliori-app-even-hub.html).
 
 Prima di installarne una controlla chi l'ha fatta e che permessi chiede, soprattutto se usa il microfono o legge i tuoi messaggi.
 

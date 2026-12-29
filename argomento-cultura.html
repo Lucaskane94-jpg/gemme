@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+
+  <!-- Google Tag Manager -->
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});</script>
+  <!-- GTM si carica solo dopo il consenso: vedi cookie-config.js -->
+
+  <title>Società e cultura: articoli e guide | Gianmarco Monaco</title>
+  <meta name="description" content="Libri, serie TV, politica e idee per capire il presente.">
+  <meta name="author" content="Gianmarco Monaco">
+  <link rel="canonical" href="https://www.gianmarcomonaco.org/argomento-cultura.html">
+  <meta property="og:title" content="Società e cultura">
+  <meta property="og:description" content="Libri, serie TV, politica e idee per capire il presente.">
+  <meta property="og:url" content="https://www.gianmarcomonaco.org/argomento-cultura.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gianmarco Monaco">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://www.gianmarcomonaco.org/images/og/og-blog.png">
+  <meta property="og:locale" content="it_IT">
+  <meta name="twitter:image" content="https://www.gianmarcomonaco.org/images/og/og-blog.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Società e cultura","description":"Libri, serie TV, politica e idee per capire il presente.","url":"https://www.gianmarcomonaco.org/argomento-cultura.html","inLanguage":"it-IT","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.gianmarcomonaco.org/2026-06-29-ho-visto-la-cina-del-futuro-e-leuropa-dovrebbe-preoccuparsi.html","name":"Ho visto la Cina del futuro. E l'Europa dovrebbe preoccuparsi."},{"@type":"ListItem","position":2,"url":"https://www.gianmarcomonaco.org/2026-05-17-dark-matter-la-serie-tv-che-usa-il-multiverso-per-ricordarci-che-la-vita-vera-era-gia-qui.html","name":"Dark Matter: la serie TV che usa il multiverso per ricordarci che la vita vera era già qui"},{"@type":"ListItem","position":3,"url":"https://www.gianmarcomonaco.org/2026-04-05-lai-sostituira-i-radiologi-il-vero-rischio-non-e-la-tecnologia-ma-chi-la-usa.html","name":"L’AI sostituirà i radiologi? Il vero rischio non è la tecnologia ma chi la usa"},{"@type":"ListItem","position":4,"url":"https://www.gianmarcomonaco.org/2026-04-05-nick-land-e-la-neo-cina-quando-laccelerazionismo-diventa-realta.html","name":"Nick Land e la Neo-Cina: quando l’accelerazionismo diventa realtà"},{"@type":"ListItem","position":5,"url":"https://www.gianmarcomonaco.org/referendum-italia.html","name":"Il no vince sempre. E non è una vittoria"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.gianmarcomonaco.org/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.gianmarcomonaco.org/blog.html"},{"@type":"ListItem","position":3,"name":"Società e cultura"}]}]}</script>
+
+  <!-- Cookie Consent -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.0.1/dist/cookieconsent.css">
+  <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.0.1/dist/cookieconsent.umd.js"></script>
+  <script defer src="cookie-config.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .blog-page-hero { padding: clamp(56px, 10vw, 100px) 0 clamp(32px, 6vw, 56px); text-align: center; }
+    .blog-page-hero h1 { font-size: clamp(48px, 9vw, 88px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; margin-top: 14px; }
+    .blog-page-hero p { margin: 20px auto 0; color: var(--muted); font-size: clamp(18px, 2.4vw, 22px); max-width: 540px; }
+    .blog-section { padding: 0 0 clamp(64px, 10vw, 100px); }
+    .blog-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 8px; }
+    @media(min-width:768px){ .blog-grid{ grid-template-columns: repeat(2,1fr); } }
+    @media(min-width:1100px){ .blog-grid{ grid-template-columns: repeat(3,1fr); } }
+
+    .post-card {
+      display: block; text-decoration: none; color: inherit;
+      border: 1px solid var(--line-soft);
+      background: var(--card);
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s;
+    }
+    .post-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .post-card-img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .post-card-img-placeholder {
+      width: 100%; height: 200px;
+      background: var(--card2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px; color: var(--faint);
+    }
+    .post-card-body { padding: 24px; }
+    .post-card-date { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; display: block; font-weight: 500; }
+    .post-card-title { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 10px; color: var(--text); }
+    .post-card-desc { font-size: 15px; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
+    .post-card-read { font-size: 14px; color: var(--accent); font-weight: 500; }
+
+    .state-box { padding: 48px 0; color: var(--muted); font-size: 15px; text-align: center; }
+    .spinner { display:inline-block; width:16px; height:16px; border:2px solid var(--line); border-top-color:var(--accent); border-radius:50%; animation:spin 0.7s linear infinite; vertical-align:middle; margin-right:8px; }
+    @keyframes spin { to{ transform:rotate(360deg); } }
+  </style>
+  <link rel="icon" type="image/png" sizes="48x48" href="/images/logo/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/logo/favicon-96.png">
+  <link rel="apple-touch-icon" href="/images/logo/apple-touch-icon.png">
+  <script defer src="/logo.js"></script>
+</head>
+<body>
+
+  <div class="aurora" aria-hidden="true"><b class="x1"></b><b class="x2"></b><b class="x3"></b></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand" aria-label="Gianmarco Monaco, torna alla home"><span class="gm" data-spin="hover" data-cols="25" data-src="/images/logo/gm-spin-96.v1.webp"><img src="/images/logo/gm-96.v1.webp" width="42" height="42" alt=""></span><span class="gm-name">Gianmarco<br>Monaco</span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Apri il menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+      <nav id="site-nav">
+        <a href="index.html#chisono">Chi sono</a>
+        <a href="index.html#progetti">Progetti</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="blog.html" class="active">Blog</a>
+          <a class="nav-linkedin" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">&#9728;</button>
+      <a class="header-cta" href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="blog-page-hero">
+      <span class="eyebrow">Argomento</span>
+      <h1 style="font-size:clamp(38px,7vw,68px)">Società e cultura</h1>
+      <p>Idee, serie TV, politica e filosofia: quello che la tecnologia da sola non spiega.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="blog-section">
+      <!-- TOPICS:START generato da scripts/build-posts.js -->
+      <div class="topics blog-topics" role="navigation" aria-label="Argomenti"><a href="blog.html">Tutti</a><a href="argomento-even-realities.html">Even Realities</a><a href="argomento-intelligenza-artificiale.html">Intelligenza artificiale</a><a href="argomento-vibe-coding.html">Vibe coding</a><a href="argomento-dispositivi.html">Dispositivi</a><a href="argomento-marketing.html">Marketing ed ecommerce</a><a href="argomento-privacy.html">Privacy</a><a href="argomento-cina.html">Cina</a><a href="argomento-open-source.html">Open source</a><a href="argomento-cultura.html" aria-current="page">Società e cultura</a></div>
+      <!-- TOPICS:END -->
+      <!-- POSTS:START generato da scripts/build-posts.js -->
+      <div id="posts" class="blog-grid">
+        <a class="post-card" href="2026-06-29-ho-visto-la-cina-del-futuro-e-leuropa-dovrebbe-preoccuparsi.html"><img class="post-card-img" src="/images/uploads/Screenshot_2026-06-29-17-37-24-29_965bbf4d18d205f782c6b8409c5773a4-1.jpg" alt="" width="1270" height="2637" fetchpriority="high" decoding="async"><div class="post-card-body"><span class="post-card-date">29 giugno 2026</span><h2 class="post-card-title">Ho visto la Cina del futuro. E l'Europa dovrebbe preoccuparsi.</h2><div class="post-card-desc">Da Pechino a Shanghai passando per Pingyao, viaggio in una Cina che unisce tradizione, intelligenza artificiale e ambizione tecnologica.</div><span class="post-card-read">Leggi &#8594;</span></div></a>
+        <a class="post-card" href="2026-05-17-dark-matter-la-serie-tv-che-usa-il-multiverso-per-ricordarci-che-la-vita-vera-era-gia-qui.html"><img class="post-card-img" src="/images/uploads/17789713057078768442615658150429.jpg" alt="" width="640" height="480" decoding="async"><div class="post-card-body"><span class="post-card-date">17 maggio 2026</span><h2 class="post-card-title">Dark Matter: la serie TV che usa il multiverso per ricordarci che la vita vera era già qui</h2><div class="post-card-desc">Una riflessione su Dark Matter, la serie Apple TV che usa il multiverso per raccontare rimpianti, scelte mancate e il valore degli affetti nella vita reale. </div><span class="post-card-read">Leggi &#8594;</span></div></a>
+        <a class="post-card" href="2026-04-05-lai-sostituira-i-radiologi-il-vero-rischio-non-e-la-tecnologia-ma-chi-la-usa.html"><img class="post-card-img" src="/images/uploads/file_000000002c80720aacf4579ce4fa085b.png" alt="" width="1536" height="1024" decoding="async"><div class="post-card-body"><span class="post-card-date">05 aprile 2026</span><h2 class="post-card-title">L’AI sostituirà i radiologi? Il vero rischio non è la tecnologia ma chi la usa</h2><div class="post-card-desc">Un’analisi diretta sull’ingresso dell’intelligenza artificiale nella radiologia e nei sistemi sanitari.</div><span class="post-card-read">Leggi &#8594;</span></div></a>
+        <a class="post-card" href="2026-04-05-nick-land-e-la-neo-cina-quando-laccelerazionismo-diventa-realta.html"><img class="post-card-img" src="/images/uploads/VF_NickLand.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"><div class="post-card-body"><span class="post-card-date">05 aprile 2026</span><h2 class="post-card-title">Nick Land e la Neo-Cina: quando l’accelerazionismo diventa realtà</h2><div class="post-card-desc">La Cina di oggi è il sogno proibito di Nick Land, il filosofo più cyberpunk di sempre</div><span class="post-card-read">Leggi &#8594;</span></div></a>
+        <a class="post-card" href="referendum-italia.html"><img class="post-card-img" src="/images/uploads/file_0000000082547246a8431d6add751f13.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"><div class="post-card-body"><span class="post-card-date">26 marzo 2026</span><h2 class="post-card-title">Il no vince sempre. E non è una vittoria</h2><div class="post-card-desc">Una riflessione sulla stagnazione del sistema politico italiano e sul significato reale dei referendum.</div><span class="post-card-read">Leggi &#8594;</span></div></a>
+      </div>
+      <!-- POSTS:END -->
+    </div>
+  </div>
+
+  <footer class="container footer">
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/gianmarco-m-58ba71167/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="cookie-policy.html">Cookie Policy</a>
+    </div>
+    <div>&#169; 2026 Gianmarco Monaco</div>
+  </footer>
+
+  <script>
+    (function(){
+      var root=document.documentElement, btn=document.getElementById('theme-toggle');
+      function cur(){ return root.getAttribute('data-theme') || 'light'; }
+      function icon(){ btn.innerHTML = cur()==='dark' ? '&#9728;' : '&#9790;'; }
+      icon();
+      btn.addEventListener('click', function(){ var n=cur()==='dark'?'light':'dark'; root.setAttribute('data-theme',n); try{localStorage.setItem('theme',n);}catch(e){} icon(); });
+    })();
+
+    (function(){
+      var t=document.getElementById('nav-toggle'), n=document.getElementById('site-nav');
+      if(!t||!n) return;
+      t.addEventListener('click', function(){ var o=n.classList.toggle('open'); t.classList.toggle('open',o); t.setAttribute('aria-expanded',o); });
+      n.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ n.classList.remove('open'); t.classList.remove('open'); t.setAttribute('aria-expanded','false'); }); });
+    })();
+
+  </script>
+
+
+  <script>
+    (function(){
+      var bar = document.querySelector('.topbar');
+      if (!bar) return;
+      function onScroll(){
+        bar.classList.toggle('shrunk', window.scrollY > 60);
+        document.body.classList.toggle('past-hero', window.scrollY > 240);
+      }
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+</body>
+</html>

@@ -5,6 +5,8 @@ description: "Dalla spedizione gratuita all'evento carrello: 10 snippet Dynamic 
 category: digital marketing, Dynamic Yield, ecommerce
 image: /images/uploads/dynamic-yield-snippet-pagina-prodotto.jpg
 image_alt: "Copertina: 10 snippet Dynamic Yield per la pagina prodotto di un ecommerce"
+tags:
+  - marketing
 ---
 Hai presente quando apri la pagina di una maglietta, ti piace, e poi resti lì a chiederti quanto costa la spedizione, quando arriva e se la taglia è giusta? Ecco, quei dubbi sono vendite che se ne vanno. E quasi sempre basta una riga di testo nel posto giusto per toglierli.
 

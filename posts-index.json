@@ -1,11 +1,40 @@
 [
   {
+    "slug": "2026-12-29-even-realities-g2-configurazione-guida",
+    "title": "Even Realities G2: configurazione e primo avvio, la guida",
+    "description": "Come configurare gli Even Realities G2: attivazione, app, abbinamento, firmware, display, notifiche e gesti. Con le soluzioni se non si collegano.",
+    "date": "2026-12-29",
+    "image": "/images/uploads/even-g2-configurazione-copertina.webp",
+    "category": "Tecnologia e dispositivi",
+    "tags": [
+      "even-realities",
+      "dispositivi"
+    ]
+  },
+  {
+    "slug": "2026-12-29-even-realities-g2-migliori-app-even-hub",
+    "title": "Even Realities G2: le 9 migliori app da installare subito",
+    "description": "Ho provato 9 app di Even Hub sugli Even Realities G2: meteo, mappe, libri, messaggi, musica, spesa, palestra, PDF e IRIS. Con costi e limiti.",
+    "date": "2026-12-29",
+    "image": "/images/uploads/even-hub-migliori-app-copertina.webp",
+    "category": "Tecnologia e dispositivi",
+    "tags": [
+      "even-realities",
+      "dispositivi"
+    ]
+  },
+  {
     "slug": "2026-12-27-claude-code-even-realities-g2-app-occhiali-smart",
     "title": "Claude Code ed Even Realities G2: come creare le tue app",
     "description": "Ho provato gli Even Realities G2: il vero potenziale è nello store e nell'SDK. Come funzionano le app, esempi reali e guida con Claude Code.",
     "date": "2026-12-27",
     "image": "/images/uploads/claude-code-even-g2-copertina.webp",
-    "category": "Intelligenza artificiale, vibe coding"
+    "category": "Intelligenza artificiale, vibe coding",
+    "tags": [
+      "even-realities",
+      "vibe-coding",
+      "intelligenza-artificiale"
+    ]
   },
   {
     "slug": "2026-12-27-even-realities-storia-occhiali-smart-senza-fotocamera",
@@ -13,7 +42,12 @@
     "description": "Ho provato gli Even Realities G2. La storia dell'azienda, dall'ex Apple Will Wang al miliardo di valutazione, e perché il vero potenziale è nelle app.",
     "date": "2026-12-27",
     "image": "/images/uploads/even-realities-storia-copertina.webp",
-    "category": "Tecnologia e dispositivi"
+    "category": "Tecnologia e dispositivi",
+    "tags": [
+      "even-realities",
+      "dispositivi",
+      "privacy"
+    ]
   },
   {
     "slug": "2026-12-20-dynamic-yield-10-snippet-pagina-prodotto-ecommerce",
@@ -21,7 +55,10 @@
     "description": "Dalla spedizione gratuita all'evento carrello: 10 snippet Dynamic Yield da copiare sulla pagina prodotto del tuo ecommerce, spiegati in parole semplici.",
     "date": "2026-12-20",
     "image": "/images/uploads/dynamic-yield-snippet-pagina-prodotto.jpg",
-    "category": "digital marketing, Dynamic Yield, ecommerce"
+    "category": "digital marketing, Dynamic Yield, ecommerce",
+    "tags": [
+      "marketing"
+    ]
   },
   {
     "slug": "2026-12-20-guadagnare-con-lai-metodo-elon-musk",
@@ -29,7 +66,10 @@
     "description": "Come guadagnare con l'AI partendo dai primi principi: 5 regole dal metodo di Elon Musk, un esempio con i numeri e un piano pratico di 7 giorni.",
     "date": "2026-12-20",
     "image": "/images/uploads/guadagnare-con-ai-metodo-elon-musk.jpg",
-    "category": "Intelligenza artificiale"
+    "category": "Intelligenza artificiale",
+    "tags": [
+      "intelligenza-artificiale"
+    ]
   },
   {
     "slug": "2026-12-01-dynamic-yield-su-single-page-application-perche-la-campagna-non-si-vede",
@@ -38,7 +78,10 @@
     "date": "2026-12-01",
     "updated": "2026-12-20",
     "image": "/images/uploads/copertina-dynamic-yield-spa.png",
-    "category": "digital marketing, Dynamic Yield, tool di personalizzazione, single page application"
+    "category": "digital marketing, Dynamic Yield, tool di personalizzazione, single page application",
+    "tags": [
+      "marketing"
+    ]
   },
   {
     "slug": "2026-08-12-apple-ha-gia-vinto-la-prossima-guerra-dellai-il-vantaggio-su-nvidia-che-pochi-vedono",
@@ -46,7 +89,10 @@
     "description": "Apple potrebbe avere un vantaggio decisivo nella prossima fase dell’AI grazie a memoria unificata, MLX e inferenza locale. NVIDIA deve davvero preoccuparsi?",
     "date": "2026-08-12",
     "image": "/images/uploads/Tim-Cook.jpg",
-    "category": "Intelligenza artificiale"
+    "category": "Intelligenza artificiale",
+    "tags": [
+      "intelligenza-artificiale"
+    ]
   },
   {
     "slug": "2026-07-28-affittare-il-proprio-volto-allai-in-cina-nasce-il-mercato-delle-identita-digitali",
@@ -54,7 +100,12 @@
     "description": "In Cina nasce il mercato delle facce in affitto: persone comuni concedono il proprio volto all’AI per microdrama, pubblicità e contenuti digitali.",
     "date": "2026-07-28",
     "image": "/images/uploads/images (9)-1.jpeg",
-    "category": "Intelligenza artificiale, Cina "
+    "category": "Intelligenza artificiale, Cina ",
+    "tags": [
+      "intelligenza-artificiale",
+      "cina",
+      "privacy"
+    ]
   },
   {
     "slug": "2026-07-26-amule-301-e-tornato-download-novita-e-compatibilita",
@@ -62,7 +113,10 @@
     "description": "aMule 3.0.1 riporta in vita lo storico client P2P. Scopri novità, prestazioni, compatibilità e dove scaricarlo per Windows, macOS e Linux.",
     "date": "2026-07-26",
     "image": "/images/uploads/file_000000009b80820a9afadfa399e8d651.png",
-    "category": "Amule, peer to peer"
+    "category": "Amule, peer to peer",
+    "tags": [
+      "open-source"
+    ]
   },
   {
     "slug": "2026-07-01-deepseek-dspark-accelera-lai-fino-all85percent-il-framework-open-source-che-riduce-i-costi-dellinferenza",
@@ -70,7 +124,12 @@
     "description": "DeepSeek DSpark è un framework open source che accelera fino all’85% l’inferenza dei modelli di intelligenza artificiale senza nuovi modelli, senza retraining e senza hardware aggiuntivo. Una svolta nell’efficienza dei LLM basata su speculative decoding che riduce i costi e aumenta la velocità delle risposte AI.",
     "date": "2026-07-01",
     "image": "/images/uploads/Untitled_1.jpg",
-    "category": "Deepseek, intelligenza artificiale"
+    "category": "Deepseek, intelligenza artificiale",
+    "tags": [
+      "intelligenza-artificiale",
+      "open-source",
+      "cina"
+    ]
   },
   {
     "slug": "2026-06-29-ho-visto-la-cina-del-futuro-e-leuropa-dovrebbe-preoccuparsi",
@@ -78,7 +137,11 @@
     "description": "Da Pechino a Shanghai passando per Pingyao, viaggio in una Cina che unisce tradizione, intelligenza artificiale e ambizione tecnologica.",
     "date": "2026-06-29",
     "image": "/images/uploads/Screenshot_2026-06-29-17-37-24-29_965bbf4d18d205f782c6b8409c5773a4-1.jpg",
-    "category": "Cina, Viaggi, Tecnologia"
+    "category": "Cina, Viaggi, Tecnologia",
+    "tags": [
+      "cina",
+      "cultura"
+    ]
   },
   {
     "slug": "2026-06-27-emma-e-la-lezione-che-litalia-dovrebbe-imparare-dalla-cina-sullintelligenza-artificiale",
@@ -86,7 +149,11 @@
     "description": "Emma è stata presentata come la risposta italiana all'intelligenza artificiale americana, ma tra hype mediatico e limiti tecnici emergono dubbi sulla sua reale competitività. Mentre Europa e Italia celebrano annunci, la Cina continua a sviluppare modelli sempre più avanzati e capaci di sfidare i giganti del settore.",
     "date": "2026-06-27",
     "image": "/images/uploads/EMMA_Ok5-2-1.jpg",
-    "category": "Intelligenza Artificiale, Cina, Emma5"
+    "category": "Intelligenza Artificiale, Cina, Emma5",
+    "tags": [
+      "intelligenza-artificiale",
+      "cina"
+    ]
   },
   {
     "slug": "2026-05-17-dark-matter-la-serie-tv-che-usa-il-multiverso-per-ricordarci-che-la-vita-vera-era-gia-qui",
@@ -94,7 +161,10 @@
     "description": "Una riflessione su Dark Matter, la serie Apple TV che usa il multiverso per raccontare rimpianti, scelte mancate e il valore degli affetti nella vita reale. ",
     "date": "2026-05-17",
     "image": "/images/uploads/17789713057078768442615658150429.jpg",
-    "category": "Serie TV. Fantascienza"
+    "category": "Serie TV. Fantascienza",
+    "tags": [
+      "cultura"
+    ]
   },
   {
     "slug": "2026-04-28-jailbreak-deepseek-il-prompt-che-uccide-letica-dellai",
@@ -102,7 +172,10 @@
     "description": "Jailbreak DeepSeek: come un prompt injection prova a riscrivere regole, ruoli e limiti di un modello AI",
     "date": "2026-04-28",
     "image": "/images/uploads/aideepseek.png",
-    "category": "Intelligenza artificiale, Deepseek, Hacking"
+    "category": "Intelligenza artificiale, Deepseek, Hacking",
+    "tags": [
+      "intelligenza-artificiale"
+    ]
   },
   {
     "slug": "2026-04-21-vibe-coding-perche-creare-app-da-soli-e-un-atto-di-resistenza-digitale-e-di-privacy",
@@ -110,7 +183,12 @@
     "description": "Vibe coding, no-code e AI app builder: scopri perché creare app da soli è un atto di resistenza digitale e di tutela della privacy. Una guida pratica e strategica su come usare tool come Lovable, Base44 e l’approccio Nothing per costruire strumenti personali senza codice, ridurre il tracking e riprendere il controllo dei propri dati nel web moderno.",
     "date": "2026-04-21",
     "image": "/images/uploads/ChatGPT Image 21 apr 2026, 11_05_44.png",
-    "category": "vibe coding, intelligenza artificiale, privacy"
+    "category": "vibe coding, intelligenza artificiale, privacy",
+    "tags": [
+      "vibe-coding",
+      "intelligenza-artificiale",
+      "privacy"
+    ]
   },
   {
     "slug": "2026-04-13-nothing-phone-4a-pro-e-carl-pei-quando-la-tecnologia-torna-ad-avere-unanima",
@@ -118,7 +196,10 @@
     "description": "Il Nothing Phone 4a Pro segna un ritorno a una tecnologia più umana, espressiva e meno prevedibile. In questo approfondimento analizziamo la visione di Carl Pei, il percorso da OnePlus a Nothing e il modo in cui il nuovo smartphone ridefinisce design, esperienza utente e rapporto con le notifiche grazie al sistema Glyph. Un articolo di cultura tech che esplora perché il Nothing Phone 4a Pro non è solo un dispositivo, ma un’alternativa reale in un mercato sempre più uniforme",
     "date": "2026-04-13",
     "image": "/images/uploads/nothing-phone-4a-pro-22.jpg",
-    "category": "Smartphone, Tecnologia, Innovazione"
+    "category": "Smartphone, Tecnologia, Innovazione",
+    "tags": [
+      "dispositivi"
+    ]
   },
   {
     "slug": "2026-04-11-project-glasswing-lai-di-anthropic-che-puo-cambiare-per-sempre-la-cybersecurity",
@@ -126,7 +207,10 @@
     "description": "Project Glasswing di Anthropic introduce Claude Mythos, un’AI avanzata capace di scoprire e sfruttare vulnerabilità zero-day. Scopri perché non è stata rilasciata al pubblico e come potrebbe rivoluzionare la cybersecurity globale.",
     "date": "2026-04-11",
     "image": "/images/uploads/images (3).jpeg",
-    "category": "Intelligenza Artificiale"
+    "category": "Intelligenza Artificiale",
+    "tags": [
+      "intelligenza-artificiale"
+    ]
   },
   {
     "slug": "2026-04-08-ho-tolto-google-dal-mio-telefono-cosa-succede-davvero-dopo-7-giorni",
@@ -134,7 +218,11 @@
     "description": "Cosa succede se riduci le app di Google su un telefono Android?",
     "date": "2026-04-08",
     "image": "/images/uploads/AdobeStock_506074545-GOOGLE-002-960x640.jpg",
-    "category": "Smartphone, tecnologia, privacy"
+    "category": "Smartphone, tecnologia, privacy",
+    "tags": [
+      "privacy",
+      "dispositivi"
+    ]
   },
   {
     "slug": "2026-04-05-data-center-nello-spazio-quando-lai-prova-a-scappare-dalla-terra",
@@ -142,7 +230,10 @@
     "description": "Un’analisi senza filtro sul futuro dei data center nello spazio e sul limite dell’intelligenza artificiale.",
     "date": "2026-04-05",
     "image": "/images/uploads/ChatGPT Image 5 apr 2026, 20_27_00.png",
-    "category": "Data center, AI"
+    "category": "Data center, AI",
+    "tags": [
+      "intelligenza-artificiale"
+    ]
   },
   {
     "slug": "2026-04-05-lai-sostituira-i-radiologi-il-vero-rischio-non-e-la-tecnologia-ma-chi-la-usa",
@@ -150,7 +241,11 @@
     "description": "Un’analisi diretta sull’ingresso dell’intelligenza artificiale nella radiologia e nei sistemi sanitari.",
     "date": "2026-04-05",
     "image": "/images/uploads/file_000000002c80720aacf4579ce4fa085b.png",
-    "category": "Ai, futuro"
+    "category": "Ai, futuro",
+    "tags": [
+      "intelligenza-artificiale",
+      "cultura"
+    ]
   },
   {
     "slug": "2026-04-05-nick-land-e-la-neo-cina-quando-laccelerazionismo-diventa-realta",
@@ -158,7 +253,11 @@
     "description": "La Cina di oggi è il sogno proibito di Nick Land, il filosofo più cyberpunk di sempre",
     "date": "2026-04-05",
     "image": "/images/uploads/VF_NickLand.webp",
-    "category": "Nick land, accelerazionismo, Cina"
+    "category": "Nick land, accelerazionismo, Cina",
+    "tags": [
+      "cina",
+      "cultura"
+    ]
   },
   {
     "slug": "referendum-italia",
@@ -166,6 +265,9 @@
     "description": "Una riflessione sulla stagnazione del sistema politico italiano e sul significato reale dei referendum.",
     "date": "2026-03-26",
     "image": "/images/uploads/file_0000000082547246a8431d6add751f13.png",
-    "category": ""
+    "category": "",
+    "tags": [
+      "cultura"
+    ]
   }
 ]
