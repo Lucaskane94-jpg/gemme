@@ -24,7 +24,7 @@ Nel 2026 hanno cominciato a sparire. A un assistente AI basta dire «un regalo p
 
 Negli Stati Uniti, al Black Friday, chi è arrivato su un sito di shopping da un assistente AI ha comprato più spesso degli altri: secondo Adobe il tasso di conversione era [più alto del 68%](https://www.cmswire.com/digital-experience/who-won-black-friday-conversions-ai-in-a-landslide/). Un anno prima il vantaggio era del 38%. È gente che arriva con la scelta quasi fatta. Mi chiedo da chi.
 
-Va detto che le macchine che girano da sole per negozi sono ancora poche. Durante il Cyber Monday, nell'ora di punta, Quantum Metric ne ha contate lo 0,71% del traffico. Per ora ci facciamo consigliare. La carta la tiriamo fuori noi.
+L'AI che fa acquisti da sola, però, è ancora rara. Esistono già programmi, chiamati agenti, che visitano i negozi online al posto di una persona. Ma perfino nell'ora in cui se ne sono visti di più, durante il Cyber Monday, erano lo 0,71% del traffico, secondo Quantum Metric: meno di una visita su cento. Per ora all'AI chiediamo un consiglio. A decidere e a pagare siamo ancora noi.
 
 ### L'intelligenza artificiale entra negli uffici italiani
 
