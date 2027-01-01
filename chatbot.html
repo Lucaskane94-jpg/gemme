@@ -130,7 +130,7 @@ textarea::placeholder{ color:var(--muted); }
 //  TOPICS — spunti a chip, divisi per argomento
 // ══════════════════════════════════════════════════════════════
 var TOPICS = {
-  'Percorso':   ['Chi sei?', 'Dove hai lavorato?', 'Cosa fai in Lottomatica?', 'Cosa hai studiato?'],
+  'Percorso':   ['Chi sei?', 'Dove hai lavorato?', 'Che lavoro fai oggi?', 'Cosa hai studiato?'],
   'Competenze': ['Di cosa ti occupi esattamente?', 'Che strumenti usi?', 'Sai usare GTM?', 'Cos’è la CRO?', 'Sei uno sviluppatore?'],
   'Risultati':  ['Di quale risultato vai più fiero?', 'Cos’è stato Growthy?', 'Dimmi degli affiliate network', 'Hai certificazioni?', 'Hai vinto premi?'],
   'Progetti':   ['Che progetti hai fatto?', 'Cos’è Svelo?', 'Com’è fatto questo sito?'],
@@ -151,7 +151,7 @@ var RESPONSES = [
 
   { label:'Chi sei?',
     keys:['chi sei','chi e gianmarco','presentati','parlami di te','raccontami di te','parlami un po','descriviti','chi e','che fai'],
-    reply:'Mi chiamo **Gianmarco Monaco**, ho circa 8 anni di esperienza nel digital marketing. Oggi lavoro nella **CRO e nel martech** in Lottomatica Group, dove mi occupo di ottimizzazione della conversione, personalizzazione onsite e tracciamento per i brand Goldbet, Lottomatica e Planetwin365.\n\nIl mio profilo sta a metà tra marketing e tecnologia: ragiono per dati e ipotesi, e me la cavo abbastanza sul lato tecnico da implementare molte cose in autonomia. Ma resto una figura di marketing, non uno sviluppatore.' },
+    reply:'Mi chiamo **Gianmarco Monaco**, ho circa 8 anni di esperienza nel digital marketing. Oggi lavoro nella **CRO e nel martech** per uno dei maggiori gruppi italiani di gaming, dove mi occupo di ottimizzazione della conversione, personalizzazione onsite e tracciamento.\n\nIl mio profilo sta a metà tra marketing e tecnologia: ragiono per dati e ipotesi, e me la cavo abbastanza sul lato tecnico da implementare molte cose in autonomia. Ma resto una figura di marketing, non uno sviluppatore.' },
 
   { label:'Di cosa ti occupi esattamente?',
     keys:['di cosa ti occupi','cosa fai','che lavoro fai','il tuo ruolo','cosa sai fare','competenz','skill','ambito','mansion','mestier','professione'],
@@ -159,11 +159,11 @@ var RESPONSES = [
 
   { label:'Dove hai lavorato?',
     keys:['dove hai lavorato','esperienz','carriera','percorso','curriculum','storia professionale','azienda','aziende','posti','passato lavorativ','quanti anni di esperienza','lavori precedenti','backgroun'],
-    reply:'Il percorso in sintesi:\n\n**Lottomatica Group** (2022 → oggi) — CRO e martech su Goldbet, Lottomatica e Planetwin365.\n\n**Seedble** (2019–2022) — Growth Marketing & Innovation Advisor. Ho seguito come tutor la startup Bettery fino alla vittoria della competizione Eni Joule.\n\n**Futurology** (2019–2020) — il mio brand freelance: CRO e performance marketing per PMI ed e-commerce.\n\n**Pink Agency** (2016–2018) — digital marketing e campagne advertising su un portfolio di clienti diversi.' },
+    reply:'Il percorso in sintesi:\n\n**Gruppo italiano di gaming** (2022 → oggi) — CRO e martech su più brand.\n\n**Seedble** (2019–2022) — Growth Marketing & Innovation Advisor. Ho seguito come tutor la startup Bettery fino alla vittoria della competizione Eni Joule.\n\n**Futurology** (2019–2020) — il mio brand freelance: CRO e performance marketing per PMI ed e-commerce.\n\n**Pink Agency** (2016–2018) — digital marketing e campagne advertising su un portfolio di clienti diversi.' },
 
-  { label:'Cosa fai in Lottomatica?',
-    keys:['lottomatica','goldbet','planetwin','gad','gadplatform','cosa fai in lottomatica','attualmente','adesso','oggi che fai','i-gaming','igaming','scommess','betting','gioco','casino','slot','gaming','gruppo gaming'],
-    reply:'Dal 2022 lavoro in **Lottomatica Group** nella CRO e nel martech, su tre brand: Goldbet, Lottomatica e Planetwin365.\n\nMi occupo di ottimizzazione della conversione, personalizzazione, engagement e tracciamento. I tre brand girano su una piattaforma condivisa, quindi ogni intervento va pensato per funzionare in contesti diversi senza rompere niente.\n\nHo contribuito attivamente alla conversione del business, soprattutto sull’**i-gaming**, con Dynamic Yield e la creazione di esperienze e campagne. I numeri però sono coperti da NDA, quindi su quelli non entro nel dettaglio.' },
+  { label:'Che lavoro fai oggi?',
+    keys:['che lavoro fai','lavoro attuale','per chi lavori','attualmente','adesso','oggi che fai','i-gaming','igaming','scommess','betting','gioco','casino','slot','gaming','gruppo gaming'],
+    reply:'Dal 2022 lavoro nella **CRO e nel martech** per uno dei maggiori gruppi italiani di gaming, su più brand.\n\nMi occupo di ottimizzazione della conversione, personalizzazione, engagement e tracciamento. I brand girano su una piattaforma condivisa, quindi ogni intervento va pensato per funzionare in contesti diversi senza rompere niente.\n\nHo contribuito attivamente alla conversione del business, soprattutto sull’**i-gaming**, con Dynamic Yield e la creazione di esperienze e campagne. I numeri però sono coperti da NDA, quindi su quelli non entro nel dettaglio.' },
 
   { label:'Sai usare GTM?',
     keys:['gtm','google tag manager','tag manager','tracciament','tracking','datalayer','data layer','tag','pixel','taggare','implementaz tag','trigger','variabili gtm'],
@@ -187,12 +187,12 @@ var RESPONSES = [
 
   { label:'Di quale risultato vai più fiero?',
     keys:['fiero','orgoglio','risultato','risultati','miglior risultato','soddisfaz','success','numeri','obiettivi raggiunt','di cosa vai piu fiero','piu grande success','case study','caso di studio','traguardi','achievement'],
-    reply:'Premessa: i numeri del lavoro attuale in Lottomatica sono **coperti da NDA**. Posso dire che ho contribuito alla conversione del business, in particolare sull’**i-gaming**, con Dynamic Yield.\n\nSu quello che viene prima posso essere preciso. In Seedble il corso e-learning in sold-out. Nell’e-commerce medico il **+19% di carrello** (stesso progetto del **ROAS 34x**). **Growthy**: 30k€+ in 24 mesi. Affiliate: 20k€+ in un anno. E due volte **Contentsquare Worldwide Champion** (Q3 2024, Q2 2025).\n\nSe vuoi il dettaglio di uno, chiedi — oppure clicca una delle chip qui sotto.',
+    reply:'Premessa: i numeri del lavoro attuale sono **coperti da NDA**. Posso dire che ho contribuito alla conversione del business, in particolare sull’**i-gaming**, con Dynamic Yield.\n\nSu quello che viene prima posso essere preciso. In Seedble il corso e-learning in sold-out. Nell’e-commerce medico il **+19% di carrello** (stesso progetto del **ROAS 34x**). **Growthy**: 30k€+ in 24 mesi. Affiliate: 20k€+ in un anno. E due volte **Contentsquare Worldwide Champion** (Q3 2024, Q2 2025).\n\nSe vuoi il dettaglio di uno, chiedi — oppure clicca una delle chip qui sotto.',
     suggestions:['Cos’è stato Growthy?','Dimmi degli affiliate network','Seedble','Hai vinto premi?'] },
 
   { label:'Cos’è stato Growthy?',
     keys:['growthy','growth','crescita instagram','digital product','digital products','prodotti digital','instagram business','instagram growth','follower','30k','30.000','30mila','50k','50.000','50mila','prodotti instagram','ig','pagina instagram','ig business','social media business'],
-    reply:'**Growthy** era il mio progetto parallelo tra il 2020 e il 2022: un sito e un brand di prodotti digitali legati alla crescita su Instagram.\n\nIn **24 mesi** ha generato **oltre 30.000€ di fatturato**, mettendo insieme quattro leve: acquisizione a pagamento, SEO, influencer marketing e monetizzazione dei prodotti digitali.\n\nL’ho chiuso quando sono entrato in Lottomatica: gestirlo seriamente in parallelo non sarebbe stato possibile, e lasciarlo a metà sarebbe stato peggio che chiuderlo.' },
+    reply:'**Growthy** era il mio progetto parallelo tra il 2020 e il 2022: un sito e un brand di prodotti digitali legati alla crescita su Instagram.\n\nIn **24 mesi** ha generato **oltre 30.000€ di fatturato**, mettendo insieme quattro leve: acquisizione a pagamento, SEO, influencer marketing e monetizzazione dei prodotti digitali.\n\nL’ho chiuso quando ho iniziato il lavoro attuale: gestirlo seriamente in parallelo non sarebbe stato possibile, e lasciarlo a metà sarebbe stato peggio che chiuderlo.' },
 
   { label:'Dimmi degli affiliate network',
     keys:['affiliazione','affiliazioni','affiliat','affili','adverten','adcombo','lospollos','worldfilia','network affiliaz','commission','commissioni','media buyer','dating','20k','20.000','20000','12k','12.000','12000','3500','3.500','affiliate marketing','programma affiliaz','programmi affiliaz','lead generation','cpa','cpl','performance marketing'],
@@ -254,8 +254,8 @@ var RESPONSES = [
     reply:'Il modo migliore è l’email: **gianmarcomon94@gmail.com**\n\nOppure LinkedIn: **linkedin.com/in/gianmarco-m-58ba71167**' },
 
   { label:'Sei disponibile per opportunità?',
-    keys:['disponibil','opportunit','sei aperto','offerta','assumer','cerchi lavoro','collaboraz','cambi','nuovo lavoro','lascereste','sei contento','ti piace lottomatica','cambieresti','ricollocaz','cerchi altro','freelance'],
-    reply:'Al momento sono in Lottomatica e mi trovo bene, ma sono sempre disponibile a parlare di cose interessanti.\n\nPer quello scrivimi a **gianmarcomon94@gmail.com** o su LinkedIn.' },
+    keys:['disponibil','opportunit','sei aperto','offerta','assumer','cerchi lavoro','collaboraz','cambi','nuovo lavoro','lascereste','sei contento','ti piace il tuo lavoro','cambieresti','ricollocaz','cerchi altro','freelance'],
+    reply:'Al momento ho un lavoro in cui mi trovo bene, ma sono sempre disponibile a parlare di cose interessanti.\n\nPer quello scrivimi a **gianmarcomon94@gmail.com** o su LinkedIn.' },
 
   { label:'Pink Agency',
     keys:['pink agency','agenzia','prima esperienza','come hai iniziato','primi lavori','inizio carrier','quando hai cominciato'],
@@ -285,7 +285,7 @@ var RESPONSES = [
     keys:['musica','ascolt','band preferit','gruppo preferit','artist preferit','genere musicale','spotify','apple music','playlist','rock','grunge','numetal','nu metal','nu-metal','britpop','britannico','oasis','smiths','nirvana','deftones','limp bizkit','soundgarden','stone temple pilots','alice in chains','mudvayne','puddle of mudd','concerti','album','canzoni preferit','iniziato con la musica','appassionato di musica','passione per la musica'],
     reply:'Soprattutto **grunge, nu-metal e rock britannico**.\n\nIn ordine sparso: **Oasis, The Smiths, Deftones, Limp Bizkit, Nirvana, Soundgarden, Puddle of Mudd, Stone Temple Pilots, Alice in Chains, Mudvayne**.\n\nTutto quello che sta tra metà anni \'80 e primi 2000: è la musica con cui sono cresciuto, quella a cui torno quando serve ricordarmi chi sono.' },
 
-  { label:'Perché non puoi dire i risultati di Lottomatica?',
+  { label:'Perché non puoi dire i risultati del lavoro attuale?',
     keys:['nda','riservat','perche non dici','segreto','non puoi dire','privacy aziendale','accordi riservatezza','confidenz','segreti aziendali','non riveli','perche non parli','copert'],
     reply:'Sui risultati del lavoro attuale non posso dare numeri: sono coperti da **accordi di riservatezza**, che valgono per loghi, brand, strategie e cifre.\n\nPosso però raccontarti il tipo di lavoro che faccio e i risultati dei progetti precedenti, dove sono libero di essere preciso.' }
 ];
