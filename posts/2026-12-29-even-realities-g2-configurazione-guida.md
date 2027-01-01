@@ -1,6 +1,7 @@
 ---
 title: "Even Realities G2: configurazione e primo avvio, la guida"
 date: 2026-12-29
+updated: 2027-01-01
 description: "Come configurare gli Even Realities G2: attivazione, app, abbinamento, firmware, display, notifiche e gesti. Con le soluzioni se non si collegano."
 category: Tecnologia e dispositivi
 image: /images/uploads/even-g2-configurazione-copertina.webp
@@ -118,7 +119,7 @@ Attenzione al menu: con i firmware precedenti al 2.2.9 bastava una pressione lun
 
 ## Che cosa funziona in italiano
 
-Quasi tutto: interfaccia, testo sulle lenti, traduzione, trascrizione delle conversazioni e gobbo. L'eccezione è [Even AI](https://support.evenrealities.com/hc/en-us/articles/13755354799247): capisce i comandi vocali in italiano, ma la conversazione libera al momento non è supportata nella nostra lingua.
+Secondo la [pagina ufficiale delle lingue](https://support.evenrealities.com/hc/en-us/articles/13755354799247), tutto il necessario: interfaccia, testo sulle lenti, traduzione, trascrizione delle conversazioni, gobbo ed Even AI, sia per i comandi vocali sia per le domande. Se l'assistente di serie non ti convince, puoi [mettere Muse al posto di Even AI](/2027-01-01-even-realities-g2-muse-al-posto-di-even-ai.html).
 
 ## Se qualcosa non va
 
