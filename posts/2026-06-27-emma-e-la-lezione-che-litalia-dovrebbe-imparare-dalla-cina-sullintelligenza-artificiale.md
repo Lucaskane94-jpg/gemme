@@ -2,11 +2,7 @@
 title: Emma e la lezione che l'Italia dovrebbe imparare dalla Cina
   sull'intelligenza artificiale
 date: 2026-06-27
-description: Emma è stata presentata come la risposta italiana all'intelligenza
-  artificiale americana, ma tra hype mediatico e limiti tecnici emergono dubbi
-  sulla sua reale competitività. Mentre Europa e Italia celebrano annunci, la
-  Cina continua a sviluppare modelli sempre più avanzati e capaci di sfidare i
-  giganti del settore.
+description: "Emma doveva essere la risposta italiana all'AI americana. Limiti tecnici, clamore e confronto con la Cina: che cosa dovremmo imparare."
 category: Intelligenza Artificiale, Cina, Emma5
 image: /images/uploads/EMMA_Ok5-2-1.jpg
 tags:

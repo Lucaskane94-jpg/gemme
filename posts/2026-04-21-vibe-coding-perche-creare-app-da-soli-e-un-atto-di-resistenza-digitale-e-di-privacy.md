@@ -2,11 +2,7 @@
 title: "Vibe Coding: perché creare app da soli è un atto di resistenza digitale
   (e di privacy)"
 date: 2026-04-21
-description: "Vibe coding, no-code e AI app builder: scopri perché creare app da
-  soli è un atto di resistenza digitale e di tutela della privacy. Una guida
-  pratica e strategica su come usare tool come Lovable, Base44 e l’approccio
-  Nothing per costruire strumenti personali senza codice, ridurre il tracking e
-  riprendere il controllo dei propri dati nel web moderno."
+description: "Cos'è il vibe coding e perché creare app da soli protegge anche la privacy. Strumenti come Lovable e Base44, esempi e limiti da conoscere."
 category: vibe coding, intelligenza artificiale, privacy
 image: /images/uploads/ChatGPT Image 21 apr 2026, 11_05_44.png
 tags:

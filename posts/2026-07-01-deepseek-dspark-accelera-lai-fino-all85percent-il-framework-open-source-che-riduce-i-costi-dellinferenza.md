@@ -2,11 +2,7 @@
 title: "DeepSeek DSpark accelera l’AI fino all’85%: il framework open source che
   riduce i costi dell’inferenza"
 date: 2026-07-01
-description: DeepSeek DSpark è un framework open source che accelera fino
-  all’85% l’inferenza dei modelli di intelligenza artificiale senza nuovi
-  modelli, senza retraining e senza hardware aggiuntivo. Una svolta
-  nell’efficienza dei LLM basata su speculative decoding che riduce i costi e
-  aumenta la velocità delle risposte AI.
+description: "DeepSeek DSpark accelera le risposte dell'AI fino all'85% senza nuovo hardware. Come funziona lo speculative decoding e perché riduce i costi."
 category: Deepseek, intelligenza artificiale
 image: /images/uploads/Untitled_1.jpg
 tags:

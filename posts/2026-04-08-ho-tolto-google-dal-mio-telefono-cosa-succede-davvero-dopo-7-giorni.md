@@ -1,125 +1,122 @@
 ---
-title: "Ho tolto Google dal mio telefono: cosa succede davvero dopo 7 giorni"
+title: "Android senza Google: cosa succede dopo 7 giorni"
 date: 2026-04-08
-description: Cosa succede se riduci le app di Google su un telefono Android?
+updated: 2027-01-01
+description: "Ho tolto Chrome, Gmail, Maps, YouTube e Play Store dal mio Android per 7 giorni. Cosa funziona peggio, quali alternative usare e da dove partire."
 category: Smartphone, tecnologia, privacy
 image: /images/uploads/AdobeStock_506074545-GOOGLE-002-960x640.jpg
+image_alt: "Una persona usa la ricerca Google su uno smartphone Android"
 tags:
   - privacy
   - dispositivi
 ---
-**Vivere senza Google su Android è possibile?** Togliere Google da uno smartphone Android sembra una di quelle cose che fanno solo gli estremisti della privacy o gli sviluppatori con troppo tempo libero. Poi inizi a disattivare un’app, poi due, poi ti accorgi che metà del sistema gira intorno a servizi che non hai mai scelto davvero. Ho fatto una prova semplice: **eliminare tutto ciò che è legato a Google dal mio telefono e usarlo normalmente per una settimana.** Niente Chrome, niente Maps, niente Play Store. Solo alternative. Dopo 7 giorni il risultato è meno scontato di quanto immagini.
+> **In breve:** si può usare un telefono Android senza le app di Google, e per una settimana l'ho fatto. Per browser, app e password le alternative ci sono. Peggiorano le notifiche, l'accesso ai siti con l'account Google e soprattutto le mappe. Non sparisci da internet, ma cominci a vedere chi parla con chi.
 
-![17756816983022979327930496075462.png](/images/uploads/17756816983022979327930496075462.png)
+Senza Google, all'inizio, il telefono sembra meno sveglio. Cerchi un ristorante e non hai le recensioni. Apri un sito e il pulsante «Accedi con Google» non ti serve più a niente. Poi passano i giorni, e ti accorgi di quante cose succedevano da sole senza che tu le avessi mai scelte.
 
-## Perché togliere Google dal telefono
+Ho tolto dal mio telefono Chrome, Gmail, Maps, YouTube e Play Store, ho eliminato l'account Google dal dispositivo e ho continuato a usarlo normalmente per 7 giorni. Ecco com'è andata, e cosa conviene sapere se vuoi provarci.
 
-La risposta breve è controllo. La lunga è che Android senza Google è un sistema completamente diverso da quello che usi ogni giorno. Tutto quello che fai, dalla navigazione alla posizione, dalle ricerche alle app installate, passa da un ecosistema costruito per raccogliere dati e ottimizzare servizi. Non è una teoria, è il modello di business.
+[[indice]]
 
-Togliere Google non significa diventare invisibili, significa ridurre drasticamente la superficie di tracciamento. E soprattutto capire quanto sei dipendente da un’infrastruttura che non vedi.
+## Si può togliere Google da Android?
 
-## Cosa ho rimosso davvero
+In parte sì. Le app che hai installato tu si disinstallano. Quelle già presenti quando hai comprato il telefono spesso no: Google spiega che [alcune app di sistema non si possono eliminare, ma la maggior parte si può disattivare](https://support.google.com/pixelphone/answer/2521768). Una volta disattivate non girano più e non si aggiornano.
 
-![17756817263786364169865083939756.png](/images/uploads/17756817263786364169865083939756.png)
+Il percorso cambia un po' da una marca all'altra, ma di solito è questo:
 
-Non basta cancellare le app. Devi cambiare proprio flusso.
+1. Apri **Impostazioni**, poi **App**.
+2. Scegli l'app, per esempio Chrome.
+3. Tocca **Disinstalla** oppure **Disattiva**.
 
-**Disinstallato o disattivato: Chrome, Gmail, Maps, YouTube, Play Store**
+Togliere le app, però, non vuol dire togliere Google da Android. Sotto restano i servizi di sistema, e molte app di altre aziende si appoggiano proprio a quelli. Io li ho disattivati dove il telefono lo permetteva. Per eliminarli del tutto bisogna cambiare sistema operativo, ed è un altro lavoro.
 
-Disattivati servizi Google in background (dove possibile). Eliminato account Google dal dispositivoIl punto critico è proprio qui: Android continua a funzionare, ma cambia completamente comportamento. Notifiche diverse, alcune app smettono di aggiornarsi automaticamente, certe integrazioni spariscono.
+## Le alternative alle app di Google che ho usato
 
-## Le alternative che ho usato
+Senza sostituti pronti torni indietro in un giorno. Questi sono i miei.
 
-![17756817562831792011181122010917.png](/images/uploads/17756817562831792011181122010917.png)
+| Al posto di | Ho usato | Cosa sapere |
+| --- | --- | --- |
+| Chrome | Firefox | Accetta le estensioni, anche quelle che bloccano la pubblicità |
+| Play Store | Aurora Store | Funziona, con qualche limite |
+| Google Maps | Organic Maps | Ottima offline, meno in città |
+| Password salvate | Proton Pass | Serve un account Proton |
+| Backup delle foto | Un NAS | Va configurato a mano |
 
-Qui si gioca tutto. Senza alternative valide, torni indietro in un giorno.
+### Scaricare app senza Play Store
 
-**Browser: Firefox**
+Aurora Store prende le app dal catalogo del Play Store e in modalità anonima usa [un account fittizio condiviso](https://auroraoss.gitbook.io/wiki/troubleshooting-and-faqs/faqs/aurora-store), quindi non serve il tuo.
 
-**Mappe: Organic Maps**
+Ci sono due limiti da conoscere. In anonimo non scarichi le app che hai comprato. E se entri con il tuo account personale rischi che Google te lo blocchi, perché Aurora viola i termini del Play Store: lo scrivono gli stessi sviluppatori. Io l'ho usato senza account Google.
 
-**Store: Aurora Store**
+### Le mappe senza Google Maps
 
-**Password: Proton Pass**
+![Organic Maps con un percorso a piedi tracciato su una mappa di montagna](/images/uploads/android-senza-google-organic-maps.webp)
 
-Il passaggio più interessante è proprio Aurora Store: scarichi le app del Play Store senza account Google. Non perfetto, ma funziona.
+[Organic Maps](https://organicmaps.app/) usa i dati di OpenStreetMap, non ha pubblicità e funziona senza connessione. Per la navigazione di base è ottima, e offline è quasi superba, anche perché consuma pochissima batteria.
 
-## Bloccare il tracciamento alla radice: usare RethinkDNS
+Poi sei in centro, hai fame e vuoi sapere dove si mangia bene lì intorno. È lì che Google Maps manca: traffico, recensioni, locali aperti adesso. Per me è stata la rinuncia più pesante.
 
-![17756817814087821783966502138057.jpg](/images/uploads/17756817814087821783966502138057.jpg)
+## Vedere chi parla con chi: RethinkDNS
 
-C’è un punto in cui capisci che togliere Google non basta. Le app continuano comunque a comunicare, chiamare server, inviare richieste. È qui che entra in gioco **[RethinkDNS](https://rethinkdns.com/). Non è solo un DNS. È una specie di firewall a livello di sistema che intercetta il traffico prima ancora che esca dal telefono.**
+![Schermata di Rethink: 397 app rilevate, 51 liste di blocco attive, DNS e firewall](/images/uploads/android-senza-google-rethinkdns.webp)
 
-## Come funziona davvero
+Tolte le app di Google, le altre continuano a collegarsi a server di ogni tipo. Per vederlo ho installato [RethinkDNS](https://rethinkdns.com/), un'app gratuita e open source che fa due cose:
 
-RethinkDNS crea una VPN locale sul dispositivo. Non è una VPN nel senso classico, non cambia il tuo IP e non manda i dati su server esterni. Serve solo per analizzare e filtrare il traffico.
+- **filtra gli indirizzi** di pubblicità e tracciamento usando liste di blocco;
+- **fa da firewall**, cioè ti mostra le connessioni di ogni app e ti permette di bloccarle.
 
-**Blocca tracker e domini pubblicitari.** Permette di vedere quali app stanno comunicando e con chi
+Non richiede permessi di root. Crea una VPN locale, che serve solo a far passare il traffico dall'app e non nasconde il tuo indirizzo IP.
 
-Puoi bloccare connessioni specifiche per singola app
+Due avvertenze. Se usi il DNS di Rethink, i nomi dei siti che visiti vengono chiesti ai suoi server: sposti la fiducia, non la elimini. E Android tiene attiva una sola VPN alla volta, quindi un'altra app VPN insieme a questa di norma non funziona.
 
-È qui che il discorso cambia. Non stai più solo “togliendo Google”, stai iniziando a controllare cosa fa ogni app.
+![Registro delle connessioni di un'app in Rethink, con molti collegamenti a mtalk.google.com](/images/uploads/android-senza-google-registro-connessioni.webp)
 
-## Cosa scopri quando lo usi
+La prima volta che apri il registro fa un certo effetto. Un'app del meteo che contatta dieci domini diversi. Giochi pieni di richieste verso la pubblicità. App che parlano anche quando non le stai usando.
 
-La prima cosa che noti è quante chiamate fanno le app, anche quando non le stai usando. App meteo che pingano 10 domini diversi
+Sulla batteria ho notato un consumo leggermente maggiore, niente di più. Rallentamenti evidenti non ne ho visti.
 
-Giochi pieni di richieste verso servizi pubblicitari
+## Cosa è cambiato dopo 7 giorni
 
-App apparentemente innocue che comunicano continuamente
+### Il telefono è più silenzioso
 
-Non è paranoia, è visibilità.
+Meno notifiche inutili, meno suggerimenti comparsi dal nulla. Sembra poco, ma dopo qualche giorno lo prendi in mano perché ti serve, e non perché ti ha chiamato lui.
 
-Impatto su batteria e performance
+### Alcune app funzionano peggio
 
-Qui molti hanno dubbi. In pratica:
+Le notifiche sono meno puntuali, perché molte app usano i servizi di Google per consegnarle. Sparisce anche l'accesso rapido con l'account Google: ti registri con email e password, come una volta.
 
-Consumo batteria leggermente maggiore, ma gestibile
+Il timore più comune riguarda le app della banca. Io non ho avuto problemi, ma possono capitare, quindi prova la tua prima di disattivare tutto.
 
-Nessun rallentamento evidente nell’uso quotidiano
+### Quello che era automatico torna a tuo carico
 
-Possibilità di ottimizzare (whitelist, blocchi mirati)
+Backup delle foto, contatti sincronizzati, cronologia: o li rifai a mano o non ci sono più. È il punto in cui molti mollano, e li capisco.
 
-Se configurato bene, diventa invisibile.
+### La batteria non fa miracoli
 
-Perché è il pezzo mancante
+In alcuni casi migliora un po', in altri resta uguale. Se lo fai solo per quello, lascia stare.
 
-Senza uno strumento così, togliere Google è solo metà del lavoro. Le app continuano a tracciare, solo in modo meno evidente.
+## Da dove partire senza fare danni
 
-Con RethinkDNS invece cambi proprio prospettiva: **da utente passivo a qualcuno che vede e decide cosa passa e cosa no.**
+1. **Salva prima foto e contatti** fuori dall'account Google, e controlla di riuscire ad aprirli.
+2. **Controlla i codici di accesso.** Se usi un'app di Google per la verifica in due passaggi, spostala prima di togliere l'account.
+3. **Cambia una cosa alla volta.** Comincia dal browser, poi le password, poi le mappe.
+4. **Disattiva, non cancellare.** Se qualcosa smette di funzionare riattivi l'app dalle impostazioni.
+5. **Lascia l'account per ultimo**, quando sai già che cosa ti manca.
 
-## Cosa cambia davvero dopo 7 giorni
+## Cosa cambia nel 2027 per chi usa app fuori dal Play Store
 
-![17756819330844003534802988989130.png](/images/uploads/17756819330844003534802988989130.png)
+C'è una novità da tenere d'occhio. Google ha iniziato a chiedere che anche le app installate fuori dal Play Store vengano da [sviluppatori con identità verificata](https://developer.android.com/developer-verification/guides). La regola è partita il 30 settembre 2026 in Brasile, Indonesia, Singapore e Thailandia, e l'estensione agli altri paesi è prevista dal 2027. Per l'Italia non c'è ancora una data precisa.
 
-1. Il **telefono è più “silenzioso”**
+Google assicura che [installare app da altre fonti resterà possibile](https://support.google.com/android-developer-console/answer/16561738), con una procedura apposita per quelle non verificate. F-Droid, il catalogo di app open source, [è molto critico](https://f-droid.org/en/2026/02/24/open-letter-opposing-developer-verification.html) e teme un Android più chiuso. Se pensi di fare questa prova, è un motivo in più per informarti adesso.
 
-Meno notifiche inutili, meno suggerimenti, meno roba che appare senza motivo. Sembra banale, ma cambia la percezione del dispositivo. Non è più qualcosa che ti spinge a fare cose, diventa uno strumento.
+## Ne vale la pena?
 
-2. **Alcune app funzionano peggio**
+Se cerchi la comodità, no. Google è comodo proprio perché fa tante cose al posto tuo.
 
-Qui arriva la parte reale. Alcune app dipendono pesantemente dai servizi Google. Notifiche push meno affidabili. Login tramite Google non disponibile, questo velocizza di brutto l'iscrizione ad alcuni siti. Alcune app bancarie o servizi possono dare problemi, ma non ho registrato bug in tal senso. 
+Se invece vuoi capire come funziona l'oggetto che hai in tasca tutto il giorno, una settimana basta. Non serve arrivare al telefono «senza Google al cento per cento». Basta sapere che cosa hai acceso, e decidere tu che cosa spegnere.
 
-Non è un disastro, ma lo senti.
+Se il tema ti interessa, ho scritto anche di [perché creare da soli le proprie app aiuta la privacy](/2026-04-21-vibe-coding-perche-creare-app-da-soli-e-un-atto-di-resistenza-digitale-e-di-privacy.html) e di [occhiali smart pensati senza fotocamera](/2026-12-27-even-realities-storia-occhiali-smart-senza-fotocamera.html). Per i siti, invece, c'è [Svelo](/svelo/): mostra che cosa parte prima e dopo il banner dei cookie.
 
-3. **Le mappe sono il punto più debole**
+---
 
-Organic Maps funziona bene, ma non è Google Maps.Ottima per navigazione base. Perfetta offline, quasi superba a dire il vero anche perché drena quasi zero la batteria. Manca tutta la parte “smart” (traffico, locali, recensioni)Se vivi in città e cerchi ristoranti o posti al volo, lo senti subito.
-
-4. **Ti accorgi di quante cose erano automatiche**
-
-Backup foto, sincronizzazione contatti, suggerimenti, cronologia. Tutto sparisce o va rifatto manualmente.
-
-Non è negativo, ma richiede consapevolezza. È qui che molti mollano.(Per il backup delle foto sto usando un Nas, ma ne parleremo in un articolo a parte. 
-
-5. **La batteria cambia (ma non come pensi)**
-
-Non aspettarti miracoli. In alcuni casi migliora leggermente, in altri resta uguale. Il vero cambiamento non è la batteria, è il controllo.
-
-## Vale davvero la pena togliere Google?
-
-Dipende da cosa cerchi.
-
-**Se vuoi comodità totale, no. Se vuoi capire come funziona davvero il tuo telefono e ridurre il tracciamento, sì.**
-
-Il punto non è diventare “degoogled al 100%”. Il punto è scegliere cosa usare e cosa no. Dopo una settimana senza Google, tornare indietro non è immediato come pensi. Alcune cose mancano, altre no. E inizi a vedere il telefono per quello che è: un sistema pieno di dipendenze che puoi ridurre, ma non eliminare completamente.
+*Articolo pubblicato ad aprile 2026 e aggiornato il 1° gennaio 2027 con le novità su Android e le istruzioni pratiche.*

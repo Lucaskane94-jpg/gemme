@@ -134,7 +134,7 @@
   {
     "slug": "2026-07-01-deepseek-dspark-accelera-lai-fino-all85percent-il-framework-open-source-che-riduce-i-costi-dellinferenza",
     "title": "DeepSeek DSpark accelera l’AI fino all’85%: il framework open source che riduce i costi dell’inferenza",
-    "description": "DeepSeek DSpark è un framework open source che accelera fino all’85% l’inferenza dei modelli di intelligenza artificiale senza nuovi modelli, senza retraining e senza hardware aggiuntivo. Una svolta nell’efficienza dei LLM basata su speculative decoding che riduce i costi e aumenta la velocità delle risposte AI.",
+    "description": "DeepSeek DSpark accelera le risposte dell'AI fino all'85% senza nuovo hardware. Come funziona lo speculative decoding e perché riduce i costi.",
     "date": "2026-07-01",
     "image": "/images/uploads/Untitled_1.jpg",
     "category": "Deepseek, intelligenza artificiale",
@@ -159,7 +159,7 @@
   {
     "slug": "2026-06-27-emma-e-la-lezione-che-litalia-dovrebbe-imparare-dalla-cina-sullintelligenza-artificiale",
     "title": "Emma e la lezione che l'Italia dovrebbe imparare dalla Cina sull'intelligenza artificiale",
-    "description": "Emma è stata presentata come la risposta italiana all'intelligenza artificiale americana, ma tra hype mediatico e limiti tecnici emergono dubbi sulla sua reale competitività. Mentre Europa e Italia celebrano annunci, la Cina continua a sviluppare modelli sempre più avanzati e capaci di sfidare i giganti del settore.",
+    "description": "Emma doveva essere la risposta italiana all'AI americana. Limiti tecnici, clamore e confronto con la Cina: che cosa dovremmo imparare.",
     "date": "2026-06-27",
     "image": "/images/uploads/EMMA_Ok5-2-1.jpg",
     "category": "Intelligenza Artificiale, Cina, Emma5",
@@ -193,7 +193,7 @@
   {
     "slug": "2026-04-21-vibe-coding-perche-creare-app-da-soli-e-un-atto-di-resistenza-digitale-e-di-privacy",
     "title": "Vibe Coding: perché creare app da soli è un atto di resistenza digitale (e di privacy)",
-    "description": "Vibe coding, no-code e AI app builder: scopri perché creare app da soli è un atto di resistenza digitale e di tutela della privacy. Una guida pratica e strategica su come usare tool come Lovable, Base44 e l’approccio Nothing per costruire strumenti personali senza codice, ridurre il tracking e riprendere il controllo dei propri dati nel web moderno.",
+    "description": "Cos'è il vibe coding e perché creare app da soli protegge anche la privacy. Strumenti come Lovable e Base44, esempi e limiti da conoscere.",
     "date": "2026-04-21",
     "image": "/images/uploads/ChatGPT Image 21 apr 2026, 11_05_44.png",
     "category": "vibe coding, intelligenza artificiale, privacy",
@@ -206,7 +206,7 @@
   {
     "slug": "2026-04-13-nothing-phone-4a-pro-e-carl-pei-quando-la-tecnologia-torna-ad-avere-unanima",
     "title": "Nothing Phone 4a Pro e Carl Pei: quando la tecnologia torna ad avere un’anima",
-    "description": "Il Nothing Phone 4a Pro segna un ritorno a una tecnologia più umana, espressiva e meno prevedibile. In questo approfondimento analizziamo la visione di Carl Pei, il percorso da OnePlus a Nothing e il modo in cui il nuovo smartphone ridefinisce design, esperienza utente e rapporto con le notifiche grazie al sistema Glyph. Un articolo di cultura tech che esplora perché il Nothing Phone 4a Pro non è solo un dispositivo, ma un’alternativa reale in un mercato sempre più uniforme",
+    "description": "Nothing Phone 4a Pro: design, sistema Glyph e la visione di Carl Pei, da OnePlus a oggi. Perché è diverso dagli altri smartphone.",
     "date": "2026-04-13",
     "image": "/images/uploads/nothing-phone-4a-pro-22.jpg",
     "category": "Smartphone, Tecnologia, Innovazione",
@@ -217,8 +217,9 @@
   {
     "slug": "2026-04-11-project-glasswing-lai-di-anthropic-che-puo-cambiare-per-sempre-la-cybersecurity",
     "title": "Project Glasswing: l’AI di Anthropic che può cambiare per sempre la cybersecurity",
-    "description": "Project Glasswing di Anthropic introduce Claude Mythos, un’AI avanzata capace di scoprire e sfruttare vulnerabilità zero-day. Scopri perché non è stata rilasciata al pubblico e come potrebbe rivoluzionare la cybersecurity globale.",
+    "description": "Cos'è Project Glasswing di Anthropic, perché Claude Mythos non è stato rilasciato al pubblico e che cosa cambia per la sicurezza informatica.",
     "date": "2026-04-11",
+    "updated": "2027-01-01",
     "image": "/images/uploads/images (3).jpeg",
     "category": "Intelligenza Artificiale",
     "tags": [
@@ -227,9 +228,10 @@
   },
   {
     "slug": "2026-04-08-ho-tolto-google-dal-mio-telefono-cosa-succede-davvero-dopo-7-giorni",
-    "title": "Ho tolto Google dal mio telefono: cosa succede davvero dopo 7 giorni",
-    "description": "Cosa succede se riduci le app di Google su un telefono Android?",
+    "title": "Android senza Google: cosa succede dopo 7 giorni",
+    "description": "Ho tolto Chrome, Gmail, Maps, YouTube e Play Store dal mio Android per 7 giorni. Cosa funziona peggio, quali alternative usare e da dove partire.",
     "date": "2026-04-08",
+    "updated": "2027-01-01",
     "image": "/images/uploads/AdobeStock_506074545-GOOGLE-002-960x640.jpg",
     "category": "Smartphone, tecnologia, privacy",
     "tags": [
@@ -242,6 +244,7 @@
     "title": "Data center nello spazio: quando l’intelligenza artificiale prova a scappare dalla Terra",
     "description": "Un’analisi senza filtro sul futuro dei data center nello spazio e sul limite dell’intelligenza artificiale.",
     "date": "2026-04-05",
+    "updated": "2027-01-01",
     "image": "/images/uploads/ChatGPT Image 5 apr 2026, 20_27_00.png",
     "category": "Data center, AI",
     "tags": [
@@ -265,6 +268,7 @@
     "title": "Nick Land e la Neo-Cina: quando l’accelerazionismo diventa realtà",
     "description": "La Cina di oggi è il sogno proibito di Nick Land, il filosofo più cyberpunk di sempre",
     "date": "2026-04-05",
+    "updated": "2027-01-01",
     "image": "/images/uploads/VF_NickLand.webp",
     "category": "Nick land, accelerazionismo, Cina",
     "tags": [

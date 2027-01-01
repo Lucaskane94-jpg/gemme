@@ -2,10 +2,8 @@
 title: "Project Glasswing: l’AI di Anthropic che può cambiare per sempre la
   cybersecurity"
 date: 2026-04-11
-description: Project Glasswing di Anthropic introduce Claude Mythos, un’AI
-  avanzata capace di scoprire e sfruttare vulnerabilità zero-day. Scopri perché
-  non è stata rilasciata al pubblico e come potrebbe rivoluzionare la
-  cybersecurity globale.
+updated: 2027-01-01
+description: "Cos'è Project Glasswing di Anthropic, perché Claude Mythos non è stato rilasciato al pubblico e che cosa cambia per la sicurezza informatica."
 category: Intelligenza Artificiale
 image: /images/uploads/images (3).jpeg
 tags:
@@ -15,9 +13,7 @@ Anthropic ha appena acceso uno dei dibattiti più importanti del 2026 con il lan
 
 Secondo quanto emerso, Mythos è stato testato su larga scala ed è riuscito a **individuare migliaia di falle critiche**, incluse vulnerabilità zero-day presenti nei principali sistemi operativi e browser. In alcuni casi si tratta di bug rimasti nascosti per anni, che nessun team umano aveva mai rilevato.
 
-![Project glasswind](blob:https:/app.pagescms.org/c25aa8d6-2d6d-4477-b85b-cd38a04b944e)
-
-## COS'È PROJECT GLASSWIND?
+## Cos'è Project Glasswing?
 
 Project Glasswing è un consorzio creato da Anthropic insieme ad alcune delle aziende più influenti al mondo, tra cui Microsoft, Google, Apple, AWS e altre realtà della cybersecurity. **L’obiettivo è usare questa AI in modo controllato per proteggere le infrastrutture digitali più critiche.**
 
@@ -74,12 +70,4 @@ Project Glasswing è quindi un primo passo, ma anche un segnale forte: la sicure
 
 E probabilmente, nel giro di poco tempo, sarà impossibile fare cybersecurity senza di lei.
 
-
-
-&nbsp;
-
-&nbsp;
-
-&nbsp;
-
-&nbsp;
+Sul lato opposto, quello di chi prova ad aggirare i modelli, ho scritto del [jailbreak di DeepSeek e di cosa insegna](/2026-04-28-jailbreak-deepseek-il-prompt-che-uccide-letica-dellai.html).

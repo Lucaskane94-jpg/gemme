@@ -218,3 +218,5 @@ La domanda che dovremmo porci oggi non è se un giorno affitteremo il nostro vol
 La vera domanda è un’altra:
 
 **quali diritti avremo quando la nostra copia digitale continuerà a lavorare, parlare e apparire sugli schermi anche senza di noi?**
+
+Se vuoi partire da qualcosa di più vicino, ho raccontato [cosa succede usando Android senza Google](/2026-04-08-ho-tolto-google-dal-mio-telefono-cosa-succede-davvero-dopo-7-giorni.html) e [com'è la Cina vista da dentro](/2026-06-29-ho-visto-la-cina-del-futuro-e-leuropa-dovrebbe-preoccuparsi.html).
